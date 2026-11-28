@@ -16,7 +16,8 @@ export type ToolSlug =
   | "pdfcompress"
   | "words"
   | "password"
-  | "qrscan";
+  | "qrscan"
+  | "photo";
 
 export type Tool = {
   slug: ToolSlug;
@@ -167,6 +168,15 @@ export const tools: Tool[] = [
     hue: 165,
     glyph: "PW",
     related: ["qr", "dev", "obfuscate"],
+  },
+  {
+    slug: "photo",
+    name: "Photo Inspector",
+    short: "Photo inspector",
+    tagline: "See a photo's hidden details, check where it's been, and remove metadata.",
+    hue: 110,
+    glyph: "PI",
+    related: ["image", "bg", "compress"],
   },
 ];
 

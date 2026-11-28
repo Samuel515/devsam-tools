@@ -1,0 +1,16 @@
+{
+  "name": "@devsam/photo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@contentauth/c2pa-web": "^0.17.2",
+    "@devsam/ui": "*",
+    "exifr": "^7.1.3"
+  }
+}

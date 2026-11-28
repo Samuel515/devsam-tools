@@ -18,6 +18,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | PDF Compressor | [pdfcompress.devsamc.xyz](https://pdfcompress.devsamc.xyz) | `apps/pdfcompress` |
 | Word Counter | [words.devsamc.xyz](https://words.devsamc.xyz) | `apps/words` |
 | Password Generator | [password.devsamc.xyz](https://password.devsamc.xyz) | `apps/password` |
+| Photo Inspector | [photo.devsamc.xyz](https://photo.devsamc.xyz) | `apps/photo` |
 
 ## Stack
 
@@ -25,6 +26,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 - npm workspaces: one app per tool in `apps/`, shared code in `packages/ui`
 - WebAssembly codecs (mozjpeg, libwebp, libavif) in a Web Worker
 - pdf.js, pdf-lib and qpdf (WebAssembly) for PDFs
+- exifr and c2pa-web for photo metadata and Content Credentials
 - transformers.js for background removal: BiRefNet (MIT) on WebGPU, U-2-Net (Apache-2.0) on CPU
 
 ```
