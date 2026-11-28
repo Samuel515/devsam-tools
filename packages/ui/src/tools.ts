@@ -71,9 +71,9 @@ export const tools: Tool[] = [
   },
   {
     slug: "pdf",
-    name: "PDF Toolkit",
-    short: "PDF toolkit",
-    tagline: "Merge, split, rotate, reorder and create PDFs.",
+    name: "PDF Tools",
+    short: "PDF tools",
+    tagline: "Edit, sign, merge, split, protect and unlock PDFs.",
     hue: 350,
     glyph: "PDF",
     related: ["pdfcompress", "pdf2img", "image"],

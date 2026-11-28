@@ -1,0 +1,104 @@
+---
+// Grid of every PDF tool, grouped by task.
+type Item = { name: string; href: string; desc: string; icon: string };
+type Group = { title: string; hue: number; items: Item[] };
+
+// 24x24 stroke icons.
+const I = {
+  merge: "M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M8 12h8M13 9l3 3-3 3",
+  split: "M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8",
+  remove: "M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14M10 11v6M14 11v6",
+  extract: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9 15l3 3 3-3",
+  organize: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  rotate: "M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5",
+  scan: "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10",
+  edit: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
+  sign: "M3 17c3-3 5-9 7-9s-1 9 2 9 3-5 5-5 2 3 4 3M3 21h18",
+  form: "M9 11l2 2 4-4M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
+  numbers: "M4 9h16M4 15h16M10 3 8 21M16 3l-2 18",
+  watermark: "M12 2.7c3.3 4 6 7.4 6 10.3a6 6 0 0 1-12 0c0-2.9 2.7-6.3 6-10.3z",
+  crop: "M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2",
+  redact: "M3 5h18v4H3zM3 13h10v4H3zM17 15h4",
+  lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
+  unlock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 7.5-2",
+  image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5h.01",
+  toImage: "M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M8 17l3-3 2 2 3-3",
+  compress: "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7",
+};
+
+const groups: Group[] = [
+  {
+    title: "Edit and sign",
+    hue: 350,
+    items: [
+      { name: "Edit PDF", href: "/edit-pdf/", desc: "Add text, whiteout, highlights, shapes and images.", icon: I.edit },
+      { name: "Sign PDF", href: "/sign-pdf/", desc: "Upload, draw or type your signature.", icon: I.sign },
+      { name: "Fill PDF form", href: "/fill-pdf-form/", desc: "Type into forms, tick boxes, add dates.", icon: I.form },
+      { name: "Add page numbers", href: "/add-page-numbers/", desc: "Number pages in any position and style.", icon: I.numbers },
+      { name: "Add watermark", href: "/add-watermark/", desc: "Stamp text or a logo across every page.", icon: I.watermark },
+      { name: "Crop PDF", href: "/crop-pdf/", desc: "Trim margins or keep part of a page.", icon: I.crop },
+    ],
+  },
+  {
+    title: "Organise",
+    hue: 25,
+    items: [
+      { name: "Merge PDF", href: "/merge-pdf/", desc: "Combine several PDFs into one.", icon: I.merge },
+      { name: "Split PDF", href: "/split-pdf/", desc: "Split by pages or ranges.", icon: I.split },
+      { name: "Remove pages", href: "/remove-pages/", desc: "Delete the pages you don't need.", icon: I.remove },
+      { name: "Extract pages", href: "/extract-pages/", desc: "Save selected pages as a new PDF.", icon: I.extract },
+      { name: "Organise PDF", href: "/organize-pdf/", desc: "Reorder, rotate and delete pages.", icon: I.organize },
+      { name: "Rotate PDF", href: "/rotate-pdf/", desc: "Turn sideways or upside-down pages.", icon: I.rotate },
+    ],
+  },
+  {
+    title: "Security",
+    hue: 250,
+    items: [
+      { name: "Protect PDF", href: "/protect-pdf/", desc: "Lock with a password (AES-256).", icon: I.lock },
+      { name: "Unlock PDF", href: "/unlock-pdf/", desc: "Remove a password you know.", icon: I.unlock },
+      { name: "Redact PDF", href: "/redact-pdf/", desc: "Permanently black out private details.", icon: I.redact },
+    ],
+  },
+  {
+    title: "Convert and optimise",
+    hue: 150,
+    items: [
+      { name: "Scan to PDF", href: "/scan-to-pdf/", desc: "Scan pages with your phone camera.", icon: I.scan },
+      { name: "JPG to PDF", href: "/jpg-to-pdf/", desc: "Turn photos and images into a PDF.", icon: I.image },
+      { name: "PDF to JPG", href: "https://pdf2img.devsamc.xyz", desc: "Save PDF pages as JPG or PNG images.", icon: I.toImage },
+      { name: "Compress PDF", href: "https://pdfcompress.devsamc.xyz", desc: "Shrink PDFs for email and upload limits.", icon: I.compress },
+    ],
+  },
+];
+---
+
+<section id="tool" class="mx-auto max-w-6xl space-y-10 px-4 sm:px-6" aria-label="PDF tools">
+  {
+    groups.map((g) => (
+      <div>
+        <h2 class="label mb-3">{g.title}</h2>
+        <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((t) => (
+            <li>
+              <a href={t.href} class="card group flex h-full items-start gap-3 p-4 transition-colors hover:border-accent">
+                <span
+                  class="grid size-10 shrink-0 place-items-center rounded-xl"
+                  style={`background: oklch(0.65 0.15 ${g.hue} / 0.14); color: oklch(0.62 0.17 ${g.hue})`}
+                >
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d={t.icon} />
+                  </svg>
+                </span>
+                <span class="min-w-0">
+                  <span class="block font-medium group-hover:text-accent">{t.name}</span>
+                  <span class="mt-0.5 block text-sm leading-snug text-muted">{t.desc}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>

@@ -17,8 +17,8 @@ export async function load(buf: ArrayBuffer): Promise<PDFDocument> {
   }
 }
 
-const finish = (doc: PDFDocument) => {
-  doc.setProducer("devsam PDF Toolkit");
+export const finish = (doc: PDFDocument) => {
+  doc.setProducer("devsam PDF Tools");
   doc.setCreator("pdf.devsamc.xyz");
   return doc.save({ useObjectStreams: true });
 };

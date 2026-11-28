@@ -254,3 +254,37 @@ function fractionBelow(q: (p: number) => number, t: number) {
   }
   return lo;
 }
+
+/**
+ * Scanner-style clean-up for photos of documents: each pixel is divided by the local paper
+ * colour, so shadows and uneven light disappear and the paper turns white.
+ */
+export function whitenPaper(src: HTMLCanvasElement, grey = false): HTMLCanvasElement {
+  const w = src.width, h = src.height;
+  const img = src.getContext("2d")!.getImageData(0, 0, w, h);
+  const d = img.data;
+  const field = backgroundField(d, w, h, false);
+  const bg = [0, 0, 0];
+  const lo = 0.12, hi = 0.9;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      bgAt(field, x, y, bg);
+      const i = (y * w + x) * 4;
+      if (grey) {
+        const v = lum(d[i]!, d[i + 1]!, d[i + 2]!) / Math.max(1, lum(bg[0]!, bg[1]!, bg[2]!));
+        const t = Math.round(255 * Math.min(1, Math.max(0, (v - lo) / (hi - lo))));
+        d[i] = d[i + 1] = d[i + 2] = t;
+      } else {
+        for (let c = 0; c < 3; c++) {
+          const v = d[i + c]! / Math.max(1, bg[c]!);
+          d[i + c] = Math.round(255 * Math.min(1, Math.max(0, (v - lo) / (hi - lo))));
+        }
+      }
+    }
+  }
+  const out = document.createElement("canvas");
+  out.width = w;
+  out.height = h;
+  out.getContext("2d")!.putImageData(img, 0, 0);
+  return out;
+}

@@ -1,11 +1,30 @@
-import type { Mode } from "../components/PdfToolkit";
 import type { Topic } from "@devsam/ui/components/TopicSection.astro";
+import { extraPages, hubPage } from "./extra-pages";
+
+export type Mode =
+  | "hub"
+  | "merge"
+  | "split"
+  | "organize"
+  | "images"
+  | "edit"
+  | "sign"
+  | "forms"
+  | "remove"
+  | "extract"
+  | "numbers"
+  | "watermark"
+  | "crop"
+  | "redact"
+  | "unlock"
+  | "protect"
+  | "scan";
 
 type Step = { title: string; body: string };
 type QA = { q: string; a: string };
 
 export type ToolkitPage = {
-  slug: string; // "" for the home page
+  slug: string; // "" for the hub
   mode: Mode;
   title: string;
   description: string;
@@ -24,9 +43,9 @@ const privacyFaq: QA = {
   a: "No. Everything happens in your browser using pdf-lib and pdf.js. Your files never leave your device, which makes it safe for contracts, invoices and other private documents.",
 };
 
-export const pages: ToolkitPage[] = [
+const organizePages: ToolkitPage[] = [
   {
-    slug: "",
+    slug: "merge-pdf",
     mode: "merge",
     title: "Merge PDF — Combine PDF Files Online Free, No Upload | devsam",
     description: "Combine multiple PDFs into one file in seconds. Drag to reorder, then download. Free, private and nothing is uploaded.",
@@ -60,7 +79,7 @@ export const pages: ToolkitPage[] = [
       privacyFaq,
       { q: "Is there a limit on how many PDFs I can merge?", a: "There's no fixed limit. Merging dozens of files or hundreds of pages works fine on most computers; very large files may be slower on phones." },
       { q: "Will merging reduce quality?", a: "No. Pages are copied exactly as they are, including text, images, links and fonts. Nothing is re-compressed." },
-      { q: "Can I merge password-protected PDFs?", a: "Not directly. Remove the password first, for example by printing the PDF to a new PDF with the password entered, then merge it." },
+      { q: "Can I merge password-protected PDFs?", a: "Not directly. Remove the password first with Unlock PDF, then merge the unlocked copy." },
       { q: "Can I reorder pages after merging?", a: "Yes. Open the merged file in Rotate & reorder to move, rotate or delete individual pages." },
     ],
   },
@@ -231,3 +250,5 @@ export const pages: ToolkitPage[] = [
     ],
   },
 ];
+
+export const pages: ToolkitPage[] = [hubPage, ...organizePages, ...extraPages];

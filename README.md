@@ -8,7 +8,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Image Converter | [image.devsamc.xyz](https://image.devsamc.xyz) | `apps/image` |
 | PDF to Image | [pdf2img.devsamc.xyz](https://pdf2img.devsamc.xyz) | `apps/pdf2img` |
 | Image Compressor | [compress.devsamc.xyz](https://compress.devsamc.xyz) | `apps/compress` |
-| PDF Toolkit | [pdf.devsamc.xyz](https://pdf.devsamc.xyz) | `apps/pdf` |
+| PDF Tools (edit, sign, merge, split, protect…) | [pdf.devsamc.xyz](https://pdf.devsamc.xyz) | `apps/pdf` |
 | QR Code Generator | [qr.devsamc.xyz](https://qr.devsamc.xyz) | `apps/qr` |
 | Dev Formatter | [dev.devsamc.xyz](https://dev.devsamc.xyz) | `apps/dev` |
 | Code Minifier | [minify.devsamc.xyz](https://minify.devsamc.xyz) | `apps/minify` |
@@ -24,7 +24,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 - Astro (static) with React islands, Tailwind CSS v4
 - npm workspaces: one app per tool in `apps/`, shared code in `packages/ui`
 - WebAssembly codecs (mozjpeg, libwebp, libavif) in a Web Worker
-- pdf.js and pdf-lib for PDFs
+- pdf.js, pdf-lib and qpdf (WebAssembly) for PDFs
 - transformers.js for background removal: BiRefNet (MIT) on WebGPU, U-2-Net (Apache-2.0) on CPU
 
 ```

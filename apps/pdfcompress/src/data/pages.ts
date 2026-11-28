@@ -34,7 +34,7 @@ function sizePage(kb: number, uses: string, pages: string, extra: QA): PdfPage {
       list: [
         { title: "How many pages fit?", body: pages },
         { title: "Text-only PDFs:", body: "often fit after the light rewrite, so text stays searchable." },
-        { title: "Still too big?", body: `split the PDF into parts with the <a href="https://pdf.devsamc.xyz/split-pdf/">PDF Toolkit</a>, then compress each part under ${nice}.` },
+        { title: "Still too big?", body: `split the PDF into parts with the <a href="https://pdf.devsamc.xyz/split-pdf/">PDF Tools</a>, then compress each part under ${nice}.` },
       ],
     },
     faqs: [

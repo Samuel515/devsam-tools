@@ -7,7 +7,7 @@ import { IMAGE_ACCEPT } from "@devsam/ui/lib/image";
 import { openPdf, PdfPasswordError, type PDFDocumentProxy } from "@devsam/ui/lib/pdf";
 import { build, imagesToPdf, MARGINS, merge, parseRanges, split, toBlob, type Margin, type PageSize } from "../lib/ops";
 
-export type Mode = "merge" | "split" | "organize" | "images";
+export type ToolkitMode = "merge" | "split" | "organize" | "images";
 const PDF_ACCEPT = "application/pdf,.pdf";
 
 // ---------- Shared bits ----------
@@ -598,34 +598,9 @@ function ImagesTool() {
 
 // ---------- Shell ----------
 
-export const MODES: { value: Mode; label: string; href: string }[] = [
-  { value: "merge", label: "Merge", href: "/" },
-  { value: "split", label: "Split", href: "/split-pdf/" },
-  { value: "organize", label: "Rotate & reorder", href: "/organize-pdf/" },
-  { value: "images", label: "Images to PDF", href: "/images-to-pdf/" },
-];
-
-export default function PdfToolkit({ mode }: { mode: Mode }) {
-  return (
-    <div>
-      <nav className="seg mb-5 flex w-full overflow-x-auto sm:inline-flex sm:w-auto" aria-label="PDF tools">
-        {MODES.map((m) => (
-          <a
-            key={m.value}
-            href={m.href}
-            aria-current={m.value === mode ? "page" : undefined}
-            className={`flex h-8 flex-1 items-center justify-center rounded-[0.55rem] px-3 text-[0.8125rem] whitespace-nowrap transition-colors sm:flex-none ${
-              m.value === mode ? "bg-elev text-fg shadow-sm" : "text-muted hover:text-fg"
-            }`}
-          >
-            {m.label}
-          </a>
-        ))}
-      </nav>
-      {mode === "merge" && <MergeTool />}
-      {mode === "split" && <SplitTool />}
-      {mode === "organize" && <OrganizeTool />}
-      {mode === "images" && <ImagesTool />}
-    </div>
-  );
+export default function PdfToolkit({ mode }: { mode: ToolkitMode }) {
+  if (mode === "merge") return <MergeTool />;
+  if (mode === "split") return <SplitTool />;
+  if (mode === "organize") return <OrganizeTool />;
+  return <ImagesTool />;
 }

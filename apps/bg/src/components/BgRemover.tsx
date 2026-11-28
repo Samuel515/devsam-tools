@@ -4,7 +4,7 @@ import { Icon, icons, Segmented, Spinner } from "@devsam/ui/react/ui";
 import { baseName, downloadBlob, formatBytes, uid, zipBlobs } from "@devsam/ui/lib/files";
 import { decodeImage, IMAGE_ACCEPT, resizeCanvas } from "@devsam/ui/lib/image";
 import type { Device, In, Out } from "../lib/bg.worker";
-import { looksLikeInk, removePaper } from "../lib/ink";
+import { looksLikeInk, removePaper } from "@devsam/ui/lib/ink";
 
 /** "photo": AI cutout of the main subject. "ink": clear the paper around and inside strokes. */
 type Mode = "photo" | "ink";
