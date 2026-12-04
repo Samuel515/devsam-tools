@@ -2,14 +2,14 @@
 // Full privacy page. Each app renders it at /privacy.
 import ToolLayout from "../layouts/ToolLayout.astro";
 import { getTool, type ToolSlug } from "../tools";
-import { adsEnabled, site } from "../config";
+import { site } from "../config";
 
 interface Props {
   slug: ToolSlug;
 }
 const { slug } = Astro.props;
 const tool = getTool(slug);
-const updated = "20 November 2026";
+const updated = "4 December 2026";
 ---
 
 <ToolLayout
@@ -24,7 +24,8 @@ const updated = "20 November 2026";
     <h2>The short version</h2>
     <p>
       {tool.name} runs entirely in your web browser. Files and text you open with it are processed on your own device.
-      They are never uploaded to a server, and we never see them.
+      They are never uploaded to a server, and we never see them. The site shows ads from Google AdSense, which use cookies as
+      described below.
     </p>
 
     <h2>Your files and text</h2>
@@ -60,25 +61,24 @@ const updated = "20 November 2026";
     </p>
 
     <h2>Advertising</h2>
-    {
-      adsEnabled() ? (
-        <>
-          <p>
-            We show ads through Google AdSense to keep these tools free. Google and its partners may use cookies to
-            serve ads based on your visits to this and other websites. You can opt out of personalised advertising in
-            <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ad Settings</a>, or learn
-            more at <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">How Google uses
-            information from sites that use its services</a>.
-          </p>
-          <p>Visitors in the EEA, the UK and Switzerland are asked for consent before personalised ads are shown.</p>
-        </>
-      ) : (
-        <p>
-          This site may show ads through Google AdSense in the future. If it does, this section will explain how
-          Google uses cookies and how to opt out. Ads never have access to your files.
-        </p>
-      )
-    }
+    <p>
+      This site uses Google AdSense to show ads, which helps keep the tools free. Google and its partners use cookies to serve
+      ads based on your visits to this site and other websites. Google's advertising cookies let it and its partners show you ads
+      based on your browsing on this and other sites.
+    </p>
+    <p>
+      You can opt out of personalised advertising at any time in
+      <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google's Ad Settings</a>. You can also opt out of
+      some other companies' use of cookies for personalised ads at
+      <a href="https://www.aboutads.info" rel="noopener" target="_blank">aboutads.info</a>, and visitors in the EU and UK can use
+      <a href="https://www.youronlinechoices.eu" rel="noopener" target="_blank">youronlinechoices.eu</a>. If you opt out, you may
+      still see ads, but they won't be based on your browsing. Learn more at
+      <a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">How Google uses information from sites
+      that use its services</a>.
+    </p>
+    <p>
+      Ads never have access to your files. Files are processed on your device and are never sent to Google, its partners, or us.
+    </p>
 
     <h2>Analytics</h2>
     <p>We do not use analytics or tracking scripts.</p>
