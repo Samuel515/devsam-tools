@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://statement.devsamc.xyz/sitemap.xml
