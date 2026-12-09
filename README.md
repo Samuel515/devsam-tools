@@ -19,6 +19,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Word Counter | [words.devsamc.xyz](https://words.devsamc.xyz) | `apps/words` |
 | Password Generator | [password.devsamc.xyz](https://password.devsamc.xyz) | `apps/password` |
 | Photo Inspector | [photo.devsamc.xyz](https://photo.devsamc.xyz) | `apps/photo` |
+| Bank Statement Converter | [statement.devsamc.xyz](https://statement.devsamc.xyz) | `apps/statement` |
 
 ## Stack
 

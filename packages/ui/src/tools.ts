@@ -17,7 +17,8 @@ export type ToolSlug =
   | "words"
   | "password"
   | "qrscan"
-  | "photo";
+  | "photo"
+  | "statement";
 
 export type Tool = {
   slug: ToolSlug;
@@ -177,6 +178,15 @@ export const tools: Tool[] = [
     hue: 110,
     glyph: "PI",
     related: ["image", "bg", "compress"],
+  },
+  {
+    slug: "statement",
+    name: "Bank Statement Converter",
+    short: "Bank statements",
+    tagline: "Turn PDF bank statements into Excel and check that every balance adds up.",
+    hue: 200,
+    glyph: "ST",
+    related: ["pdf", "pdfcompress", "pdf2img"],
   },
 ];
 

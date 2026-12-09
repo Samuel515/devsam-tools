@@ -1,0 +1,69 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import StatementConverter from "../components/StatementConverter";
+---
+
+<ToolLayout
+  slug="statement"
+  title="Bank Statement to Excel Converter: Free and Private"
+  description="Convert a PDF bank statement to Excel or CSV in your browser. Every running balance is checked, and your statement is never uploaded."
+>
+  <ToolHero
+    title="Convert your bank statement to Excel"
+    intro="Drop in the PDF from your bank and get a clean spreadsheet, with the running balance checked row by row."
+    chips={["Never uploaded", "Balances checked", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="card p-3 sm:p-5">
+      <StatementConverter client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      heading: "How the balance check works",
+      paragraphs: [
+        "Copying a statement into Excel goes wrong quietly. One missed line or one figure in the wrong column, and every total after it is off.",
+        "Most statements print a balance after each transaction. The converter takes the balance on one row, adds the money in, subtracts the money out, and compares the answer with the balance on the next row. If they differ by even one kobo, the row is marked with the page to look at.",
+      ],
+      list: [
+        { title: "What it catches:", body: "missing rows in the middle, misread amounts, and money in and out swapped around." },
+        { title: "What it can't catch:", body: "a row missing from the very start or end. Compare the opening and closing balances with your statement to rule that out." },
+        { title: "Statements with no running balance:", body: "compare total money in and money out with the totals your bank prints." },
+      ],
+    }}
+  />
+
+  <Explainer
+    slug="statement"
+    howToTitle="How to convert a bank statement to Excel"
+    steps={[
+      { title: "Download your statement", body: "Get the PDF from your bank's app, website or email. Use the original file, not a scan or screenshot." },
+      { title: "Drop it in", body: "Enter the password if the PDF has one. The transactions appear in a few seconds." },
+      { title: "Check and download", body: "Look at any marked rows, compare the opening and closing balances, then download Excel or CSV." },
+    ]}
+    features={[
+      { title: "Never uploaded", body: "The PDF is read by your own browser. Your statement and its password are not sent to us or anyone else." },
+      { title: "Balances checked", body: "Each row is tested against the one before, so mistakes are pointed out instead of hidden." },
+      { title: "Ready for work", body: "Real dates and numbers, separate columns for money in and out, filters, and a summary sheet." },
+      { title: "Protected PDFs", body: "Open password-protected statements directly. There's no need to unlock them first." },
+      { title: "Wrapped descriptions", body: "Long narrations spread over several lines are joined back into one cell." },
+      { title: "Several accounts", body: "If one PDF holds more than one account table, each gets its own sheet." },
+    ]}
+    faqs={[
+      { q: "Is it safe to use my bank statement here?", a: "Your statement stays on your device. The page reads the PDF inside your browser and has no upload step." },
+      { q: "Which banks work?", a: "The converter looks for a table with a date, money in, money out and usually a balance, so it can read many layouts. If it can't find the table, it tells you instead of guessing." },
+      { q: "Why does it say some rows need checking?", a: "The balance on that row doesn't follow from the row before. Open the statement at the page shown and compare the figures before you rely on them." },
+      { q: "Can I convert a scanned or photographed statement?", a: "Not yet. Scans are pictures with no text to read. Download the original PDF from your bank instead." },
+      { q: "Can I use the file for my tax return?", a: "It's a good starting point for sorting income and expenses. It doesn't decide what is taxable, so review it yourself or with your accountant before filing." },
+      { q: "Should I choose Excel or CSV?", a: "Choose Excel to read, filter and total the transactions. Choose CSV to import them into accounting software." },
+    ]}
+  />
+</ToolLayout>
