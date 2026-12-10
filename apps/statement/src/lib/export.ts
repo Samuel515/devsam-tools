@@ -82,6 +82,7 @@ export function toXlsx(st: Statement): Uint8Array {
         { cells: ["Money out", money(s.totalDebit)] },
         { cells: ["Closing balance", money(s.closing)] },
         { cells: ["Rows to check", { n: s.mismatches, s: 0 }] },
+        { cells: ["Bank's own totals", s.totals === "match" ? "Match" : s.totals === "differ" ? "Don't match" : "Not found"] },
         { cells: [] },
       ]),
       [22, 20],

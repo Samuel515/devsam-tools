@@ -151,11 +151,17 @@ function Verdict({ sections }: { sections: Section[] }) {
   const bad = sections.reduce((n, s) => n + s.mismatches, 0);
   // The first row of a table has nothing before it to check against.
   const gaps = sections.some((s) => s.txns.filter((t) => t.check === "unchecked").length > 1);
+  const differ = sections.some((s) => s.totals === "differ");
+  const match = sections.every((s) => s.totals === "match");
   const [tone, title, body] = bad
     ? ["text-danger", `${bad} ${bad === 1 ? "row needs" : "rows need"} checking`, "The balance doesn't follow from the row before. These rows are marked below and in the file."]
-    : gaps
-      ? ["text-fg", "Compare the totals with your statement", "Some rows have no running balance, so we can't check them for you."]
-      : ["text-success", "The running balance adds up", "Make sure the opening and closing balances match your statement too."];
+    : differ
+      ? ["text-danger", "The totals don't match your statement", "Your bank's summary shows different figures, so a row may be missing or misread. Compare before you use the file."]
+      : match
+        ? ["text-success", "Everything adds up", gaps ? "Money in and money out match the totals your bank printed. There's no running balance to check row by row." : "The running balance is right and the totals match the ones your bank printed."]
+        : gaps
+          ? ["text-fg", "Compare the totals with your statement", "Some rows have no running balance, so we can't check them for you."]
+          : ["text-success", "The running balance adds up", "Make sure the opening and closing balances match your statement too."];
   return (
     <div className="min-w-0 flex-1 basis-72" role="status">
       <p className={`font-semibold ${tone}`}>{title}</p>
