@@ -1,0 +1,5 @@
+CREATE TABLE interest (
+  id TEXT PRIMARY KEY,
+  email TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

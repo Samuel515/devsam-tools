@@ -7,7 +7,9 @@
     "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --test \"test/*.test.ts\""
+    "test": "node --test \"test/*.test.ts\"",
+    "interest": "wrangler d1 execute devsam-statement --remote --profile devsam --command \"SELECT COUNT(*) AS would_pay, COUNT(email) AS emails FROM interest\"",
+    "emails": "wrangler d1 execute devsam-statement --remote --profile devsam --command \"SELECT email, created_at FROM interest WHERE email IS NOT NULL ORDER BY created_at\""
   },
   "dependencies": {
     "@devsam/ui": "*",
