@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { strFromU8, unzipSync } from "fflate";
 import { parseMoney, parseStatement, type Page } from "../src/lib/parse.ts";
-import { toCsv, toXlsx } from "../src/lib/export.ts";
+import { toCsv, toCsvMany, toXlsx, toXlsxMany } from "../src/lib/export.ts";
 
 const W = 5; // width of one character
 type Spec = [text: string, x: number, align?: "r"];
@@ -227,4 +227,24 @@ test("exports keep numbers as numbers and text as text", () => {
   assert.match(xml, /<v>1100.25<\/v>/);
   assert.match(xml, /=HYPERLINK\(1\) &lt;A&amp;B&gt;/);
   assert.match(toCsv(st), /2026-01-02,,"'=HYPERLINK\(1\) <A&B>","",,1100\.25,1100\.25,/);
+});
+
+test("several files make one workbook, merged by date, with safe sheet names", () => {
+  const one = (date: string, text: string, amount: string, balance: string) =>
+    parseStatement([page([[100, ...bankHeader], [120, [date, 30], [text, 160], [amount, 470, "r"], [balance, 550, "r"]]])]);
+  const sources = [
+    { name: "OPay: March?.pdf", st: one("05-Mar-2026", "LATER", "50.00", "50.00") },
+    { name: "UBA & Co.pdf", st: one("01-Mar-2026", "EARLIER", "20.00", "20.00") },
+    { name: "OPay: March?.pdf", st: one("09-Mar-2026", "SAME NAME", "10.00", "10.00") },
+  ];
+  const zip = unzipSync(toXlsxMany(sources));
+  assert.match(strFromU8(zip["xl/workbook.xml"]!), /name="All transactions".*name="OPay March".*name="UBA &amp; Co".*name="OPay March 2".*name="Summary"/);
+  const all = strFromU8(zip["xl/worksheets/sheet1.xml"]!);
+  assert.ok(all.indexOf("EARLIER") < all.indexOf("LATER") && all.indexOf("LATER") < all.indexOf("SAME NAME"));
+  const csv = toCsvMany(sources).split("\r\n");
+  assert.equal(csv[0], "﻿Account,Date,Time,Description,Reference,Money out,Money in,Balance,Check");
+  assert.deepEqual(csv.slice(1, 4).map((l) => l.split(",")[0]), ['"UBA & Co"', '"OPay March"', '"OPay March 2"']);
+  // One file still gives the same layout as before.
+  assert.equal(Object.keys(unzipSync(toXlsx(sources[0]!.st))).filter((k) => k.startsWith("xl/worksheets/")).length, 2);
+  assert.equal(toCsv(sources[0]!.st).split("\r\n")[0], "﻿Date,Time,Description,Reference,Money out,Money in,Balance,Check");
 });

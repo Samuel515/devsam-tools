@@ -1,6 +1,6 @@
 // Excel and CSV output. The .xlsx is written by hand: a few XML parts in a ZIP.
 import { strToU8, zipSync } from "fflate";
-import type { Statement, Txn } from "./parse.ts";
+import type { Section, Statement, Txn } from "./parse.ts";
 
 type Cell = string | { n: number; s: number } | null;
 
@@ -47,49 +47,107 @@ const checkText = (t: Txn) => (t.check === "ok" ? "OK" : t.check === "mismatch" 
 
 export const sectionName = (st: Statement, i: number) => (st.sections.length > 1 ? `Account ${i + 1}` : "Transactions");
 
-export function toXlsx(st: Statement): Uint8Array {
-  const sheets: { name: string; xml: string }[] = st.sections.map((s, i) => ({
-    name: sectionName(st, i),
-    xml: sheet(
-      [
-        { cells: HEADINGS, style: HEAD },
-        ...s.txns.map((t) => ({
-          cells: [
-            serial(t.date),
-            t.time,
-            t.description,
-            t.reference,
-            t.debit ? money(t.debit) : null,
-            t.credit ? money(t.credit) : null,
-            money(t.balance),
-            checkText(t),
-          ],
-          style: t.check === "mismatch" ? FLAG : undefined,
-        })),
-      ],
-      [12, 10, 60, 30, 16, 16, 16, 22],
-      true,
-    ),
-  }));
+/** One statement file, for converting several at once. */
+export type Source = { name: string; st: Statement };
+export type Account = { label: string; file: string; section: Section };
+
+/** Every account in every file, each with a short unique name that Excel accepts as a sheet name. */
+export function accounts(sources: Source[]): Account[] {
+  const used = new Set(["all transactions", "summary"]);
+  return sources.flatMap(({ name, st }) =>
+    st.sections.map((section, i) => {
+      const base =
+        sources.length > 1
+          ? (name.replace(/\.pdf$/i, "").replace(/[[\]:*?/\\']/g, " ").replace(/\s+/g, " ").trim() || "Statement") + (st.sections.length > 1 ? ` ${i + 1}` : "")
+          : sectionName(st, i);
+      let label = base.slice(0, 31);
+      for (let n = 2; used.has(label.toLowerCase()); n++) label = `${base.slice(0, 30 - String(n).length)} ${n}`;
+      used.add(label.toLowerCase());
+      return { label, file: name, section };
+    }),
+  );
+}
+
+/** All transactions from every account, oldest first. Same-day rows keep each statement's own order. */
+export function combined(list: Account[]): { account: Account; txn: Txn }[] {
+  const rows = list.flatMap((account) => {
+    const txns = account.section.newestFirst ? [...account.section.txns].reverse() : account.section.txns;
+    return txns.map((txn) => ({ account, txn }));
+  });
+  const key = (t: Txn) => (t.date ? t.date + t.time : "~");
+  return rows.sort((a, b) => (key(a.txn) < key(b.txn) ? -1 : key(a.txn) > key(b.txn) ? 1 : 0));
+}
+
+const WIDTHS = [12, 10, 60, 30, 16, 16, 16, 22];
+const row = (t: Txn, before: Cell[] = []) => ({
+  cells: [...before, serial(t.date), t.time, t.description, t.reference, t.debit ? money(t.debit) : null, t.credit ? money(t.credit) : null, money(t.balance), checkText(t)],
+  style: t.check === "mismatch" ? FLAG : undefined,
+});
+const totalsText = (s: Section) => (s.totals === "match" ? "Match" : s.totals === "differ" ? "Don't match" : "Not found");
+
+export const toXlsx = (st: Statement) => toXlsxMany([{ name: "", st }]);
+
+export function toXlsxMany(sources: Source[]): Uint8Array {
+  const list = accounts(sources);
+  const many = sources.length > 1;
+  const sheets = list.map((a) => ({ name: a.label, xml: sheet([{ cells: HEADINGS, style: HEAD }, ...a.section.txns.map((t) => row(t))], WIDTHS, true) }));
+  if (many) {
+    const all = combined(list).map(({ account, txn }) => row(txn, [account.label]));
+    sheets.unshift({ name: "All transactions", xml: sheet([{ cells: ["Account", ...HEADINGS], style: HEAD }, ...all], [24, ...WIDTHS], true) });
+  }
   sheets.push({
     name: "Summary",
     xml: sheet(
-      st.sections.flatMap((s, i) => [
-        { cells: [sectionName(st, i)], style: HEAD },
+      list.flatMap(({ label, file, section: s }) => [
+        { cells: [label], style: HEAD },
+        ...(many ? [{ cells: ["File", file] as Cell[] }] : []),
         { cells: ["Transactions", { n: s.txns.length, s: 0 }] },
         { cells: ["Opening balance", money(s.opening)] },
         { cells: ["Money in", money(s.totalCredit)] },
         { cells: ["Money out", money(s.totalDebit)] },
         { cells: ["Closing balance", money(s.closing)] },
         { cells: ["Rows to check", { n: s.mismatches, s: 0 }] },
-        { cells: ["Bank's own totals", s.totals === "match" ? "Match" : s.totals === "differ" ? "Don't match" : "Not found"] },
+        { cells: ["Bank's own totals", totalsText(s)] },
         { cells: [] },
       ]),
       [22, 20],
       false,
     ),
   });
+  return workbook(sheets);
+}
 
+export const toCsv = (st: Statement) => toCsvMany([{ name: "", st }]);
+
+export function toCsvMany(sources: Source[]): string {
+  const list = accounts(sources);
+  const labelled = list.length > 1;
+  // A leading = + - @ would run as a formula when the CSV is opened in Excel.
+  const text = (s: string) => `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+  const num = (k: number | null) => (k === null ? "" : (k / 100).toFixed(2));
+  // Several files are merged by date. One file keeps each account's rows together, as printed.
+  const rows = sources.length > 1 ? combined(list) : list.flatMap((account) => account.section.txns.map((txn) => ({ account, txn })));
+  const lines = [[...(labelled ? ["Account"] : []), ...HEADINGS].join(",")];
+  for (const { account, txn: t } of rows) {
+    lines.push(
+      [
+        ...(labelled ? [text(account.label)] : []),
+        t.date,
+        t.time,
+        text(t.description),
+        text(t.reference),
+        t.debit ? num(t.debit) : "",
+        t.credit ? num(t.credit) : "",
+        num(t.balance),
+        checkText(t),
+      ].join(","),
+    );
+  }
+  // The byte order mark makes Excel read the file as UTF-8.
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+
+function workbook(sheets: { name: string; xml: string }[]): Uint8Array {
   const ns = "http://schemas.openxmlformats.org";
   const xml = (s: string) => strToU8(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>${s}`);
   const files: Record<string, Uint8Array> = {
@@ -100,7 +158,7 @@ export function toXlsx(st: Statement): Uint8Array {
       `<Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     ),
     "xl/workbook.xml": xml(
-      `<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${s.name}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
+      `<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${esc(s.name).replace(/"/g, "&quot;")}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`,
     ),
     "xl/_rels/workbook.xml.rels": xml(
       `<Relationships xmlns="${ns}/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
@@ -112,31 +170,4 @@ export function toXlsx(st: Statement): Uint8Array {
   };
   sheets.forEach((s, i) => (files[`xl/worksheets/sheet${i + 1}.xml`] = strToU8(s.xml)));
   return zipSync(files);
-}
-
-export function toCsv(st: Statement): string {
-  const many = st.sections.length > 1;
-  // A leading = + - @ would run as a formula when the CSV is opened in Excel.
-  const text = (s: string) => `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
-  const num = (k: number | null) => (k === null ? "" : (k / 100).toFixed(2));
-  const lines = [[...(many ? ["Account"] : []), ...HEADINGS].join(",")];
-  st.sections.forEach((s, i) => {
-    for (const t of s.txns) {
-      lines.push(
-        [
-          ...(many ? [sectionName(st, i)] : []),
-          t.date,
-          t.time,
-          text(t.description),
-          text(t.reference),
-          t.debit ? num(t.debit) : "",
-          t.credit ? num(t.credit) : "",
-          num(t.balance),
-          checkText(t),
-        ].join(","),
-      );
-    }
-  });
-  // The byte order mark makes Excel read the file as UTF-8.
-  return "﻿" + lines.join("\r\n") + "\r\n";
 }

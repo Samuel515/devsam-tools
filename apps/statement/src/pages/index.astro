@@ -5,6 +5,10 @@ import AdSlot from "@devsam/ui/components/AdSlot.astro";
 import Explainer from "@devsam/ui/components/Explainer.astro";
 import TopicSection from "@devsam/ui/components/TopicSection.astro";
 import StatementConverter from "../components/StatementConverter";
+import BulkConverter from "../components/BulkConverter";
+
+// Pro isn't launched. Build with PUBLIC_PRO_PREVIEW=1 to try the bulk converter locally.
+const proPreview = import.meta.env.PUBLIC_PRO_PREVIEW === "1";
 ---
 
 <ToolLayout
@@ -20,7 +24,7 @@ import StatementConverter from "../components/StatementConverter";
 
   <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="card p-3 sm:p-5">
-      <StatementConverter client:load />
+      {proPreview ? <BulkConverter client:load /> : <StatementConverter client:load />}
     </div>
   </section>
 
