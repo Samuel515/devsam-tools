@@ -14,7 +14,7 @@ import StatementConverter from "../components/StatementConverter";
 >
   <ToolHero
     title="Convert your bank statement to Excel"
-    intro="Drop in the PDF from your bank and get a clean spreadsheet, with the running balance checked row by row."
+    intro="Drop in the PDF from your bank and get a clean spreadsheet, with the figures checked for you. Works with OPay, PalmPay, Moniepoint, UBA and more."
     chips={["Never uploaded", "Balances checked", "Free, no sign-up"]}
   />
 
@@ -32,11 +32,12 @@ import StatementConverter from "../components/StatementConverter";
       paragraphs: [
         "Copying a statement into Excel goes wrong quietly. One missed line or one figure in the wrong column, and every total after it is off.",
         "Most statements print a balance after each transaction. The converter takes the balance on one row, adds the money in, subtracts the money out, and compares the answer with the balance on the next row. If they differ by even one kobo, the row is marked with the page to look at.",
+        "Many statements also print total money in and total money out. When they do, the converter compares its own totals with the bank's and tells you if they disagree.",
       ],
       list: [
         { title: "What it catches:", body: "missing rows in the middle, misread amounts, and money in and out swapped around." },
-        { title: "What it can't catch:", body: "a row missing from the very start or end. Compare the opening and closing balances with your statement to rule that out." },
-        { title: "Statements with no running balance:", body: "compare total money in and money out with the totals your bank prints." },
+        { title: "What it can't catch:", body: "a row missing from the very start or end, if your bank prints no totals. Compare the opening and closing balances to rule that out." },
+        { title: "Statements with no running balance:", body: "PalmPay is one example. The totals are checked, but not each row." },
       ],
     }}
   />
@@ -59,7 +60,7 @@ import StatementConverter from "../components/StatementConverter";
     ]}
     faqs={[
       { q: "Is it safe to use my bank statement here?", a: "Your statement stays on your device. The page reads the PDF inside your browser and has no upload step." },
-      { q: "Which banks work?", a: "The converter looks for a table with a date, money in, money out and usually a balance, so it can read many layouts. If it can't find the table, it tells you instead of guessing." },
+      { q: "Which banks work?", a: "It has been tested with statements from OPay, PalmPay, Moniepoint and UBA. Others may work too: the converter looks for a table with a date, money in, money out and usually a balance. If it can't find the table, it tells you instead of guessing." },
       { q: "Why does it say some rows need checking?", a: "The balance on that row doesn't follow from the row before. Open the statement at the page shown and compare the figures before you rely on them." },
       { q: "Can I convert a scanned or photographed statement?", a: "Not yet. Scans are pictures with no text to read. Download the original PDF from your bank instead." },
       { q: "Can I use the file for my tax return?", a: "It's a good starting point for sorting income and expenses. It doesn't decide what is taxable, so review it yourself or with your accountant before filing." },

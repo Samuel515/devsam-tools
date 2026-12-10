@@ -126,6 +126,95 @@ test("wrapped heading, and a scan with no text", () => {
   assert.deepEqual(parseStatement([[]]), { sections: [], hasText: false });
 });
 
+test("a date wrapped over four lines, unknown columns, and a row cut by a page break", () => {
+  const row = (y: number, day: string, text: string, out: string, into: string, bal: string): [number, ...Spec[]][] => [
+    [y, ["2026-", 47]],
+    [y + 13, ["01-", 47], [text, 600]],
+    [y + 19, ["Example", 87], ["5.00", 200], [out, 260], [into, 320], ["99.00", 380], [bal, 440], ["1234567890", 520]],
+    [y + 25, [`${day}T10:`, 47]],
+    [y + 38, ["30:15", 47]],
+  ];
+  const cut = row(500, "07", "C", "0.00", "20.00", "80.00");
+  const st = parseStatement([
+    page([
+      [20, ["Opening Balance", 400], ["100.00", 520]],
+      [32, ["Total Debits 40.00", 400]],
+      [44, ["Total Credits 20.00", 400]],
+      [56, ["Closing Balance", 400], ["80.00", 520]],
+      [100, ["Account", 87], ["Transaction", 200], ["Settlement", 260], ["Settlement", 320], ["Balance", 380], ["Balance", 440]],
+      [106, ["Date", 47], ["Source", 520], ["Narration", 600]],
+      [113, ["Name", 87], ["Amount", 200], ["Debit", 260], ["Credit", 320], ["Before", 380], ["After", 440]],
+      ...row(150, "05", "A", "10.00", "0.00", "90.00"),
+      ...row(244, "06", "B", "30.00", "0.00", "60.00"),
+      ...cut.slice(0, 2),
+    ]),
+    page(cut.slice(2).map(([y, ...c]) => [y - 480, ...c])),
+  ]);
+  const s = st.sections[0]!;
+  assert.deepEqual(s.txns.map((t) => [t.date, t.time, t.description, t.debit, t.credit, t.balance, t.check]), [
+    ["2026-01-05", "10:30:15", "A", 1000, 0, 9000, "ok"],
+    ["2026-01-06", "10:30:15", "B", 3000, 0, 6000, "ok"],
+    ["2026-01-07", "10:30:15", "C", 0, 2000, 8000, "ok"],
+  ]);
+  assert.equal(s.totals, "match");
+});
+
+test("a date with the year on its own line", () => {
+  const st = parseStatement([
+    page([
+      [60, ["Debits: 10.00", 72]],
+      [72, ["Credits: 500", 72]],
+      [100, ["TRANS DATE", 72], ["VALUE DATE", 172], ["NARRATION", 271], ["CHQ. NO", 371], ["DEBIT", 471], ["CREDIT", 570], ["BALANCE", 670]],
+      [125, ["September 1st", 72], ["September 1st", 172], ["TRANSFER", 271], ["-", 371], ["-", 471], ["500", 570], ["500.00", 670]],
+      [139, ["2026", 72], ["2026", 172], ["FROM A", 271]],
+      [163, ["September 12th", 72], ["September 12th", 172], ["SMS", 271], ["-", 371], ["10.00", 471], ["-", 570], ["490.00", 670]],
+      [177, ["2026", 72], ["2026", 172]],
+    ]),
+  ]);
+  const s = st.sections[0]!;
+  assert.deepEqual(s.txns.map((t) => [t.date, t.description, t.debit, t.credit]), [["2026-09-01", "TRANSFER FROM A", 0, 50000], ["2026-09-12", "SMS", 1000, 0]]);
+  assert.equal(s.totals, "match");
+});
+
+const walletHead: Spec[] = [["Trans. Time", 20], ["Description", 140], ["Debit", 330], ["(₦)", 356], ["Credit", 400], ["(₦)", 431], ["Balance After", 470], ["(₦)", 536]];
+
+test("rows listed out of order still add up, and a wrong one doesn't", () => {
+  const read = (amount: string) =>
+    parseStatement([
+      page([
+        [40, ["Opening Balance", 20], ["Total Debit", 200], ["Total Credit", 330]],
+        [50, ["₦", 20], ["0.00", 26], ["₦", 200], ["80.00", 206], ["₦", 330], ["80.00", 336]],
+        [100, ...walletHead],
+        [115, ["01 Oct 2026 10:00:01", 20], ["Card", 140], [amount, 330], ["--", 400], ["0.00", 470]],
+        [130, ["01 Oct 2026 10:00:05", 20], ["From savings", 140], ["--", 330], ["50.00", 400], ["50.00", 470]],
+        [145, ["02 Oct 2026 08:00:00", 20], ["Deposit", 140], ["--", 330], ["30.00", 400], ["30.00", 470]],
+        [160, ["02 Oct 2026 08:00:09", 20], ["To savings", 140], ["30.00", 330], ["--", 400], ["0.00", 470]],
+      ]),
+    ]).sections[0]!;
+  const good = read("50.00");
+  assert.deepEqual([good.mismatches, good.totals, good.newestFirst, good.txns[0]!.description], [0, "match", false, "Card"]);
+  const bad = read("51.00");
+  assert.deepEqual([bad.txns[0]!.check, bad.totals], ["mismatch", "differ"]);
+});
+
+test("centred text goes with its own row, even when the first row has one line or a page breaks inside it", () => {
+  const st = parseStatement([
+    page([
+      [100, ...walletHead],
+      [115, ["01 Oct 2026 10:00:00", 20], ["Deposit", 140], ["--", 330], ["90.00", 400], ["90.00", 470]],
+      [130, ["Transfer to", 140]],
+      [134, ["02 Oct 2026 10:00:00", 20], ["10.00", 330], ["--", 400], ["80.00", 470]],
+      [139, ["A", 140]],
+      [154, ["Transfer to", 140]],
+    ]),
+    page([
+      [42, ["03 Oct 2026 10:00:00", 20], ["B", 140], ["10.00", 330], ["--", 400], ["70.00", 470]],
+      [57, ["04 Oct 2026 10:00:00", 20], ["Airtime", 140], ["10.00", 330], ["--", 400], ["60.00", 470]],
+    ]),
+  ]);
+  assert.deepEqual(st.sections[0]!.txns.map((t) => t.description), ["Deposit", "Transfer to A", "Transfer to B", "Airtime"]);
+});
+
 test("exports keep numbers as numbers and text as text", () => {
   const st = parseStatement([
     page([
