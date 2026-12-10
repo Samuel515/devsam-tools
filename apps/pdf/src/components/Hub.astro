@@ -1,5 +1,6 @@
 ---
 // Grid of every PDF tool, grouped by task.
+import { link } from "@devsam/ui/lib/link";
 type Item = { name: string; href: string; desc: string; icon: string };
 type Group = { title: string; hue: number; items: Item[] };
 
@@ -31,43 +32,43 @@ const groups: Group[] = [
     title: "Edit and sign",
     hue: 350,
     items: [
-      { name: "Edit PDF", href: "/edit-pdf/", desc: "Add text, whiteout, highlights, shapes and images.", icon: I.edit },
-      { name: "Sign PDF", href: "/sign-pdf/", desc: "Upload, draw or type your signature.", icon: I.sign },
-      { name: "Fill PDF form", href: "/fill-pdf-form/", desc: "Type into forms, tick boxes, add dates.", icon: I.form },
-      { name: "Add page numbers", href: "/add-page-numbers/", desc: "Number pages in any position and style.", icon: I.numbers },
-      { name: "Add watermark", href: "/add-watermark/", desc: "Stamp text or a logo across every page.", icon: I.watermark },
-      { name: "Crop PDF", href: "/crop-pdf/", desc: "Trim margins or keep part of a page.", icon: I.crop },
+      { name: "Edit PDF", href: link("/edit-pdf/"), desc: "Add text, whiteout, highlights, shapes and images.", icon: I.edit },
+      { name: "Sign PDF", href: link("/sign-pdf/"), desc: "Upload, draw or type your signature.", icon: I.sign },
+      { name: "Fill PDF form", href: link("/fill-pdf-form/"), desc: "Type into forms, tick boxes, add dates.", icon: I.form },
+      { name: "Add page numbers", href: link("/add-page-numbers/"), desc: "Number pages in any position and style.", icon: I.numbers },
+      { name: "Add watermark", href: link("/add-watermark/"), desc: "Stamp text or a logo across every page.", icon: I.watermark },
+      { name: "Crop PDF", href: link("/crop-pdf/"), desc: "Trim margins or keep part of a page.", icon: I.crop },
     ],
   },
   {
     title: "Organise",
     hue: 25,
     items: [
-      { name: "Merge PDF", href: "/merge-pdf/", desc: "Combine several PDFs into one.", icon: I.merge },
-      { name: "Split PDF", href: "/split-pdf/", desc: "Split by pages or ranges.", icon: I.split },
-      { name: "Remove pages", href: "/remove-pages/", desc: "Delete the pages you don't need.", icon: I.remove },
-      { name: "Extract pages", href: "/extract-pages/", desc: "Save selected pages as a new PDF.", icon: I.extract },
-      { name: "Organise PDF", href: "/organize-pdf/", desc: "Reorder, rotate and delete pages.", icon: I.organize },
-      { name: "Rotate PDF", href: "/rotate-pdf/", desc: "Turn sideways or upside-down pages.", icon: I.rotate },
+      { name: "Merge PDF", href: link("/merge-pdf/"), desc: "Combine several PDFs into one.", icon: I.merge },
+      { name: "Split PDF", href: link("/split-pdf/"), desc: "Split by pages or ranges.", icon: I.split },
+      { name: "Remove pages", href: link("/remove-pages/"), desc: "Delete the pages you don't need.", icon: I.remove },
+      { name: "Extract pages", href: link("/extract-pages/"), desc: "Save selected pages as a new PDF.", icon: I.extract },
+      { name: "Organise PDF", href: link("/organize-pdf/"), desc: "Reorder, rotate and delete pages.", icon: I.organize },
+      { name: "Rotate PDF", href: link("/rotate-pdf/"), desc: "Turn sideways or upside-down pages.", icon: I.rotate },
     ],
   },
   {
     title: "Security",
     hue: 250,
     items: [
-      { name: "Protect PDF", href: "/protect-pdf/", desc: "Lock with a password (AES-256).", icon: I.lock },
-      { name: "Unlock PDF", href: "/unlock-pdf/", desc: "Remove a password you know.", icon: I.unlock },
-      { name: "Redact PDF", href: "/redact-pdf/", desc: "Permanently black out private details.", icon: I.redact },
+      { name: "Protect PDF", href: link("/protect-pdf/"), desc: "Lock with a password (AES-256).", icon: I.lock },
+      { name: "Unlock PDF", href: link("/unlock-pdf/"), desc: "Remove a password you know.", icon: I.unlock },
+      { name: "Redact PDF", href: link("/redact-pdf/"), desc: "Permanently black out private details.", icon: I.redact },
     ],
   },
   {
     title: "Convert and optimise",
     hue: 150,
     items: [
-      { name: "Scan to PDF", href: "/scan-to-pdf/", desc: "Scan pages with your phone camera.", icon: I.scan },
-      { name: "JPG to PDF", href: "/jpg-to-pdf/", desc: "Turn photos and images into a PDF.", icon: I.image },
-      { name: "PDF to JPG", href: "https://pdf2img.devsamc.xyz", desc: "Save PDF pages as JPG or PNG images.", icon: I.toImage },
-      { name: "Compress PDF", href: "https://pdfcompress.devsamc.xyz", desc: "Shrink PDFs for email and upload limits.", icon: I.compress },
+      { name: "Scan to PDF", href: link("/scan-to-pdf/"), desc: "Scan pages with your phone camera.", icon: I.scan },
+      { name: "JPG to PDF", href: link("/jpg-to-pdf/"), desc: "Turn photos and images into a PDF.", icon: I.image },
+      { name: "PDF to JPG", href: "https://devsamc.xyz/tools/pdf-to-image/", desc: "Save PDF pages as JPG or PNG images.", icon: I.toImage },
+      { name: "Compress PDF", href: "https://devsamc.xyz/tools/pdf-compressor/", desc: "Shrink PDFs for email and upload limits.", icon: I.compress },
     ],
   },
 ];

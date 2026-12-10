@@ -1,0 +1,41 @@
+---
+// The long guide on a tool's main page.
+import { guides } from "../guides";
+import { inline } from "../lib/inline";
+import { getTool, type ToolSlug } from "../tools";
+
+interface Props {
+  slug: ToolSlug;
+}
+const { slug } = Astro.props;
+const guide = guides[slug];
+
+// "**JPG** is the safe choice…" runs on from the title; "**Contrast.** Phones need…" is a label.
+const leadIn = (title: string, body: string) => (/^[a-z(`"]/.test(body) || /[.?!:]$/.test(title) ? " " : ". ");
+---
+
+{
+  guide && (
+    <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="guide">
+      <article class="prose">
+        <h2 id="guide" class="!mt-0 !border-0 !pb-0 text-2xl sm:text-3xl">{getTool(slug).name} guide</h2>
+        <p set:html={inline(guide.intro)} />
+        {guide.sections.map((s) => (
+          <>
+            <h3>{s.heading}</h3>
+            {s.paragraphs?.map((p) => <p set:html={inline(p)} />)}
+            {s.steps && <ol>{s.steps.map((x) => <li set:html={inline(x)} />)}</ol>}
+            {s.list && (
+              <ul>
+                {s.list.map((i) => (
+                  <li set:html={(i.title ? `<strong>${inline(i.title)}${leadIn(i.title, i.body)}</strong>` : "") + inline(i.body)} />
+                ))}
+              </ul>
+            )}
+            {s.after?.map((p) => <p set:html={inline(p)} />)}
+          </>
+        ))}
+      </article>
+    </section>
+  )
+}

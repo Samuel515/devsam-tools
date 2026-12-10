@@ -1,6 +1,7 @@
 ---
 // Visible breadcrumb trail plus BreadcrumbList structured data, for landing pages.
-import { getTool, toolUrl, type ToolSlug } from "../tools";
+import { link } from "../lib/link";
+import { getTool, origin, toolUrl, type ToolSlug } from "../tools";
 import { site } from "../config";
 
 interface Props {
@@ -10,11 +11,11 @@ interface Props {
 }
 const { slug, current } = Astro.props;
 const tool = getTool(slug);
-const here = new URL(Astro.url.pathname, Astro.site ?? toolUrl(slug)).href;
+const here = origin + Astro.url.pathname;
 
 const items = [
-  { name: site.family, url: site.portfolio + "/?tools" },
-  { name: tool.name, url: toolUrl(slug) + "/" },
+  { name: site.family, url: origin + "/tools/" },
+  { name: tool.name, url: toolUrl(slug) },
   { name: current, url: here },
 ];
 const ld = {
@@ -28,7 +29,7 @@ const ld = {
   <ol class="flex flex-wrap items-center gap-1.5 text-xs text-subtle">
     <li><a href={items[0]!.url} class="hover:text-fg">{items[0]!.name}</a></li>
     <li aria-hidden="true">/</li>
-    <li><a href="/" class="hover:text-fg">{tool.name}</a></li>
+    <li><a href={link("/")} class="hover:text-fg">{tool.name}</a></li>
     <li aria-hidden="true">/</li>
     <li aria-current="page" class="text-muted">{current}</li>
   </ol>

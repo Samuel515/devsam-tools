@@ -104,7 +104,7 @@ export const pages: ResizePageData[] = [
         { title: "35×45 mm:", body: "used by the UK, the EU, Nigeria and many other countries. That's 413×531 pixels at 300 DPI." },
         { title: "2×2 inches (51×51 mm):", body: "used for US passports and visas. That's 600×600 pixels at 300 DPI." },
       ],
-      outro: "Rules about head size, background colour and expression vary by country, so check the official guidance. For a white background, remove the background first with the <a href=\"https://bg.devsamc.xyz/white-background/\">Background Remover</a>.",
+      outro: "Rules about head size, background colour and expression vary by country, so check the official guidance. For a white background, remove the background first with the <a href=\"https://devsamc.xyz/tools/background-remover/white-background/\">Background Remover</a>.",
     },
     faqs: [
       { q: "Is the passport size accurate for printing?", a: "Yes. 35×45 mm and 2×2 inch presets are calculated at 300 DPI, the standard for photo printing. Print at 100% scale, not 'fit to page'." },
@@ -129,8 +129,8 @@ export const pages: ResizePageData[] = [
       ],
       list: [
         { title: "Use a recent photo:", body: "taken against a plain white or light background, facing the camera." },
-        { title: "Background not plain?", body: "use the <a href=\"https://bg.devsamc.xyz/white-background/\">Background Remover</a> to make it white first." },
-        { title: "Different limits?", body: "if your portal asks for another size, use <a href=\"https://compress.devsamc.xyz/compress-image-to-20kb/\">compress to 20 KB</a> or set a custom size." },
+        { title: "Background not plain?", body: "use the <a href=\"https://devsamc.xyz/tools/background-remover/white-background/\">Background Remover</a> to make it white first." },
+        { title: "Different limits?", body: "if your portal asks for another size, use <a href=\"https://devsamc.xyz/tools/image-compressor/compress-image-to-20kb/\">compress to 20 KB</a> or set a custom size." },
       ],
     },
     faqs: [

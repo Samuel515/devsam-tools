@@ -2,7 +2,7 @@
 // Usage: node scripts/new-app.mjs <slug>
 // The slug must already exist in packages/ui/src/tools.ts.
 // Existing files are never overwritten.
-import { mkdir, writeFile, access } from "node:fs/promises";
+import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const slug = process.argv[2];
@@ -11,6 +11,9 @@ if (!slug) {
   process.exit(1);
 }
 const root = join("apps", slug);
+const registry = await readFile("packages/ui/src/tools.ts", "utf8");
+const path = registry.match(new RegExp(`slug: "${slug}",[\\s\\S]*?path: "([^"]+)"`))?.[1];
+if (!path) throw new Error(`${slug} isn't in packages/ui/src/tools.ts`);
 
 const files = {
   "package.json": JSON.stringify(
@@ -40,7 +43,6 @@ const files = {
     null,
     2,
   ) + "\n",
-  "src/pages/privacy.astro": `---\nimport PrivacyPage from "@devsam/ui/components/PrivacyPage.astro";\n---\n\n<PrivacyPage slug="${slug}" />\n`,
   "src/pages/favicon.svg.ts": `import { faviconRoute } from "@devsam/ui/endpoints/favicon.ts";\n\nexport const GET = faviconRoute("${slug}");\n`,
   "src/pages/404.astro": `---
 import NotFoundPage from "@devsam/ui/components/NotFoundPage.astro";
@@ -48,32 +50,36 @@ import NotFoundPage from "@devsam/ui/components/NotFoundPage.astro";
 
 <NotFoundPage slug="${slug}" />
 `,
-  "wrangler.jsonc": `// Static assets Worker. Deploy settings: README.md
+  "wrangler.jsonc": `// Serves devsamc.xyz/tools/${path}/. Deploy settings: README.md
 {
-  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "\$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-${slug}",
+  "main": "../../packages/ui/src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "base_path": "/tools/${path}",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/tools/*"]
   },
-  "routes": [{ "pattern": "${slug}.devsamc.xyz", "custom_domain": true }]
+  "routes": [
+    { "pattern": "devsamc.xyz/tools/${path}", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/tools/${path}/*", "zone_name": "devsamc.xyz" }
+  ]
 }
 `,
-  "src/pages/ads.txt.ts": `export { GET } from "@devsam/ui/endpoints/ads-txt.ts";\n`,
-  "public/robots.txt": `User-agent: *\nAllow: /\n\nSitemap: https://${slug}.devsamc.xyz/sitemap.xml\n`,
-  "public/_headers": `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+  "public/_headers": `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/tools/${path}/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
 };
 
 for (const [rel, content] of Object.entries(files)) {
-  const path = join(root, rel);
+  const file = join(root, rel);
   try {
-    await access(path);
-    console.log("skip  ", path);
+    await access(file);
+    console.log("skip  ", file);
     continue;
   } catch {}
-  await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, content);
-  console.log("create", path);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, content);
+  console.log("create", file);
 }

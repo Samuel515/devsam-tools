@@ -1,3 +1,4 @@
+import { link } from "@devsam/ui/lib/link";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Dropzone } from "@devsam/ui/react/Dropzone";
 import { Icon, icons, Spinner } from "@devsam/ui/react/ui";
@@ -39,7 +40,7 @@ export function LoadError({ error }: { error: Error }) {
       {error instanceof LockedError && (
         <>
           {" "}
-          <a className="font-medium underline" href="/unlock-pdf/">
+          <a className="font-medium underline" href={link("/unlock-pdf/")}>
             Unlock it first
           </a>
           , then try again.

@@ -39,7 +39,7 @@ function sizePage(kb: number, uses: string, detail: string, extraFaq: QA): Compr
         { title: "Screenshots and scans:", body: "these are converted to JPG so their size can be controlled precisely." },
         { title: "Already small enough?", body: "If a JPG is already under the limit, you get the original back untouched." },
       ],
-      outro: `Need an exact shape too, like a passport photo? Crop it first with the <a href="https://resize.devsamc.xyz/passport-photo/">Image Resizer</a>, then compress it here.`,
+      outro: `Need an exact shape too, like a passport photo? Crop it first with the <a href="https://devsamc.xyz/tools/image-resizer/passport-photo/">Image Resizer</a>, then compress it here.`,
     },
     faqs: [
       {
@@ -129,7 +129,7 @@ export const pages: CompressPageData[] = [
       heading: "Why resize before sharing",
       paragraphs: [
         "Phone cameras take photos around 4000 pixels wide, far more than any screen shows. Resizing to 1920 pixels, Full HD, keeps photos sharp on screens while cutting the file size by around 75%.",
-        "Resizing here sets a maximum width or height and keeps the proportions, so nothing is stretched or cropped. For exact shapes, like Instagram squares or passport photos, use the <a href=\"https://resize.devsamc.xyz\">Image Resizer</a>.",
+        "Resizing here sets a maximum width or height and keeps the proportions, so nothing is stretched or cropped. For exact shapes, like Instagram squares or passport photos, use the <a href=\"https://devsamc.xyz/tools/image-resizer/\">Image Resizer</a>.",
       ],
     },
     faqs: [

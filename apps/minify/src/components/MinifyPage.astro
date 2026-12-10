@@ -35,7 +35,7 @@ export const pages: {
         },
         {
           "title": "Need it hard to read too?",
-          "body": "use the <a href=\"https://obfuscate.devsamc.xyz\">JavaScript Obfuscator</a>."
+          "body": "use the <a href=\"https://devsamc.xyz/tools/javascript-obfuscator/\">JavaScript Obfuscator</a>."
         }
       ]
     },
@@ -98,7 +98,7 @@ export const pages: {
       "heading": "When to minify JSON",
       "paragraphs": [
         "Minified JSON has no spaces or line breaks, so it's as small as possible to send over a network, store in a database or embed in code. The data itself is unchanged.",
-        "Minifying also validates the JSON: if there's a syntax error, you'll see it before shipping. To make minified JSON readable again, use the <a href=\"https://dev.devsamc.xyz\">JSON formatter</a>."
+        "Minifying also validates the JSON: if there's a syntax error, you'll see it before shipping. To make minified JSON readable again, use the <a href=\"https://devsamc.xyz/tools/dev-formatter/\">JSON formatter</a>."
       ]
     },
     name: "JSON",
@@ -108,7 +108,7 @@ export const pages: {
     engine: "the browser's built-in JSON engine",
     faqs: [
       { q: "Does minifying change my data?", a: "No. Only whitespace between values is removed. Keys, values and order stay exactly the same." },
-      { q: "How do I make JSON readable again?", a: "Use the JSON formatter at dev.devsamc.xyz to pretty-print it with indentation." },
+      { q: "How do I make JSON readable again?", a: "Use the JSON formatter at devsamc.xyz/tools/dev-formatter/ to pretty-print it with indentation." },
     ],
   },
 ];
@@ -152,7 +152,7 @@ const { page: p } = Astro.props;
     faqs={[
       { q: "Is my code uploaded?", a: "No. Minification runs entirely in your browser in a Web Worker. Your code never leaves your device." },
       ...p.faqs,
-      { q: "Is minification the same as obfuscation?", a: "No. Minifying makes code smaller and is easy to reverse with a formatter. To make JavaScript hard to read, use the JavaScript Obfuscator at obfuscate.devsamc.xyz." },
+      { q: "Is minification the same as obfuscation?", a: "No. Minifying makes code smaller and is easy to reverse with a formatter. To make JavaScript hard to read, use the JavaScript Obfuscator at devsamc.xyz/tools/javascript-obfuscator/." },
     ]}
   />
 </ToolLayout>

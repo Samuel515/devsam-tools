@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pdf2img.devsamc.xyz/sitemap.xml

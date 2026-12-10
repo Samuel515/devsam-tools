@@ -1,4 +1,5 @@
 ---
+import { link } from "@devsam/ui/lib/link";
 import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
 import ToolHero from "@devsam/ui/components/ToolHero.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
@@ -37,11 +38,11 @@ const { page: v } = Astro.props;
   <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label">Also try</h2>
     <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href="/" class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Compress PDF</a></li>
+      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Compress PDF</a></li>
       {
         pages.map((x) => (
           <li>
-            <a href={`/${x.slug}/`} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
               {x.label}
             </a>
           </li>

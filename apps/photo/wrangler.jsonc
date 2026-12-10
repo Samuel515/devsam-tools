@@ -1,12 +1,19 @@
-// Static assets Worker. Deploy settings: README.md
+// Serves devsamc.xyz/tools/photo-inspector/. The old subdomain redirects there. Deploy settings: README.md
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-photo",
+  "main": "../../packages/ui/src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "base_path": "/tools/photo-inspector",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/tools/*"]
   },
-  "routes": [{ "pattern": "photo.devsamc.xyz", "custom_domain": true }]
+  "routes": [
+    { "pattern": "photo.devsamc.xyz", "custom_domain": true },
+    { "pattern": "devsamc.xyz/tools/photo-inspector", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/tools/photo-inspector/*", "zone_name": "devsamc.xyz" }
+  ]
 }

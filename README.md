@@ -4,22 +4,23 @@ Browser-only utilities. Files are processed locally and never uploaded.
 
 | Tool | Site | App |
 | --- | --- | --- |
-| Markdown Reader | [md.devsamc.xyz](https://md.devsamc.xyz) | `apps/md` |
-| Image Converter | [image.devsamc.xyz](https://image.devsamc.xyz) | `apps/image` |
-| PDF to Image | [pdf2img.devsamc.xyz](https://pdf2img.devsamc.xyz) | `apps/pdf2img` |
-| Image Compressor | [compress.devsamc.xyz](https://compress.devsamc.xyz) | `apps/compress` |
-| PDF Tools (edit, sign, merge, split, protect…) | [pdf.devsamc.xyz](https://pdf.devsamc.xyz) | `apps/pdf` |
-| QR Code Generator | [qr.devsamc.xyz](https://qr.devsamc.xyz) | `apps/qr` |
-| Dev Formatter | [dev.devsamc.xyz](https://dev.devsamc.xyz) | `apps/dev` |
-| Code Minifier | [minify.devsamc.xyz](https://minify.devsamc.xyz) | `apps/minify` |
-| JavaScript Obfuscator | [obfuscate.devsamc.xyz](https://obfuscate.devsamc.xyz) | `apps/obfuscate` |
-| Background Remover | [bg.devsamc.xyz](https://bg.devsamc.xyz) | `apps/bg` |
-| Image Resizer | [resize.devsamc.xyz](https://resize.devsamc.xyz) | `apps/resize` |
-| PDF Compressor | [pdfcompress.devsamc.xyz](https://pdfcompress.devsamc.xyz) | `apps/pdfcompress` |
-| Word Counter | [words.devsamc.xyz](https://words.devsamc.xyz) | `apps/words` |
-| Password Generator | [password.devsamc.xyz](https://password.devsamc.xyz) | `apps/password` |
-| Photo Inspector | [photo.devsamc.xyz](https://photo.devsamc.xyz) | `apps/photo` |
-| Bank Statement Converter | [statement.devsamc.xyz](https://statement.devsamc.xyz) | `apps/statement` |
+| Markdown Reader | [/tools/markdown-reader/](https://devsamc.xyz/tools/markdown-reader/) | `apps/md` |
+| Image Converter | [/tools/image-converter/](https://devsamc.xyz/tools/image-converter/) | `apps/image` |
+| PDF to Image | [/tools/pdf-to-image/](https://devsamc.xyz/tools/pdf-to-image/) | `apps/pdf2img` |
+| Image Compressor | [/tools/image-compressor/](https://devsamc.xyz/tools/image-compressor/) | `apps/compress` |
+| PDF Tools (edit, sign, merge, split, protect…) | [/tools/pdf-toolkit/](https://devsamc.xyz/tools/pdf-toolkit/) | `apps/pdf` |
+| QR Code Generator | [/tools/qr-code-generator/](https://devsamc.xyz/tools/qr-code-generator/) | `apps/qr` |
+| QR Code Scanner | [/tools/qr-code-scanner/](https://devsamc.xyz/tools/qr-code-scanner/) | `apps/qrscan` |
+| Dev Formatter | [/tools/dev-formatter/](https://devsamc.xyz/tools/dev-formatter/) | `apps/dev` |
+| Code Minifier | [/tools/code-minifier/](https://devsamc.xyz/tools/code-minifier/) | `apps/minify` |
+| JavaScript Obfuscator | [/tools/javascript-obfuscator/](https://devsamc.xyz/tools/javascript-obfuscator/) | `apps/obfuscate` |
+| Background Remover | [/tools/background-remover/](https://devsamc.xyz/tools/background-remover/) | `apps/bg` |
+| Image Resizer | [/tools/image-resizer/](https://devsamc.xyz/tools/image-resizer/) | `apps/resize` |
+| PDF Compressor | [/tools/pdf-compressor/](https://devsamc.xyz/tools/pdf-compressor/) | `apps/pdfcompress` |
+| Word Counter | [/tools/word-counter/](https://devsamc.xyz/tools/word-counter/) | `apps/words` |
+| Password Generator | [/tools/password-generator/](https://devsamc.xyz/tools/password-generator/) | `apps/password` |
+| Photo Inspector | [/tools/photo-inspector/](https://devsamc.xyz/tools/photo-inspector/) | `apps/photo` |
+| Bank Statement Converter | [/tools/bank-statement-converter/](https://devsamc.xyz/tools/bank-statement-converter/) | `apps/statement` |
 
 ## Stack
 
@@ -38,6 +39,8 @@ packages/ui/src/
   layouts/            ToolLayout (head, meta, JSON-LD, header/footer)
   components/         shared page sections
   react/              Dropzone, dialogs, small controls
+  guides/             long guides for the main pages
+  worker.ts           redirects from the old subdomains
   lib/                image codecs, PDF rendering, file helpers
   styles/base.css     tokens and component styles
 scripts/              scaffolding, icons, OG images, checks
@@ -69,7 +72,7 @@ Each app is a separate Cloudflare Worker built from the repo root:
 | Deploy | `npx wrangler deploy --config apps/<tool>/wrangler.jsonc` |
 | Watch paths | `apps/<tool>/*`, `packages/*`, `package-lock.json` |
 
-The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines the custom domain. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
+The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamc.xyz/tools/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and `robots.txt` (which lists every tool's sitemap) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 
 ## License
 

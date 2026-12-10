@@ -1,3 +1,4 @@
+import { link } from "@devsam/ui/lib/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Icon, icons, Segmented, useCopy, useStored } from "@devsam/ui/react/ui";
 import { downloadBlob, formatBytes } from "@devsam/ui/lib/files";
@@ -19,10 +20,10 @@ import {
 export type Mode = "json" | "base64" | "url" | "jwt";
 
 export const MODES: { value: Mode; label: string; href: string }[] = [
-  { value: "json", label: "JSON", href: "/" },
-  { value: "base64", label: "Base64", href: "/base64/" },
-  { value: "url", label: "URL encode", href: "/url-encode/" },
-  { value: "jwt", label: "JWT", href: "/jwt-decoder/" },
+  { value: "json", label: "JSON", href: link("/") },
+  { value: "base64", label: "Base64", href: link("/base64/") },
+  { value: "url", label: "URL encode", href: link("/url-encode/") },
+  { value: "jwt", label: "JWT", href: link("/jwt-decoder/") },
 ];
 
 // ---------- Shared editor panes ----------

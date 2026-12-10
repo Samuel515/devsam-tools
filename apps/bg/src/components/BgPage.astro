@@ -1,4 +1,5 @@
 ---
+import { link } from "@devsam/ui/lib/link";
 import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
 import ToolHero from "@devsam/ui/components/ToolHero.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
@@ -20,7 +21,7 @@ export const variants = [
       "heading": "When you need a white background",
       "paragraphs": [
         "Online marketplaces, ID applications and professional profiles often require a plain white background. Product photos on white look cleaner, and many document photos are rejected if the background is busy or coloured.",
-        "This page replaces the background with pure white automatically. For passport and ID photos, crop the result to the right size afterwards with the <a href=\"https://resize.devsamc.xyz/passport-photo/\">Image Resizer</a>.",
+        "This page replaces the background with pure white automatically. For passport and ID photos, crop the result to the right size afterwards with the <a href=\"https://devsamc.xyz/tools/image-resizer/passport-photo/\">Image Resizer</a>.",
         "The cut-out keeps your photo's size and framing, up to 4,096 pixels on the longest side, so leave some space around the subject when you take the picture. Edges the AI is unsure about, such as hair and fur, are blended softly into the white rather than cut with a hard line, which avoids a grey outline. Both the PNG and JPG downloads come out on white, and Download all saves every photo as a PNG in one ZIP file."
       ],
       "list": [
@@ -94,11 +95,11 @@ const { variant: v } = Astro.props;
   <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label">Also try</h2>
     <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href="/" class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Remove background</a></li>
+      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Remove background</a></li>
       {
         variants.map((x) => (
           <li>
-            <a href={`/${x.slug}/`} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
               {x.label}
             </a>
           </li>

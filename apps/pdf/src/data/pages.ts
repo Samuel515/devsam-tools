@@ -62,7 +62,7 @@ const organizePages: ToolkitPage[] = [
       "list": [
         {
           "title": "Too big after merging?",
-          "body": "shrink the result with the <a href=\"https://pdfcompress.devsamc.xyz\">PDF Compressor</a>."
+          "body": "shrink the result with the <a href=\"https://devsamc.xyz/tools/pdf-compressor/\">PDF Compressor</a>."
         },
         {
           "title": "Need only some pages?",

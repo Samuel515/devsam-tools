@@ -1,8 +1,9 @@
 ---
 // How-to steps, features, FAQ and related tools below each tool.
 import AdSlot from "./AdSlot.astro";
+import Guide from "./Guide.astro";
 import OtherTools from "./OtherTools.astro";
-import type { ToolSlug } from "../tools";
+import { toolBase, type ToolSlug } from "../tools";
 
 interface Props {
   slug: ToolSlug;
@@ -13,6 +14,7 @@ interface Props {
   faqs: { q: string; a: string }[];
 }
 const { slug, howToTitle, steps, features, faqs } = Astro.props;
+const isMain = Astro.url.pathname.replace(/\/$/, "") === toolBase(slug);
 
 const ld = [
   {
@@ -60,6 +62,8 @@ const ld = [
   </section>
 
   <AdSlot name="inContent" class="mt-16" />
+
+  {isMain && <Guide slug={slug} />}
 
   <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="faq">
     <h2 id="faq" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>

@@ -5,8 +5,8 @@ import { readFile, mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const src = await readFile("packages/ui/src/tools.ts", "utf8");
-const tools = [...src.matchAll(/slug: "([^"]+)",\s*name: "([^"]+)",\s*short: "[^"]*",\s*tagline: "([^"]+)",\s*hue: (\d+),\s*glyph: "([^"]+)"/g)].map(
-  ([, slug, name, tagline, hue, glyph]) => ({ slug, name, tagline, hue: Number(hue), glyph }),
+const tools = [...src.matchAll(/slug: "([^"]+)",\s*name: "([^"]+)",\s*short: "[^"]*",\s*tagline: "([^"]+)",\s*hue: (\d+),\s*glyph: "([^"]+)",\s*path: "([^"]+)"/g)].map(
+  ([, slug, name, tagline, hue, glyph, path]) => ({ slug, name, tagline, hue: Number(hue), glyph, path }),
 );
 if (!tools.length) throw new Error("No tools found in tools.ts");
 
@@ -53,7 +53,7 @@ for (const t of tools) {
   <text x="80" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="#f3f5f4">${esc(t.name)}</text>
   ${lines.map((l, i) => `<text x="80" y="${392 + i * 52}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#aab3ae">${esc(l)}</text>`).join("\n  ")}
   <circle cx="88" cy="540" r="7" fill="${accent}"/>
-  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">${t.slug}.devsamc.xyz · free · private · no uploads</text>
+  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamc.xyz/tools/${t.path}</text>
 </svg>`;
   await mkdir(`apps/${t.slug}/public`, { recursive: true });
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(`apps/${t.slug}/public/og.png`);
