@@ -72,7 +72,7 @@ Each app is a separate Cloudflare Worker built from the repo root:
 | Deploy | `npx wrangler deploy --config apps/<tool>/wrangler.jsonc` |
 | Watch paths | `apps/<tool>/*`, `packages/*`, `package-lock.json` |
 
-The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamc.xyz/tools/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and `robots.txt` (which lists every tool's sitemap) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
+The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamc.xyz/tools/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and main sitemap (which includes every tool's pages) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 
 ## License
 
