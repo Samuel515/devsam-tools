@@ -2,15 +2,18 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-statement",
-  "main": "../../packages/ui/src/worker.ts",
+  "main": "./worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
     "base_path": "/tools/bank-statement-converter",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/*", "!/tools/*"]
+    "run_worker_first": ["/tools/bank-statement-converter/api/*"]
   },
+  // Only for the "I'd pay for this" button. Conversion never leaves the browser.
+  "d1_databases": [{ "binding": "DB", "database_name": "devsam-statement", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "./migrations" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1701", "simple": { "limit": 10, "period": 60 } }],
   "routes": [
     { "pattern": "devsamc.xyz/tools/bank-statement-converter", "zone_name": "devsamc.xyz" },
     { "pattern": "devsamc.xyz/tools/bank-statement-converter/*", "zone_name": "devsamc.xyz" }

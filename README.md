@@ -74,6 +74,17 @@ Each app is a separate Cloudflare Worker built from the repo root:
 
 The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamc.xyz/tools/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and main sitemap (which includes every tool's pages) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 
+### Bank Statement Converter Pro waiting list
+
+`apps/statement/worker.ts` takes the "I'd pay for this" clicks and optional emails and stores them in the D1 database `devsam-statement`. Conversion never leaves the browser.
+
+```sh
+npm run interest -w apps/statement   # how many would pay, how many left an email
+npm run emails -w apps/statement     # the email list
+```
+
+The database was created with `wrangler d1 create devsam-statement` and set up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
+
 ## License
 
 MIT

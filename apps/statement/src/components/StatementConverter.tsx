@@ -6,6 +6,7 @@ import { openPdf, PdfPasswordError } from "@devsam/ui/lib/pdf";
 import { extractPages } from "../lib/extract";
 import { parseStatement, type Section, type Statement, type Txn } from "../lib/parse";
 import { sectionName, toCsv, toXlsx } from "../lib/export";
+import { Pro } from "./Pro";
 
 const naira = new Intl.NumberFormat("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = (kobo: number | null) => (kobo === null ? "–" : naira.format(kobo / 100));
@@ -19,6 +20,7 @@ export default function StatementConverter() {
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
   const [result, setResult] = useState<Statement | null>(null);
+  const [extra, setExtra] = useState(0);
   const job = useRef(0);
 
   const reset = () => {
@@ -30,6 +32,7 @@ export default function StatementConverter() {
     setProgress("");
     setError("");
     setResult(null);
+    setExtra(0);
   };
 
   async function read(buf: ArrayBuffer, pw?: string) {
@@ -60,9 +63,10 @@ export default function StatementConverter() {
     }
   }
 
-  const onFiles = async ([f]: File[]) => {
+  const onFiles = async ([f, ...rest]: File[]) => {
     if (!f) return;
     reset();
+    setExtra(rest.length);
     setFile(f);
     const buf = await f.arrayBuffer();
     setBuffer(buf);
@@ -70,7 +74,12 @@ export default function StatementConverter() {
   };
 
   if (!file) {
-    return <Dropzone onFiles={onFiles} accept="application/pdf,.pdf" multiple={false} title="Drop your bank statement here" hint="PDF, including password-protected files" />;
+    return (
+      <div>
+        <Dropzone onFiles={onFiles} accept="application/pdf,.pdf" title="Drop your bank statement here" hint="PDF, including password-protected files" />
+        <Pro extra={0} />
+      </div>
+    );
   }
 
   const name = baseName(file.name);
@@ -143,6 +152,8 @@ export default function StatementConverter() {
           ))}
         </div>
       )}
+
+      <Pro extra={extra} />
     </div>
   );
 }
