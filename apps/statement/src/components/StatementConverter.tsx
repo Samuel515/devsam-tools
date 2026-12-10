@@ -7,6 +7,7 @@ import { extractPages } from "../lib/extract";
 import { parseStatement, type Section, type Statement, type Txn } from "../lib/parse";
 import { sectionName, toCsv, toXlsx } from "../lib/export";
 import { Pro } from "./Pro";
+import { toneClass, verdict } from "../lib/verdict";
 
 const naira = new Intl.NumberFormat("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const money = (kobo: number | null) => (kobo === null ? "–" : naira.format(kobo / 100));
@@ -159,24 +160,11 @@ export default function StatementConverter() {
 }
 
 function Verdict({ sections }: { sections: Section[] }) {
-  const bad = sections.reduce((n, s) => n + s.mismatches, 0);
-  // The first row of a table has nothing before it to check against.
-  const gaps = sections.some((s) => s.txns.filter((t) => t.check === "unchecked").length > 1);
-  const differ = sections.some((s) => s.totals === "differ");
-  const match = sections.every((s) => s.totals === "match");
-  const [tone, title, body] = bad
-    ? ["text-danger", `${bad} ${bad === 1 ? "row needs" : "rows need"} checking`, "The balance doesn't follow from the row before. These rows are marked below and in the file."]
-    : differ
-      ? ["text-danger", "The totals don't match your statement", "Your bank's summary shows different figures, so a row may be missing or misread. Compare before you use the file."]
-      : match
-        ? ["text-success", "Everything adds up", gaps ? "Money in and money out match the totals your bank printed. There's no running balance to check row by row." : "The running balance is right and the totals match the ones your bank printed."]
-        : gaps
-          ? ["text-fg", "Compare the totals with your statement", "Some rows have no running balance, so we can't check them for you."]
-          : ["text-success", "The running balance adds up", "Make sure the opening and closing balances match your statement too."];
+  const v = verdict(sections);
   return (
     <div className="min-w-0 flex-1 basis-72" role="status">
-      <p className={`font-semibold ${tone}`}>{title}</p>
-      <p className="mt-0.5 text-sm text-muted">{body}</p>
+      <p className={`font-semibold ${toneClass[v.tone]}`}>{v.title}</p>
+      <p className="mt-0.5 text-sm text-muted">{v.body}</p>
     </div>
   );
 }

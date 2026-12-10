@@ -83,6 +83,8 @@ npm run interest -w apps/statement   # how many would pay, how many left an emai
 npm run emails -w apps/statement     # the email list
 ```
 
+Bulk conversion (many statements, one combined workbook) is built but hidden until Pro launches. Try it locally with `PUBLIC_PRO_PREVIEW=1 npm run dev -w apps/statement`.
+
 The database was created with `wrangler d1 create devsam-statement` and set up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
 
 ## License
