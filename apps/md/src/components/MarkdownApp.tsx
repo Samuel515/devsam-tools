@@ -49,7 +49,7 @@ export default function MarkdownApp() {
       typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1500);
     idle(() => void loadHighlighter().then(() => setHlReady(true)));
 
-    // Shareable links: md.devsamc.xyz/?url=https://github.com/...
+    // Shareable links: devsamc.xyz/tools/markdown-reader/?url=https://github.com/...
     const remote = new URLSearchParams(location.search).get("url");
     if (remote) void openUrl(remote);
     // eslint-disable-next-line react-hooks/exhaustive-deps

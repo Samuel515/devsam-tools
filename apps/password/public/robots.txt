@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://password.devsamc.xyz/sitemap.xml

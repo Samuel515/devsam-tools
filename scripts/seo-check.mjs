@@ -54,7 +54,7 @@ for (const p of pages) {
   if (p.h1s.length !== 1) problems.push(`${id}: ${p.h1s.length} H1s`);
   if (p.title.length > 70) problems.push(`${id}: title ${p.title.length} chars`);
   if (p.description.length < 70 || p.description.length > 170) problems.push(`${id}: description ${p.description.length} chars`);
-  if (!p.canonical.endsWith(p.url)) problems.push(`${id}: canonical ${p.canonical}`);
+  if (!/^https:\/\/devsamc\.xyz\/tools\/[a-z0-9-]+\//.test(p.canonical) || !p.canonical.endsWith(p.url)) problems.push(`${id}: canonical ${p.canonical}`);
   if (!p.inSitemap) problems.push(`${id}: missing from sitemap`);
 }
 

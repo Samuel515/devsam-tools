@@ -165,7 +165,7 @@ export default function PdfCompressor({ defaultTargetKB = 0 }: { defaultTargetKB
           {targetKB > 0 && result!.fits === false && (
             <p className="mb-4 text-sm text-danger">
               Couldn't get this PDF under {label(targetKB)} without making it unreadable. The smallest version is below. Split it into parts with the{" "}
-              <a className="underline" href="https://pdf.devsamc.xyz/split-pdf/">PDF Tools</a> and compress each part.
+              <a className="underline" href="https://devsamc.xyz/tools/pdf-toolkit/split-pdf/">PDF Tools</a> and compress each part.
             </p>
           )}
           {bigger ? (

@@ -1,4 +1,5 @@
 ---
+import { link } from "@devsam/ui/lib/link";
 import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
 import ToolHero from "@devsam/ui/components/ToolHero.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
@@ -37,11 +38,11 @@ const { variant: v } = Astro.props;
   <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label">Also try</h2>
     <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href="/" class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>{mainTopic.label}</a></li>
+      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>{mainTopic.label}</a></li>
       {
         variants.map((x) => (
           <li>
-            <a href={`/${x.slug}/`} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
               {x.label}
             </a>
           </li>
@@ -64,7 +65,7 @@ const { variant: v } = Astro.props;
       { title: "GitHub-flavoured Markdown", body: "Tables, task lists, strikethrough, autolinks and fenced code blocks render just like on GitHub." },
       { title: "Syntax highlighting", body: "Code blocks are highlighted for dozens of languages, with a copy button on every block." },
       { title: "Table of contents", body: "Long documents get a sticky outline that tracks where you are as you scroll." },
-      { title: "Open from GitHub", body: "Paste a GitHub or GitLab file link and it opens instantly. Share md.devsamc.xyz/?url=… to send a formatted view." },
+      { title: "Open from GitHub", body: "Paste a GitHub or GitLab file link and it opens instantly. Share devsamc.xyz/tools/markdown-reader/?url=… to send a formatted view." },
       { title: "Private by design", body: "Files are read by your browser and never uploaded. Your text is autosaved only on this device." },
       { title: "Export anywhere", body: "Save a standalone HTML file with clean styles, print to PDF, copy the HTML, or download the .md." },
     ]}

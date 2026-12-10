@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://qr.devsamc.xyz/sitemap.xml

@@ -1,12 +1,19 @@
-// Static assets Worker. Deploy settings: README.md
+// Serves devsamc.xyz/tools/markdown-reader/. The old subdomain redirects there. Deploy settings: README.md
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-md",
+  "main": "../../packages/ui/src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "base_path": "/tools/markdown-reader",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/*", "!/tools/*"]
   },
-  "routes": [{ "pattern": "md.devsamc.xyz", "custom_domain": true }]
+  "routes": [
+    { "pattern": "md.devsamc.xyz", "custom_domain": true },
+    { "pattern": "devsamc.xyz/tools/markdown-reader", "zone_name": "devsamc.xyz" },
+    { "pattern": "devsamc.xyz/tools/markdown-reader/*", "zone_name": "devsamc.xyz" }
+  ]
 }

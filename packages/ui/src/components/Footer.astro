@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 <footer class="no-print mt-24 border-t border-line">
   <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_2fr]">
     <div>
-      <a href={site.portfolio} class="inline-flex items-center gap-2.5 font-medium tracking-tight">
+      <a href={`${site.portfolio}/tools/`} class="inline-flex items-center gap-2.5 font-medium tracking-tight">
         <span class="grid size-8 place-items-center rounded-lg border border-line-strong font-mono text-[13px] font-semibold text-accent" aria-hidden="true">S/</span>
         devsam tools
       </a>
@@ -45,7 +45,8 @@ const year = new Date().getFullYear();
       <div>
         <p class="label mb-3">About</p>
         <ul class="space-y-2 text-sm text-muted">
-          <li><a href="/privacy/" class="transition-colors hover:text-fg">Privacy</a></li>
+          <li><a href={`${site.portfolio}/tools/privacy/`} class="transition-colors hover:text-fg">Privacy</a></li>
+          <li><a href={`${site.portfolio}/tools/guides/`} class="transition-colors hover:text-fg">Guides</a></li>
           <li><a href={`${site.portfolio}/terms/`} class="transition-colors hover:text-fg">Terms</a></li>
           <li><a href={`${site.portfolio}/about/`} class="transition-colors hover:text-fg">About</a></li>
           <li><a href={`${site.portfolio}/contact/`} class="transition-colors hover:text-fg">Contact</a></li>

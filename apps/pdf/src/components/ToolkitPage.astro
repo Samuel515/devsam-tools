@@ -1,4 +1,5 @@
 ---
+import { link } from "@devsam/ui/lib/link";
 import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
 import ToolHero from "@devsam/ui/components/ToolHero.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
@@ -56,14 +57,14 @@ const wide = m === "edit" || m === "sign" || m === "forms";
     m !== "hub" && (
       <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="all-pdf-tools">
         <h2 id="all-pdf-tools" class="label">
-          More PDF tools · <a href="/" class="normal-case text-accent hover:underline">see all</a>
+          More PDF tools · <a href={link("/")} class="normal-case text-accent hover:underline">see all</a>
         </h2>
         <ul class="mt-4 flex flex-wrap gap-2">
           {pages
             .filter((x) => x.slug && x.slug !== p.slug)
             .map((x) => (
               <li>
-                <a href={`/${x.slug}/`} class="pill transition-colors hover:text-fg">
+                <a href={link(`/${x.slug}/`)} class="pill transition-colors hover:text-fg">
                   {x.label}
                 </a>
               </li>

@@ -1,5 +1,7 @@
 ---
 // Article section for landing pages. Strings may contain inline HTML.
+import { linkHtml } from "../lib/link";
+
 export type Topic = {
   heading: string;
   paragraphs: readonly string[];
@@ -18,18 +20,18 @@ const { topic } = Astro.props;
 <section class="no-print mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="topic">
   <article class="prose max-w-3xl">
     <h2 id="topic" class="!mt-0 !border-0 !pb-0 text-2xl sm:text-3xl">{topic.heading}</h2>
-    {topic.paragraphs.map((p) => <p set:html={p} />)}
+    {topic.paragraphs.map((p) => <p set:html={linkHtml(p)} />)}
     {
       topic.list && (
         <ul>
           {topic.list.map((i) => (
             <li>
-              <strong>{i.title}</strong> <Fragment set:html={i.body} />
+              <strong>{i.title}</strong> <Fragment set:html={linkHtml(i.body)} />
             </li>
           ))}
         </ul>
       )
     }
-    {topic.outro && <p set:html={topic.outro} />}
+    {topic.outro && <p set:html={linkHtml(topic.outro)} />}
   </article>
 </section>

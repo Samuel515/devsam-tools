@@ -30,6 +30,8 @@ export type Tool = {
   hue: number;
   /** Two-letter glyph shown in the tool's icon. */
   glyph: string;
+  /** The tool lives at devsamc.xyz/tools/<path>/. */
+  path: string;
   /** Closely related tools, shown first in "Related tools". */
   related: ToolSlug[];
 };
@@ -42,6 +44,7 @@ export const tools: Tool[] = [
     tagline: "Open, read, edit and export Markdown files.",
     hue: 255,
     glyph: "MD",
+    path: "markdown-reader",
     related: ["dev", "words", "pdf"],
   },
   {
@@ -51,6 +54,7 @@ export const tools: Tool[] = [
     tagline: "Convert between PNG, JPG, WebP, AVIF, GIF, BMP, ICO and HEIC.",
     hue: 45,
     glyph: "IM",
+    path: "image-converter",
     related: ["compress", "resize", "bg"],
   },
   {
@@ -60,6 +64,7 @@ export const tools: Tool[] = [
     tagline: "Turn PDF pages into PNG, JPG or WebP images.",
     hue: 25,
     glyph: "P→",
+    path: "pdf-to-image",
     related: ["pdf", "pdfcompress", "image"],
   },
   {
@@ -69,6 +74,7 @@ export const tools: Tool[] = [
     tagline: "Shrink and resize images in bulk without visible quality loss.",
     hue: 185,
     glyph: "CP",
+    path: "image-compressor",
     related: ["resize", "image", "pdfcompress"],
   },
   {
@@ -78,6 +84,7 @@ export const tools: Tool[] = [
     tagline: "Edit, sign, merge, split, protect and unlock PDFs.",
     hue: 350,
     glyph: "PDF",
+    path: "pdf-toolkit",
     related: ["pdfcompress", "pdf2img", "image"],
   },
   {
@@ -87,6 +94,7 @@ export const tools: Tool[] = [
     tagline: "Make QR codes for links, Wi-Fi, contacts and more.",
     hue: 295,
     glyph: "QR",
+    path: "qr-code-generator",
     related: ["qrscan", "password", "resize"],
   },
   {
@@ -96,6 +104,7 @@ export const tools: Tool[] = [
     tagline: "Scan QR codes with your camera or an image.",
     hue: 280,
     glyph: "SC",
+    path: "qr-code-scanner",
     related: ["qr", "image", "password"],
   },
   {
@@ -105,6 +114,7 @@ export const tools: Tool[] = [
     tagline: "Format JSON, encode Base64 and URLs, and decode JWTs.",
     hue: 85,
     glyph: "{}",
+    path: "dev-formatter",
     related: ["minify", "obfuscate", "md"],
   },
   {
@@ -114,6 +124,7 @@ export const tools: Tool[] = [
     tagline: "Minify JavaScript, CSS, HTML and JSON to make them smaller.",
     hue: 215,
     glyph: "MN",
+    path: "code-minifier",
     related: ["obfuscate", "dev", "compress"],
   },
   {
@@ -123,6 +134,7 @@ export const tools: Tool[] = [
     tagline: "Protect JavaScript source code from copying and tampering.",
     hue: 140,
     glyph: "OB",
+    path: "javascript-obfuscator",
     related: ["minify", "dev", "password"],
   },
   {
@@ -132,6 +144,7 @@ export const tools: Tool[] = [
     tagline: "Remove image backgrounds automatically with AI, in your browser.",
     hue: 320,
     glyph: "BG",
+    path: "background-remover",
     related: ["resize", "image", "compress"],
   },
   {
@@ -141,6 +154,7 @@ export const tools: Tool[] = [
     tagline: "Resize and crop images for Instagram, WhatsApp, passports and more.",
     hue: 60,
     glyph: "RS",
+    path: "image-resizer",
     related: ["compress", "bg", "image"],
   },
   {
@@ -150,6 +164,7 @@ export const tools: Tool[] = [
     tagline: "Make PDF files smaller for email and upload limits.",
     hue: 10,
     glyph: "PC",
+    path: "pdf-compressor",
     related: ["pdf", "compress", "pdf2img"],
   },
   {
@@ -159,6 +174,7 @@ export const tools: Tool[] = [
     tagline: "Count words, characters, sentences and reading time.",
     hue: 235,
     glyph: "WC",
+    path: "word-counter",
     related: ["md", "dev", "password"],
   },
   {
@@ -168,6 +184,7 @@ export const tools: Tool[] = [
     tagline: "Create strong passwords and passphrases you can trust.",
     hue: 165,
     glyph: "PW",
+    path: "password-generator",
     related: ["qr", "dev", "obfuscate"],
   },
   {
@@ -177,6 +194,7 @@ export const tools: Tool[] = [
     tagline: "See a photo's hidden details, check where it's been, and remove metadata.",
     hue: 110,
     glyph: "PI",
+    path: "photo-inspector",
     related: ["image", "bg", "compress"],
   },
   {
@@ -186,14 +204,17 @@ export const tools: Tool[] = [
     tagline: "Turn PDF bank statements into Excel and check that every balance adds up.",
     hue: 200,
     glyph: "ST",
+    path: "bank-statement-converter",
     related: ["pdf", "pdfcompress", "pdf2img"],
   },
 ];
-
-export const toolUrl = (slug: ToolSlug) => `https://${slug}.devsamc.xyz`;
 
 export const getTool = (slug: ToolSlug): Tool => {
   const t = tools.find((x) => x.slug === slug);
   if (!t) throw new Error(`Unknown tool: ${slug}`);
   return t;
 };
+
+export const origin = "https://devsamc.xyz";
+export const toolBase = (slug: ToolSlug) => `/tools/${getTool(slug).path}`;
+export const toolUrl = (slug: ToolSlug) => `${origin}${toolBase(slug)}/`;

@@ -1,3 +1,4 @@
+import { link } from "@devsam/ui/lib/link";
 import { useState } from "react";
 import { Dropzone } from "@devsam/ui/react/Dropzone";
 import { Icon, icons, Spinner } from "@devsam/ui/react/ui";
@@ -100,7 +101,7 @@ export default function Security({ action }: { action: "unlock" | "protect" }) {
       {action === "unlock" && st === "restrictions" && <p className="text-sm text-muted">This PDF opens without a password but restricts printing, copying or editing. Unlocking removes those restrictions.</p>}
       {action === "protect" && st !== "none" && (
         <p className="text-sm text-muted">
-          This PDF is already protected. <a className="text-accent underline" href="/unlock-pdf/">Unlock it</a> first, then add a new password.
+          This PDF is already protected. <a className="text-accent underline" href={link("/unlock-pdf/")}>Unlock it</a> first, then add a new password.
         </p>
       )}
 
@@ -145,7 +146,7 @@ export default function Security({ action }: { action: "unlock" | "protect" }) {
               </fieldset>
               <p className="text-xs text-subtle">
                 Encrypted with AES-256. Keep the password safe: it can't be recovered. Need a strong one? Try the{" "}
-                <a className="underline" href="https://password.devsamc.xyz">
+                <a className="underline" href="https://devsamc.xyz/tools/password-generator/">
                   Password Generator
                 </a>
                 .

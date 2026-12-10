@@ -25,7 +25,7 @@ export const hubPage: ToolkitPage = {
     list: [
       { title: "Sign a document:", body: "use <a href=\"/sign-pdf/\">Sign PDF</a> to upload, draw or type your signature and place it anywhere." },
       { title: "Change some text:", body: "use <a href=\"/edit-pdf/\">Edit PDF</a> to cover the old text with a whiteout box and type the new text on top." },
-      { title: "File too big to upload?", body: "shrink it with the <a href=\"https://pdfcompress.devsamc.xyz\">PDF Compressor</a>." },
+      { title: "File too big to upload?", body: "shrink it with the <a href=\"https://devsamc.xyz/tools/pdf-compressor/\">PDF Compressor</a>." },
     ],
   },
   steps: [
@@ -366,7 +366,7 @@ export const extraPages: ToolkitPage[] = [
         "This tool uses AES-256, the strongest encryption PDFs support, which every modern PDF reader can open.",
       ],
       list: [
-        { title: "Need a strong password?", body: "create one with the <a href=\"https://password.devsamc.xyz\">Password Generator</a>." },
+        { title: "Need a strong password?", body: "create one with the <a href=\"https://devsamc.xyz/tools/password-generator/\">Password Generator</a>." },
         { title: "Restrictions:", body: "you can also block printing, copying or editing. Respectable readers enforce these, but they're weaker than the open password." },
       ],
     },
