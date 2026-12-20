@@ -21,7 +21,7 @@ const { page: v } = Astro.props;
   description={v?.description ?? "Make PDFs smaller for email, WhatsApp and upload limits, or to an exact size like 200 KB. Compress scans by up to 90%. Free, private, nothing is uploaded."}
 >
   {v && <Breadcrumbs slug="pdfcompress" current={v.label} />}
-  <ToolHero slug="pdfcompress"
+  <ToolHero
     title={v?.h1 ?? "Make your PDF smaller"}
     intro={v?.intro ?? "Shrink scanned documents and image-heavy PDFs to fit email, WhatsApp and upload limits, without sending them to anyone."}
     chips={["Files never uploaded", "Free, no limits", "No watermark"]}
@@ -29,7 +29,7 @@ const { page: v } = Astro.props;
 
   <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label !font-sans">Also try</h2>
-    <ul class="mt-2 flex flex-wrap gap-2">
+    <ul class="mt-2 -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
       <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Compress PDF</a></li>
       {
         pages.map((x) => (

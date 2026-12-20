@@ -108,7 +108,7 @@ const { variant: v } = Astro.props;
     "See what a photo says about itself: where and when it was taken, the camera, AI labels and signs it was shared or edited. Remove metadata in one click. Free, no uploads."}
 >
   {v && <Breadcrumbs slug="photo" current={v.label} />}
-  <ToolHero slug="photo"
+  <ToolHero
     title={v?.h1 ?? "Inspect a photo: where it's from and what it hides"}
     intro={v?.intro ?? "See the location, date, camera, AI labels and signs of sharing or editing hidden in any photo, then remove them in one click."}
     chips={["Photos never uploaded", "Free and unlimited", "JPG, PNG, WebP, HEIC"]}
@@ -116,7 +116,7 @@ const { variant: v } = Astro.props;
 
   <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label !font-sans">Also try</h2>
-    <ul class="mt-2 flex flex-wrap gap-2">
+    <ul class="mt-2 -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
       <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Photo inspector</a></li>
       {
         variants.map((x) => (

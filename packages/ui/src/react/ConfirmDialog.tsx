@@ -38,7 +38,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel = "Confirm",
       onClick={(e) => {
         if (e.target === e.currentTarget) onCancel();
       }}
-      className="confirm-dialog m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-line-strong bg-elev p-0 text-fg shadow-2xl"
+      className="confirm-dialog m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border-[3px] border-ink bg-elev p-0 text-fg shadow-[6px_6px_0_var(--ink)]"
     >
       <div className="p-6">
         <h2 id={titleId} className="text-lg font-semibold tracking-tight">
