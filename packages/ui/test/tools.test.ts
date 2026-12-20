@@ -57,3 +57,7 @@ test("guide links match the articles on the homepage app", () => {
   assert.ok(slugs(guidesFor("pdfcompress")).includes("compress-pdf-under-1mb-2mb"));
   assert.deepEqual(guidesFor("dev"), []);
 });
+
+test("a file lists the tool named for its type first", () => {
+  assert.equal(toolsForFile("IMG_1.HEIC", "")[0]?.slug, "image");
+});

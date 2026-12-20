@@ -1,0 +1,62 @@
+---
+// "Which tool opens this?" Picks tools by file type. The file is only looked at, never read or uploaded.
+---
+
+<div data-any-file>
+  <label class="dropzone px-5 py-7 shadow-[5px_5px_0_var(--ink)]" data-active="false">
+    <input type="file" class="sr-only" />
+    <span class="tile size-11 bg-yellow!" aria-hidden="true">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg>
+    </span>
+    <span class="text-lg font-bold">Drop any file to find the right tool</span>
+    <span class="text-sm font-medium text-muted">or <span class="underline decoration-2 underline-offset-2">pick one</span>. It stays on your device.</span>
+  </label>
+  <div class="mt-4 empty:hidden" aria-live="polite" data-result></div>
+</div>
+
+<script>
+  import { toolsForFile, getTool } from "@devsam/ui/tools.ts";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-any-file]")) {
+    const zone = box.querySelector("label")!;
+    const input = box.querySelector("input")!;
+    const out = box.querySelector<HTMLElement>("[data-result]")!;
+
+    const show = (file: File) => {
+      const found = toolsForFile(file.name, file.type);
+      out.replaceChildren();
+      const p = document.createElement("p");
+      p.className = "text-sm font-semibold";
+      if (!found.length) {
+        p.append("No tool for this file yet. ");
+        const a = Object.assign(document.createElement("a"), { href: "#tools", textContent: "Browse all tools below." });
+        a.className = "underline decoration-2 underline-offset-2";
+        p.append(a);
+        out.append(p);
+        return;
+      }
+      p.textContent = `Tools for ${file.name}:`;
+      const list = document.createElement("div");
+      list.className = "mt-3 flex flex-wrap justify-center gap-2";
+      for (const t of found) {
+        const a = Object.assign(document.createElement("a"), { href: `/${getTool(t.slug).path}/`, textContent: `Open ${t.name}` });
+        a.className = "btn btn-primary btn-sm";
+        list.append(a);
+      }
+      out.append(p, list);
+    };
+
+    input.addEventListener("change", () => input.files?.[0] && show(input.files[0]));
+    let depth = 0;
+    zone.addEventListener("dragenter", (e) => { e.preventDefault(); depth++; zone.dataset.active = "true"; });
+    zone.addEventListener("dragover", (e) => e.preventDefault());
+    zone.addEventListener("dragleave", () => { depth = Math.max(0, depth - 1); if (!depth) zone.dataset.active = "false"; });
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      depth = 0;
+      zone.dataset.active = "false";
+      const f = e.dataTransfer?.files[0];
+      if (f) show(f);
+    });
+  }
+</script>
