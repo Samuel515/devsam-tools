@@ -78,28 +78,20 @@ const { variant: v } = Astro.props;
     "Remove image backgrounds automatically with AI. Get a transparent PNG or a new colour background in seconds. Free, unlimited, and your photos never leave your device."}
 >
   {v && <Breadcrumbs slug="bg" current={v.label} />}
-  <ToolHero
+  <ToolHero slug="bg"
     title={v?.h1 ?? "Remove the background from any photo"}
     intro={v?.intro ?? "AI cuts out people, products and objects in seconds. Download a transparent PNG, or put the subject on a new colour."}
     chips={["Photos never uploaded", "Free and unlimited", "Full resolution"]}
   />
 
-  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
-      <BgRemover client:load defaultBg={v?.bg} />
-    </div>
-  </section>
-
-  <AdSlot name="belowTool" class="mt-10" />
-
-  <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
-    <h2 id="variants" class="label">Also try</h2>
-    <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Remove background</a></li>
+  <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
+    <h2 id="variants" class="label !font-sans">Also try</h2>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Remove background</a></li>
       {
         variants.map((x) => (
           <li>
-            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill", x.slug === v?.slug && "!bg-ink !text-bg"]}>
               {x.label}
             </a>
           </li>
@@ -107,6 +99,14 @@ const { variant: v } = Astro.props;
       }
     </ul>
   </section>
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <BgRemover client:load defaultBg={v?.bg} />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
 
   <TopicSection topic={v?.topic ?? {
       "heading": "How AI background removal works",

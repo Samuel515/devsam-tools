@@ -21,28 +21,20 @@ const { page: v } = Astro.props;
   description={v?.description ?? "Make PDFs smaller for email, WhatsApp and upload limits, or to an exact size like 200 KB. Compress scans by up to 90%. Free, private, nothing is uploaded."}
 >
   {v && <Breadcrumbs slug="pdfcompress" current={v.label} />}
-  <ToolHero
+  <ToolHero slug="pdfcompress"
     title={v?.h1 ?? "Make your PDF smaller"}
     intro={v?.intro ?? "Shrink scanned documents and image-heavy PDFs to fit email, WhatsApp and upload limits, without sending them to anyone."}
     chips={["Files never uploaded", "Free, no limits", "No watermark"]}
   />
 
-  <section id="tool" class="mx-auto max-w-4xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
-      <PdfCompressor client:load defaultTargetKB={v?.targetKB ?? 0} />
-    </div>
-  </section>
-
-  <AdSlot name="belowTool" class="mt-10" />
-
-  <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
-    <h2 id="variants" class="label">Also try</h2>
-    <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Compress PDF</a></li>
+  <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
+    <h2 id="variants" class="label !font-sans">Also try</h2>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Compress PDF</a></li>
       {
         pages.map((x) => (
           <li>
-            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill", x.slug === v?.slug && "!bg-ink !text-bg"]}>
               {x.label}
             </a>
           </li>
@@ -50,6 +42,14 @@ const { page: v } = Astro.props;
       }
     </ul>
   </section>
+  <section id="tool" class="mx-auto max-w-4xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <PdfCompressor client:load defaultTargetKB={v?.targetKB ?? 0} />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
 
   <TopicSection topic={v?.topic ?? generalTopic} />
 

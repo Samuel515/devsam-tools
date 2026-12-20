@@ -11,14 +11,14 @@ import QrScanTool from "./QrScanTool";
   title="QR Code Scanner — Scan with Camera or Image | devsam"
   description="Scan QR codes with your camera or by uploading an image. Fast, private, and works in your browser. Copy text, open links, and decode QR codes instantly."
 >
-  <ToolHero
+  <ToolHero slug="qrscan"
     title="Scan a QR code"
     intro="Use your camera for live scanning, or drop an image when the code is on your screen. Everything is decoded in your browser."
     chips={["Camera or image", "Instant decode", "Private"]}
   />
 
   <section id="tool" class="mx-auto max-w-4xl px-4 sm:px-6">
-    <div class="card p-4 sm:p-6">
+    <div class="panel p-4 sm:p-6">
       <QrScanTool client:load />
     </div>
   </section>

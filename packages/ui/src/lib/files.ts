@@ -1,5 +1,6 @@
 // File helpers shared by the tools. Everything runs in the browser.
 import { zipSync } from "fflate";
+import { celebrateResult } from "./celebrate.ts";
 
 export function formatBytes(n: number): string {
   if (!Number.isFinite(n)) return "–";
@@ -27,6 +28,7 @@ export function downloadBlob(blob: Blob, filename: string) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  celebrateResult();
 }
 
 /** Makes names unique inside one ZIP: a.png, a (2).png, ... */

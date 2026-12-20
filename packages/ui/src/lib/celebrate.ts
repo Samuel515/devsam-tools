@@ -11,6 +11,16 @@ export function createGate(): (key: string) => boolean {
   };
 }
 
+/** Counts jobs: next() when new input arrives, finish() is true once per job. */
+export function createJobs() {
+  const gate = createGate();
+  let n = 0;
+  return {
+    next: () => void n++,
+    finish: () => gate(`job-${n}`),
+  };
+}
+
 const firstTime = createGate();
 const colors = Object.values(fills);
 
@@ -52,4 +62,32 @@ export function celebrate(from: Element, jobKey: string): void {
     };
     requestAnimationFrame(frame);
   }
+}
+
+// Page-wide: a new job starts when the visitor gives a tool new input.
+const jobs = createJobs();
+let watching = false;
+
+function watchJobs() {
+  if (watching || typeof document === "undefined") return;
+  watching = true;
+  const bump = () => jobs.next();
+  document.addEventListener("change", bump, true);
+  document.addEventListener("input", bump, true);
+  document.addEventListener("drop", bump, true);
+  document.addEventListener("paste", (e) => e.clipboardData?.files.length && bump(), true);
+  document.addEventListener(
+    "click",
+    (e) => (e.target as Element | null)?.closest?.(".seg > button, [role='tab'], [role='radio']") && bump(),
+    true,
+  );
+}
+if (typeof document !== "undefined") watchJobs();
+
+/** Confetti from the button the visitor just used, once per job. Used by downloadBlob and useCopy. */
+export function celebrateResult(from?: Element | null): void {
+  if (typeof document === "undefined") return;
+  const origin = from ?? (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
+  if (!origin || !jobs.finish()) return;
+  celebrate(origin, `result-${Date.now()}-${Math.random()}`);
 }

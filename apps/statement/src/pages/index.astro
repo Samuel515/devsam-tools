@@ -16,14 +16,14 @@ const proPreview = import.meta.env.PUBLIC_PRO_PREVIEW === "1";
   title="Bank Statement to Excel Converter: Free and Private"
   description="Convert a PDF bank statement to Excel or CSV in your browser. Every running balance is checked, and your statement is never uploaded."
 >
-  <ToolHero
+  <ToolHero slug="statement"
     title="Convert your bank statement to Excel"
     intro="Drop in the PDF from your bank and get a clean spreadsheet, with the figures checked for you. Works with OPay, PalmPay, Moniepoint, UBA and more."
     chips={["Never uploaded", "Balances checked", "Free, no sign-up"]}
   />
 
   <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
+    <div class="panel p-3 sm:p-5">
       {proPreview ? <BulkConverter client:load /> : <StatementConverter client:load />}
     </div>
   </section>

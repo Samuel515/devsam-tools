@@ -125,7 +125,7 @@ export default function PagePicker({ action }: { action: "remove" | "extract" })
                   <PdfThumb doc={loaded.doc} pageNumber={i + 1} width={140} />
                 </span>
                 {on && (
-                  <span className={`absolute top-2 right-2 grid size-6 place-items-center rounded-full text-white ${action === "remove" ? "bg-danger" : "bg-accent"}`}>
+                  <span className={`absolute top-2 right-2 grid size-6 place-items-center rounded-full border-2 border-ink ${action === "remove" ? "bg-danger text-white" : "bg-accent text-accent-fg"}`}>
                     <Icon d={action === "remove" ? icons.close : icons.check} className="size-3.5" />
                   </span>
                 )}
