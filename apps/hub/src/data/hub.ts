@@ -1,17 +1,16 @@
-// Home page listing: which group each tool sits in and a longer description than its tagline.
-// Names, taglines, hues and paths come from packages/ui/src/tools.ts.
+// Home page listing: a longer description than each tool's tagline.
+// Names, taglines, categories, hues and paths come from packages/ui/src/tools.ts.
 import { getTool, type Tool, type ToolSlug } from "@devsam/ui/tools.ts";
 
 /** Accent hue for pages that aren't a tool. */
 export const hub = { hue: 165 };
 
-type Listing = { category: string; description: string };
+type Listing = { description: string };
 
 const listings: [ToolSlug, Listing][] = [
   [
     "statement",
     {
-      category: "Money",
       description:
         "Bank Statement Converter turns a PDF statement into Excel or CSV and checks that every balance adds up. Tested with OPay, PalmPay, Moniepoint and UBA statements, and the file never leaves your device.",
     },
@@ -19,7 +18,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "md",
     {
-      category: "Writing & text",
       description:
         "Markdown Reader opens .md files in a clean reading view, lets you edit them, and exports to PDF or HTML. It runs in your browser, so notes, READMEs, and docs stay on your device.",
     },
@@ -27,7 +25,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "image",
     {
-      category: "Images",
       description:
         "Image Converter changes images between formats like PNG, JPG, WebP, AVIF, GIF, BMP, ICO, and HEIC. It handles conversion in the browser, which is useful for quick format fixes without uploading files to a server.",
     },
@@ -35,7 +32,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "pdf2img",
     {
-      category: "PDF",
       description:
         "PDF to Image turns PDF pages into PNG, JPG, or WebP images. It's useful when you need a page as an image for sharing, previews, slides, or social posts.",
     },
@@ -43,7 +39,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "compress",
     {
-      category: "Images",
       description:
         "Image Compressor reduces image file size while keeping visual quality. It supports bulk compression and target file sizes, making it useful for web uploads, email attachments, and faster pages.",
     },
@@ -51,7 +46,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "pdf",
     {
-      category: "PDF",
       description:
         "PDF Tools covers everyday document work in one place: edit and sign PDFs, fill in forms, merge, split, crop, add page numbers or a watermark, redact private details, and add or remove passwords. Everything runs in the browser without uploading files.",
     },
@@ -59,7 +53,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "qr",
     {
-      category: "QR & sharing",
       description:
         "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use.",
     },
@@ -67,7 +60,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "qrscan",
     {
-      category: "QR & sharing",
       description:
         "QR Code Scanner reads QR codes from your camera or from an image you drop in. It gives you the decoded content quickly, with actions like opening links, copying text, and scanning again without leaving the page.",
     },
@@ -75,7 +67,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "dev",
     {
-      category: "Developer tools",
       description:
         "Dev Formatter is a set of small developer utilities for formatting JSON, encoding and decoding Base64, encoding URLs, and decoding JWTs. It's handy for quick debugging and data checks in the browser.",
     },
@@ -83,7 +74,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "minify",
     {
-      category: "Developer tools",
       description:
         "Code Minifier shrinks JavaScript, CSS, HTML, and JSON by removing unnecessary characters. It's useful when you want smaller assets or quick minified output for testing and delivery.",
     },
@@ -91,7 +81,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "obfuscate",
     {
-      category: "Developer tools",
       description:
         "JavaScript Obfuscator makes JavaScript harder to read and copy by transforming code structure and identifiers. It's useful for client-side code you want to add friction to, while keeping in mind that browser code can still be inspected.",
     },
@@ -99,7 +88,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "bg",
     {
-      category: "Images",
       description:
         "Background Remover cuts out image backgrounds in the browser using AI for photos and a dedicated mode for signatures or logos. It's useful for product photos, profile pictures, and clean transparent assets.",
     },
@@ -107,7 +95,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "resize",
     {
-      category: "Images",
       description:
         "Image Resizer crops and resizes images for common sizes like social posts, profile photos, passports, and custom dimensions. It helps you get the right size without stretching or guessing.",
     },
@@ -115,7 +102,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "pdfcompress",
     {
-      category: "PDF",
       description:
         "PDF Compressor reduces PDF file size for email, portals, and upload limits. It can also aim for a target size, which is useful when a form requires a strict maximum.",
     },
@@ -123,7 +109,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "words",
     {
-      category: "Writing & text",
       description:
         "Word Counter counts words, characters, sentences, paragraphs, and reading time. It's useful for essays, posts, scripts, and any writing where length matters.",
     },
@@ -131,7 +116,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "password",
     {
-      category: "QR & sharing",
       description:
         "Password Generator creates strong random passwords and memorable passphrases. It uses cryptographic randomness in the browser, so you can generate credentials without sending them anywhere.",
     },
@@ -139,7 +123,6 @@ const listings: [ToolSlug, Listing][] = [
   [
     "photo",
     {
-      category: "Images",
       description:
         "Photo Inspector shows what a photo says about itself: when and where it was taken, the camera, the app that saved it, AI labels and Content Credentials, and clues about how it was shared. It can then remove the metadata, without re-saving the image, before you share it.",
     },
@@ -150,7 +133,7 @@ export type HubTool = Tool & Listing;
 
 export const hubTools: HubTool[] = listings.map(([slug, l]) => ({ ...getTool(slug), ...l }));
 
-export const hubCategories = [...new Set(hubTools.map((t) => t.category))];
+export { categories as hubCategories } from "@devsam/ui/tools.ts";
 
 /** Shown on the Contact page. */
 export const elsewhere = {
