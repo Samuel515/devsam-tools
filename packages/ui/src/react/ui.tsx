@@ -94,5 +94,5 @@ export function useStored<T>(key: string, initial: T) {
 }
 
 export function ToolCard({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`card p-3 sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`panel p-3 sm:p-5 ${className}`}>{children}</div>;
 }

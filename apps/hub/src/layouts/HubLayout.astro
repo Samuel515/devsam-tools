@@ -5,8 +5,9 @@ import Header from "@devsam/ui/components/Header.astro";
 import Footer from "@devsam/ui/components/Footer.astro";
 import { origin } from "@devsam/ui/tools.ts";
 import { adsense, adsEnabled, site } from "@devsam/ui/config.ts";
-import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
+import sansFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import { fillFor } from "@devsam/ui/palette.ts";
 import { hub } from "../data/hub";
 
 interface Props {
@@ -25,24 +26,22 @@ const ogImage = `${origin}/og.png`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" style={`--hue: ${hub.hue}`}>
+<html lang="en" data-theme="light" style={`--hue: ${hub.hue}; --fill: ${fillFor(hub.hue)}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={geistMonoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex" />}
 
     <script is:inline>
       (() => {
         let t = null;
         try { t = localStorage.getItem("theme"); } catch {}
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
+        if (t !== "dark") t = "light";
         document.documentElement.dataset.theme = t;
       })();
     </script>
