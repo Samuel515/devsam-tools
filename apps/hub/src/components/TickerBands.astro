@@ -1,0 +1,34 @@
+---
+// Two tilted, scrolling bands under the hero. Decoration only.
+import { getTool, popularOrder } from "@devsam/ui/tools.ts";
+
+const jobs = popularOrder.map((s) => getTool(s).keywords[0]!.toUpperCase());
+const promises = ["NO UPLOADS", "NO SIGN-UP", "FREE", "OPEN SOURCE", "WORKS OFFLINE"];
+const row = (items: string[]) => items.join("  ✶  ") + "  ✶  ";
+---
+
+<div class="bands relative overflow-hidden py-10" aria-hidden="true">
+  <div class="band -rotate-3 bg-yellow"><div class="track">{row(jobs)}{row(jobs)}</div></div>
+  <div class="band band--back mt-3 rotate-2 bg-[#FF8FB8]"><div class="track track--rev">{row(promises).repeat(3)}{row(promises).repeat(3)}</div></div>
+</div>
+
+<style>
+  .band {
+    width: 110%;
+    margin-left: -5%;
+    border-block: 3px solid var(--ink);
+    color: #111;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    padding: 0.6rem 0;
+  }
+  .track { display: inline-block; animation: slide 60s linear infinite; }
+  .track--rev { animation-direction: reverse; animation-duration: 45s; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; }
+  }
+</style>

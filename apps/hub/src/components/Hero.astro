@@ -1,0 +1,112 @@
+---
+// Top of the homepage: headline, the drop-any-file box and the throwable stickers.
+import DropAnyFile from "./DropAnyFile.astro";
+import { tools } from "@devsam/ui/tools.ts";
+import { fills } from "@devsam/ui/palette.ts";
+
+const colours = Object.values(fills);
+const labels = ["JPG", "PDF", "PNG", "HEIC", "QR", "ZIP", "✂", "★", "{ }", "Aa"];
+---
+
+<section id="hero" class="relative overflow-hidden border-b-[3px] border-ink bg-cream" data-hero>
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-14 pb-16 text-center sm:px-6 sm:pt-20 sm:pb-20">
+    <h1 class="max-w-3xl text-[clamp(2.3rem,6.5vw,4.6rem)] leading-[0.98] text-balance" data-avoid>
+      Your files never leave your device.
+    </h1>
+    <p class="mt-5 text-lg font-semibold sm:text-xl" data-avoid>
+      {tools.length} free tools. No uploads, no sign-up.
+    </p>
+    <div class="mt-8 w-full max-w-xl" data-avoid>
+      <DropAnyFile />
+    </div>
+  </div>
+
+  <div class="stickers pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+    {
+      labels.map((l, i) => (
+        <div
+          class:list={["sticker pointer-events-auto", i >= 5 && "max-sm:hidden"]}
+          style={`background:${colours[i % colours.length]}; --tilt:${(i % 2 ? 1 : -1) * (4 + ((i * 7) % 9))}deg`}
+          data-sticker
+        >
+          <span>{l}</span>
+          {i === 0 && (
+            <span class="throw-note" data-note>
+              <svg viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M100 58c-20 6-52 2-70-16" />
+                <path d="M34 33l-6 10 11 1" />
+              </svg>
+              throw me!
+            </span>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: #111;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  }
+  .sticker.ready { opacity: 1; }
+  .sticker.dropping { animation: drop-in 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .sticker:active { cursor: grabbing; }
+  .sticker:hover > span:first-child { animation: wiggle 0.4s ease-in-out; }
+  .throw-note {
+    position: absolute;
+    left: 58px;
+    top: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fg);
+    white-space: nowrap;
+    transform: rotate(-6deg);
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .throw-note svg { width: 70px; height: 40px; margin-left: -18px; transform: scaleX(-1) rotate(-160deg); }
+  .throw-note.gone { opacity: 0; }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translate(var(--x, 0), calc(var(--y, 0px) - 120px)) rotate(calc(var(--r, 0deg) - 40deg)); }
+    to { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(-10deg); }
+    70% { transform: rotate(8deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticker { cursor: default; }
+    .sticker.dropping, .sticker:hover > span:first-child { animation: none; }
+    .throw-note { display: none; }
+  }
+</style>
+
+<script>
+  import { startStickers } from "./Stickers.ts";
+  startStickers();
+</script>

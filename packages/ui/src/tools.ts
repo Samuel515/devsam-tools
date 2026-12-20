@@ -301,5 +301,8 @@ export function searchTools(query: string): Tool[] {
 export function toolsForFile(name: string, mime: string): Tool[] {
   const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
   const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime === "application/pdf" ? ["pdf"] : [];
-  return byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
+  const fits = byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
+  // A tool with a job that starts with this type ("heic to jpg") goes first.
+  const named = (t: Tool) => t.keywords.some((w) => kinds.some((k) => w.startsWith(k + " ")));
+  return [...fits.filter(named), ...fits.filter((t) => !named(t))];
 }
