@@ -1,8 +1,11 @@
 ---
-// How-to steps, features, FAQ and related tools below each tool.
+// Everything below the tool: steps, nearby tools, features, guide, FAQ, guides and the full list.
 import AdSlot from "./AdSlot.astro";
 import Guide from "./Guide.astro";
 import OtherTools from "./OtherTools.astro";
+import RelatedGuides from "./RelatedGuides.astro";
+import AllTools from "./AllTools.astro";
+import { fills } from "../palette.ts";
 import { toolBase, type ToolSlug } from "../tools";
 
 interface Props {
@@ -14,6 +17,7 @@ interface Props {
   faqs: { q: string; a: string }[];
 }
 const { slug, howToTitle, steps, features, faqs } = Astro.props;
+const fillList = Object.values(fills);
 const isMain = Astro.url.pathname.replace(/\/$/, "") === toolBase(slug);
 
 const ld = [
@@ -32,14 +36,14 @@ const ld = [
 ---
 
 <div class="no-print">
-  <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="howto">
-    <h2 id="howto" class="text-2xl font-semibold tracking-tight sm:text-3xl">{howToTitle}</h2>
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+  <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="howto">
+    <h2 id="howto" class="text-2xl sm:text-3xl">{howToTitle}</h2>
+    <ol class="mt-6 grid gap-4 md:grid-cols-3">
       {
         steps.map((s, i) => (
           <li class="card p-6">
-            <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
-            <h3 class="mt-3 font-semibold tracking-tight">{s.title}</h3>
+            <span class="tile size-9 font-display text-base">{i + 1}</span>
+            <h3 class="mt-4 font-bold">{s.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
           </li>
         ))
@@ -47,14 +51,16 @@ const ld = [
     </ol>
   </section>
 
+  <OtherTools slug={slug} />
+
   <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="features">
-    <h2 id="features" class="text-2xl font-semibold tracking-tight sm:text-3xl">Features</h2>
-    <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+    <h2 id="features" class="text-2xl sm:text-3xl">Features</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
-        features.map((f) => (
-          <div class="bg-bg p-6">
-            <h3 class="font-semibold tracking-tight">{f.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">{f.body}</p>
+        features.map((f, i) => (
+          <div class="rounded-[14px] border-[2.5px] border-ink p-6 text-[#111] shadow-[4px_4px_0_var(--ink)]" style={`background:${fillList[i % fillList.length]}`}>
+            <h3 class="font-bold">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#2a2a2a]">{f.body}</p>
           </div>
         ))
       }
@@ -65,17 +71,19 @@ const ld = [
 
   {isMain && <Guide slug={slug} />}
 
+  {isMain && <AdSlot name="inContent" class="mt-16" />}
+
   <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="faq">
-    <h2 id="faq" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
-    <div class="mt-8 divide-y divide-line border-y border-line">
+    <h2 id="faq" class="text-2xl sm:text-3xl">Frequently asked questions</h2>
+    <div class="mt-6 space-y-3">
       {
         faqs.map((f) => (
-          <details class="group" data-smooth>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium [&::-webkit-details-marker]:hidden">
+          <details class="group card px-5 !shadow-[3px_3px_0_var(--ink)]" data-smooth>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold [&::-webkit-details-marker]:hidden">
               {f.q}
-              <svg class="size-4 shrink-0 text-subtle transition-transform duration-300 group-[.is-open]:rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
+              <span class="grid size-7 shrink-0 place-items-center rounded-lg border-2 border-ink bg-fill text-[#111] transition-transform duration-300 group-[.is-open]:rotate-45" aria-hidden="true">
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+              </span>
             </summary>
             <p class="pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
           </details>
@@ -84,7 +92,9 @@ const ld = [
     </div>
   </section>
 
-  <OtherTools slug={slug} />
+  <RelatedGuides slug={slug} />
+
+  <AllTools current={slug} />
 
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </div>

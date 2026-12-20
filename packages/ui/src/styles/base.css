@@ -355,6 +355,10 @@ input[type="color"] {
 .prose img { max-width: 100%; border-radius: 0.5rem; border: 2.5px solid var(--ink); }
 .prose input[type="checkbox"] { margin-right: 0.4em; vertical-align: middle; }
 .prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.3em; }
+.prose .not-prose ol, .prose .not-prose ul { list-style: none; padding-left: 0; }
+.prose .not-prose li + li { margin-top: 0; }
+.prose .not-prose a { color: inherit; text-decoration-color: currentColor; }
+.prose .not-prose a:hover { background: none; }
 
 /* Syntax highlighting (highlight.js class names) */
 .hljs-comment, .hljs-quote { color: var(--fg-subtle); font-style: italic; }

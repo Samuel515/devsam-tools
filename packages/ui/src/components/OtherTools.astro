@@ -1,49 +1,36 @@
 ---
-// Related tools first, then the rest.
+// Six nearby tools: same category first, then the tool's related list.
 import ToolIcon from "./ToolIcon.astro";
-import { getTool, tools, toolUrl, type ToolSlug } from "../tools";
+import { getTool, toolsIn, toolUrl, type ToolSlug } from "../tools";
 
 interface Props {
   slug: ToolSlug;
 }
 const { slug } = Astro.props;
-const related = getTool(slug).related.map(getTool);
-const rest = tools.filter((t) => t.slug !== slug && !related.some((r) => r.slug === t.slug));
+const tool = getTool(slug);
+const picks = [...toolsIn(tool.category), ...tool.related.map(getTool)]
+  .filter((t, i, all) => t.slug !== slug && all.findIndex((x) => x.slug === t.slug) === i)
+  .slice(0, 6);
+const name = tool.category === "PDF" ? "PDF" : tool.category.toLowerCase();
 ---
 
-<section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="related-tools">
-  <h2 id="related-tools" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related tools</h2>
-  <ul class="mt-8 grid gap-3 sm:grid-cols-3">
-    {
-      related.map((t) => (
-        <li>
-          <a href={toolUrl(t.slug)} class="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-line-strong">
-            <ToolIcon slug={t.slug} />
-            <span>
-              <span class="flex items-center gap-1.5 font-medium">
-                {t.name}
-                <svg class="size-3.5 text-subtle transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+{
+  picks.length > 0 && (
+    <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="related-tools">
+      <h2 id="related-tools" class="text-2xl sm:text-3xl">More {name} tools</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {picks.map((t) => (
+          <li>
+            <a href={toolUrl(t.slug)} class="card lift flex h-full items-start gap-4 p-5">
+              <ToolIcon slug={t.slug} />
+              <span>
+                <span class="block font-bold">{t.name}</span>
+                <span class="mt-1 block text-sm leading-relaxed text-muted">{t.tagline}</span>
               </span>
-              <span class="mt-1 block text-sm leading-relaxed text-muted">{t.tagline}</span>
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-
-  <h2 class="label mt-12">More free tools</h2>
-  <ul class="mt-4 flex flex-wrap gap-2">
-    {
-      rest.map((t) => (
-        <li>
-          <a href={toolUrl(t.slug)} class="pill transition-colors hover:border-line-strong hover:text-fg" title={t.tagline}>
-            {t.name}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
-</section>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
