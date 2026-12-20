@@ -1,6 +1,7 @@
 ---
 // Grid of every PDF tool, grouped by task.
 import { link } from "@devsam/ui/lib/link";
+import { fillFor } from "@devsam/ui/palette.ts";
 type Item = { name: string; href: string; desc: string; icon: string };
 type Group = { title: string; hue: number; items: Item[] };
 
@@ -78,21 +79,20 @@ const groups: Group[] = [
   {
     groups.map((g) => (
       <div>
-        <h2 class="label mb-3">{g.title}</h2>
+        <h2 class="label mb-3 !font-sans">{g.title}</h2>
         <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {g.items.map((t) => (
             <li>
-              <a href={t.href} class="card group flex h-full items-start gap-3 p-4 transition-colors hover:border-accent">
+              <a href={t.href} class="card lift flex h-full items-start gap-3 p-4">
                 <span
-                  class="grid size-10 shrink-0 place-items-center rounded-xl"
-                  style={`background: oklch(0.65 0.15 ${g.hue} / 0.14); color: oklch(0.62 0.17 ${g.hue})`}
+                  class="tile size-10" style={`background: ${fillFor(g.hue)}`}
                 >
-                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d={t.icon} />
                   </svg>
                 </span>
                 <span class="min-w-0">
-                  <span class="block font-medium group-hover:text-accent">{t.name}</span>
+                  <span class="block font-bold">{t.name}</span>
                   <span class="mt-0.5 block text-sm leading-snug text-muted">{t.desc}</span>
                 </span>
               </a>

@@ -17,7 +17,7 @@ const tool = slug ? getTool(slug) : undefined;
   <nav class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6" aria-label="Main">
     <div class="flex min-w-0 shrink-0 items-center gap-2.5">
       <a href={`${origin}/`} class="flex shrink-0 items-center gap-2.5" aria-label={tool ? `${site.family} home` : undefined}>
-        <span class="tile size-8 bg-[#FF8FB8]! font-display text-[13px] !shadow-[2px_2px_0_var(--ink)]" aria-hidden="true">S/</span>
+        <span class="tile size-8 bg-yellow! font-display text-[13px] !shadow-[2px_2px_0_var(--ink)]" aria-hidden="true">S/</span>
         <span class:list={["font-display text-[17px] whitespace-nowrap", tool && "hidden md:inline"]}>{site.family}</span>
       </a>
       {

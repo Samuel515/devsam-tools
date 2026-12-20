@@ -36,27 +36,35 @@
   --shadow: 5px 5px 0 var(--ink);
 }
 
+/* Dark: softer than pure black and white so long reading is easy on the eyes. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --cream: #1f1b14;
-  --lilac: #1c1a26;
-  --ink: #f4efe6;
-  --bg: #121212;
-  --bg-elev: #1c1c1c;
-  --bg-sunken: #0c0c0c;
-  --bg-hover: #2a2721;
-  --line: rgb(244 239 230 / 0.18);
-  --line-strong: #f4efe6;
-  --fg: #f4efe6;
-  --fg-muted: #d2ccc2;
-  --fg-subtle: #aaa49a;
-  --accent: #f4efe6;
-  --accent-fg: #111111;
-  --accent-soft: color-mix(in srgb, var(--fill) 22%, #1c1c1c);
-  --danger: #ff7a8a;
-  --success: #6fe0ab;
-  --grid: rgb(244 239 230 / 0.06);
+  --cream: #24221e;
+  --lilac: #23222a;
+  --ink: #8b867e;
+  --bg: #1b1b1d;
+  --bg-elev: #232326;
+  --bg-sunken: #161618;
+  --bg-hover: #2c2b28;
+  --line: rgb(220 214 204 / 0.14);
+  --line-strong: #8b867e;
+  --fg: #dcd6cc;
+  --fg-muted: #b4aea4;
+  --fg-subtle: #938d84;
+  --accent: #dcd6cc;
+  --accent-fg: #1b1b1d;
+  --accent-soft: color-mix(in srgb, var(--fill) 14%, #232326);
+  --danger: #f08a96;
+  --success: #7fd3a8;
+  --grid: rgb(220 214 204 / 0.05);
+  --yellow: #e8cd52;
 }
+/* Bright fills are toned down a little in the dark. */
+[data-theme="dark"] .tile,
+[data-theme="dark"] .bands,
+[data-theme="dark"] .sticker,
+[data-theme="dark"] [style*="background:#"],
+[data-theme="dark"] [style*="background: #"] { filter: brightness(0.86) saturate(0.85); }
 
 @theme inline {
   --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;

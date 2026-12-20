@@ -108,28 +108,20 @@ const { variant: v } = Astro.props;
     "See what a photo says about itself: where and when it was taken, the camera, AI labels and signs it was shared or edited. Remove metadata in one click. Free, no uploads."}
 >
   {v && <Breadcrumbs slug="photo" current={v.label} />}
-  <ToolHero
+  <ToolHero slug="photo"
     title={v?.h1 ?? "Inspect a photo: where it's from and what it hides"}
     intro={v?.intro ?? "See the location, date, camera, AI labels and signs of sharing or editing hidden in any photo, then remove them in one click."}
     chips={["Photos never uploaded", "Free and unlimited", "JPG, PNG, WebP, HEIC"]}
   />
 
-  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
-      <PhotoInspector client:load focus={v?.focus} />
-    </div>
-  </section>
-
-  <AdSlot name="belowTool" class="mt-10" />
-
-  <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="variants">
-    <h2 id="variants" class="label">Also try</h2>
-    <ul class="mt-4 flex flex-wrap gap-2">
-      <li><a href={link("/")} class:list={["pill transition-colors hover:text-fg", !v && "border-accent text-fg"]}>Photo inspector</a></li>
+  <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
+    <h2 id="variants" class="label !font-sans">Also try</h2>
+    <ul class="mt-2 flex flex-wrap gap-2">
+      <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Photo inspector</a></li>
       {
         variants.map((x) => (
           <li>
-            <a href={link(`/${x.slug}/`)} class:list={["pill transition-colors hover:text-fg", x.slug === v?.slug && "border-accent text-fg"]}>
+            <a href={link(`/${x.slug}/`)} class:list={["pill", x.slug === v?.slug && "!bg-ink !text-bg"]}>
               {x.label}
             </a>
           </li>
@@ -137,6 +129,14 @@ const { variant: v } = Astro.props;
       }
     </ul>
   </section>
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <PhotoInspector client:load focus={v?.focus} />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
 
   <TopicSection
     topic={v?.topic ?? {

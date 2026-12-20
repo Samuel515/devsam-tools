@@ -32,9 +32,8 @@ export function startPixelGrid() {
 
   let visible = false;
   let running = false;
-  let hue = 0;
 
-  const light = (x: number, y: number, radius: number, c: number) => {
+  const light = (x: number, y: number, radius: number) => {
     const c0 = Math.max(0, Math.floor((x - radius) / CELL));
     const c1 = Math.min(cols - 1, Math.floor((x + radius) / CELL));
     const r0 = Math.max(0, Math.floor((y - radius) / CELL));
@@ -46,8 +45,9 @@ export function startPixelGrid() {
         const v = 1 - d / radius;
         const i = r * cols + col;
         if (v > level[i]!) {
+          // Each square picks its own colour when it lights up from dark.
+          if (level[i]! < 0.15) colour[i] = Math.floor(Math.random() * colours.length);
           level[i] = v;
-          colour[i] = c;
         }
       }
     wake();
@@ -89,11 +89,11 @@ export function startPixelGrid() {
   };
   section.addEventListener("pointermove", (e) => {
     const [x, y] = at(e);
-    light(x, y, HOVER, hue);
+    light(x, y, HOVER);
   });
   section.addEventListener("pointerdown", (e) => {
     const [x, y] = at(e);
-    hue = (hue + 1) % colours.length;
-    light(x, y, CLICK, hue);
+    level.fill(0);
+    light(x, y, CLICK);
   });
 }

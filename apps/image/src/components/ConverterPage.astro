@@ -44,27 +44,19 @@ const generalTopic = {
 
 <ToolLayout slug="image" title={title} description={description}>
   {c && <Breadcrumbs slug="image" current={`${c.from} to ${c.toLabel}`} />}
-  <ToolHero title={h1} intro={intro} />
+  <ToolHero slug="image" title={h1} intro={intro} />
 
-  <section id="tool" class="mx-auto max-w-5xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
-      <ImageConverter client:load defaultTo={c?.to} />
-    </div>
-  </section>
-
-  <AdSlot name="belowTool" class="mt-10" />
-
-  <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6" aria-labelledby="popular">
-    <h2 id="popular" class="label">Popular conversions</h2>
-    <ul class="mt-4 flex flex-wrap gap-2">
+  <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="popular">
+    <h2 id="popular" class="label !font-sans">Popular conversions</h2>
+    <ul class="mt-2 flex flex-wrap gap-2">
       {
         conversions.map((x) => (
           <li>
             <a
               href={link(`/${x.slug}/`)}
               class:list={[
-                "pill transition-colors hover:border-line-strong hover:text-fg",
-                x.slug === c?.slug && "border-accent text-fg",
+                "pill",
+                x.slug === c?.slug && "!bg-ink !text-bg",
               ]}
               aria-current={x.slug === c?.slug ? "page" : undefined}
             >
@@ -75,6 +67,14 @@ const generalTopic = {
       }
     </ul>
   </section>
+  <section id="tool" class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <ImageConverter client:load defaultTo={c?.to} />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
 
   <TopicSection topic={c ? topicFor(c) : generalTopic} />
 

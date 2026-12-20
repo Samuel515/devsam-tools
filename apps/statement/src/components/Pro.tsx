@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Icon, icons, useStored } from "@devsam/ui/react/ui";
 import { link } from "@devsam/ui/lib/link";
+import { celebrate } from "@devsam/ui/lib/celebrate";
 
 const FEATURES = [
   ["Upload many statements at once", "Drop in a whole year, or a whole client, and convert everything together."],
@@ -61,7 +62,11 @@ function ProDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id, email: address }),
       });
-      if (res.ok) setState({ id, counted: true, emailed: state.emailed || Boolean(address) });
+      if (res.ok) {
+        setState({ id, counted: true, emailed: state.emailed || Boolean(address) });
+        const from = document.activeElement;
+        if (from && from !== document.body) celebrate(from, `pro-${id}-${Boolean(address)}`);
+      }
       else if (res.status === 400 && address) setError("Check that email address and try again.");
       else setError("That didn't go through. Wait a minute and try again.");
     } catch {

@@ -1,7 +1,7 @@
 // Run with: npm test -w packages/ui
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createGate } from "../src/lib/celebrate.ts";
+import { createGate, createJobs } from "../src/lib/celebrate.ts";
 import { step, type Body } from "../src/lib/stickers.ts";
 
 const body = (o: Partial<Body>): Body => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, size: 40, held: false, ...o });
@@ -42,4 +42,13 @@ test("a sticker slows down by itself", () => {
   const b = body({ x: 10, y: 10, vx: 5, vy: 0 });
   for (let i = 0; i < 300; i++) step([b], 4000, 300, []);
   assert.ok(Math.abs(b.vx) < 0.1, `vx ${b.vx}`);
+});
+
+test("one job celebrates once, however many downloads it has", () => {
+  const jobs = createJobs();
+  assert.equal(jobs.finish(), true);
+  assert.equal(jobs.finish(), false); // the same file again
+  assert.equal(jobs.finish(), false); // "Download all" after single downloads
+  jobs.next(); // new files or new settings
+  assert.equal(jobs.finish(), true);
 });
