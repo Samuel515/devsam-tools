@@ -7,5 +7,8 @@
     "./react/*": "./src/react/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./*": "./src/*"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\""
   }
 }
