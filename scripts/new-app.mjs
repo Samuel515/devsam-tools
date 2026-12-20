@@ -50,26 +50,24 @@ import NotFoundPage from "@devsam/ui/components/NotFoundPage.astro";
 
 <NotFoundPage slug="${slug}" />
 `,
-  "wrangler.jsonc": `// Serves devsamc.xyz/tools/${path}/. Deploy settings: README.md
+  "wrangler.jsonc": `// Serves devsamtools.com/${path}/. Deploy settings: README.md
 {
   "\$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-${slug}",
-  "main": "../../packages/ui/src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "base_path": "/tools/${path}",
+    "base_path": "/${path}",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/*", "!/tools/*"]
+    "not_found_handling": "404-page"
   },
   "routes": [
-    { "pattern": "devsamc.xyz/tools/${path}", "zone_name": "devsamc.xyz" },
-    { "pattern": "devsamc.xyz/tools/${path}/*", "zone_name": "devsamc.xyz" }
+    { "pattern": "devsamtools.com/${path}", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/${path}/*", "zone_name": "devsamtools.com" }
   ]
 }
 `,
-  "public/_headers": `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/tools/${path}/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
+  "public/_headers": `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/${path}/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
 };
 
 for (const [rel, content] of Object.entries(files)) {

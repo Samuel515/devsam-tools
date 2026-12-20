@@ -1,4 +1,4 @@
-// Serves devsamc.xyz/tools/bank-statement-converter/. Deploy settings: README.md
+// Serves devsamtools.com/bank-statement-converter/. Deploy settings: README.md
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "devsam-statement",
@@ -6,16 +6,16 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "base_path": "/tools/bank-statement-converter",
+    "base_path": "/bank-statement-converter",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/tools/bank-statement-converter/api/*"]
+    "run_worker_first": ["/bank-statement-converter/api/*"]
   },
   // Only for the "I'd pay for this" button. Conversion never leaves the browser.
   "d1_databases": [{ "binding": "DB", "database_name": "devsam-statement", "database_id": "1c2a918e-9873-4c99-a3ab-5d31bcce4e54", "migrations_dir": "./migrations" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1701", "simple": { "limit": 10, "period": 60 } }],
   "routes": [
-    { "pattern": "devsamc.xyz/tools/bank-statement-converter", "zone_name": "devsamc.xyz" },
-    { "pattern": "devsamc.xyz/tools/bank-statement-converter/*", "zone_name": "devsamc.xyz" }
+    { "pattern": "devsamtools.com/bank-statement-converter", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/bank-statement-converter/*", "zone_name": "devsamtools.com" }
   ]
 }

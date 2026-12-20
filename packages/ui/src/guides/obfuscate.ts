@@ -54,13 +54,13 @@ export const guide: Guide = {
         { title: "Performance-critical code", body: "Animation loops, games and code that runs on every scroll or keystroke will feel the slowdown. Use Low, or leave them out." },
         { title: "Open-source projects", body: "If the code is published anyway, obfuscating it only makes it harder for you to debug." },
         { title: "Code that relies on names", body: "Libraries others call, and code that uses `eval` or looks up properties by name, can break under heavy renaming." },
-        { title: "When you just want smaller files", body: "Obfuscation makes files bigger, not smaller. For size, use the [Code Minifier](/tools/code-minifier/) instead." },
+        { title: "When you just want smaller files", body: "Obfuscation makes files bigger, not smaller. For size, use the [Code Minifier](/code-minifier/) instead." },
       ],
     },
     {
       heading: "Under the hood",
       paragraphs: [
-        "The tool uses the open-source javascript-obfuscator library, running in a background worker in your browser so the page stays responsive even on large files at High. Your code is never uploaded. To inspect what the obfuscated code contains, the [Dev Formatter](/tools/dev-formatter/) can decode any Base64 strings you spot in it.",
+        "The tool uses the open-source javascript-obfuscator library, running in a background worker in your browser so the page stays responsive even on large files at High. Your code is never uploaded. To inspect what the obfuscated code contains, the [Dev Formatter](/dev-formatter/) can decode any Base64 strings you spot in it.",
       ],
     },
   ],

@@ -4,23 +4,24 @@ Browser-only utilities. Files are processed locally and never uploaded.
 
 | Tool | Site | App |
 | --- | --- | --- |
-| Markdown Reader | [/tools/markdown-reader/](https://devsamc.xyz/tools/markdown-reader/) | `apps/md` |
-| Image Converter | [/tools/image-converter/](https://devsamc.xyz/tools/image-converter/) | `apps/image` |
-| PDF to Image | [/tools/pdf-to-image/](https://devsamc.xyz/tools/pdf-to-image/) | `apps/pdf2img` |
-| Image Compressor | [/tools/image-compressor/](https://devsamc.xyz/tools/image-compressor/) | `apps/compress` |
-| PDF Tools (edit, sign, merge, split, protect…) | [/tools/pdf-toolkit/](https://devsamc.xyz/tools/pdf-toolkit/) | `apps/pdf` |
-| QR Code Generator | [/tools/qr-code-generator/](https://devsamc.xyz/tools/qr-code-generator/) | `apps/qr` |
-| QR Code Scanner | [/tools/qr-code-scanner/](https://devsamc.xyz/tools/qr-code-scanner/) | `apps/qrscan` |
-| Dev Formatter | [/tools/dev-formatter/](https://devsamc.xyz/tools/dev-formatter/) | `apps/dev` |
-| Code Minifier | [/tools/code-minifier/](https://devsamc.xyz/tools/code-minifier/) | `apps/minify` |
-| JavaScript Obfuscator | [/tools/javascript-obfuscator/](https://devsamc.xyz/tools/javascript-obfuscator/) | `apps/obfuscate` |
-| Background Remover | [/tools/background-remover/](https://devsamc.xyz/tools/background-remover/) | `apps/bg` |
-| Image Resizer | [/tools/image-resizer/](https://devsamc.xyz/tools/image-resizer/) | `apps/resize` |
-| PDF Compressor | [/tools/pdf-compressor/](https://devsamc.xyz/tools/pdf-compressor/) | `apps/pdfcompress` |
-| Word Counter | [/tools/word-counter/](https://devsamc.xyz/tools/word-counter/) | `apps/words` |
-| Password Generator | [/tools/password-generator/](https://devsamc.xyz/tools/password-generator/) | `apps/password` |
-| Photo Inspector | [/tools/photo-inspector/](https://devsamc.xyz/tools/photo-inspector/) | `apps/photo` |
-| Bank Statement Converter | [/tools/bank-statement-converter/](https://devsamc.xyz/tools/bank-statement-converter/) | `apps/statement` |
+| Home page, guides, privacy, terms, about, contact | [/](https://devsamtools.com/) | `apps/hub` |
+| Markdown Reader | [/markdown-reader/](https://devsamtools.com/markdown-reader/) | `apps/md` |
+| Image Converter | [/image-converter/](https://devsamtools.com/image-converter/) | `apps/image` |
+| PDF to Image | [/pdf-to-image/](https://devsamtools.com/pdf-to-image/) | `apps/pdf2img` |
+| Image Compressor | [/image-compressor/](https://devsamtools.com/image-compressor/) | `apps/compress` |
+| PDF Tools (edit, sign, merge, split, protect…) | [/pdf-toolkit/](https://devsamtools.com/pdf-toolkit/) | `apps/pdf` |
+| QR Code Generator | [/qr-code-generator/](https://devsamtools.com/qr-code-generator/) | `apps/qr` |
+| QR Code Scanner | [/qr-code-scanner/](https://devsamtools.com/qr-code-scanner/) | `apps/qrscan` |
+| Dev Formatter | [/dev-formatter/](https://devsamtools.com/dev-formatter/) | `apps/dev` |
+| Code Minifier | [/code-minifier/](https://devsamtools.com/code-minifier/) | `apps/minify` |
+| JavaScript Obfuscator | [/javascript-obfuscator/](https://devsamtools.com/javascript-obfuscator/) | `apps/obfuscate` |
+| Background Remover | [/background-remover/](https://devsamtools.com/background-remover/) | `apps/bg` |
+| Image Resizer | [/image-resizer/](https://devsamtools.com/image-resizer/) | `apps/resize` |
+| PDF Compressor | [/pdf-compressor/](https://devsamtools.com/pdf-compressor/) | `apps/pdfcompress` |
+| Word Counter | [/word-counter/](https://devsamtools.com/word-counter/) | `apps/words` |
+| Password Generator | [/password-generator/](https://devsamtools.com/password-generator/) | `apps/password` |
+| Photo Inspector | [/photo-inspector/](https://devsamtools.com/photo-inspector/) | `apps/photo` |
+| Bank Statement Converter | [/bank-statement-converter/](https://devsamtools.com/bank-statement-converter/) | `apps/statement` |
 
 ## Stack
 
@@ -40,7 +41,6 @@ packages/ui/src/
   components/         shared page sections
   react/              Dropzone, dialogs, small controls
   guides/             long guides for the main pages
-  worker.ts           redirects from the old subdomains
   lib/                image codecs, PDF rendering, file helpers
   styles/base.css     tokens and component styles
 scripts/              scaffolding, icons, OG images, checks
@@ -72,7 +72,7 @@ Each app is a separate Cloudflare Worker built from the repo root:
 | Deploy | `npx wrangler deploy --config apps/<tool>/wrangler.jsonc` |
 | Watch paths | `apps/<tool>/*`, `packages/*`, `package-lock.json` |
 
-The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamc.xyz/tools/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and main sitemap (which includes every tool's pages) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
+Everything deploys to the Cloudflare account that holds devsamtools.com (wrangler profile `devsamtools`). The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamtools.com/<path>/` for a tool. `apps/hub` takes the bare domain and serves everything else: home page, guides, legal pages, `ads.txt` and `/sitemap.xml`, which lists each tool's own sitemap. The old addresses (`devsamc.xyz/tools/…` and `<tool>.devsamc.xyz`) are redirected by the portfolio's Worker. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 
 ### Bank Statement Converter Pro waiting list
 
@@ -85,7 +85,7 @@ npm run emails -w apps/statement     # the email list
 
 Bulk conversion (many statements, one combined workbook) is built but hidden until Pro launches. Try it locally with `PUBLIC_PRO_PREVIEW=1 npm run dev -w apps/statement`.
 
-The database was created with `wrangler d1 create devsam-statement` and set up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
+The database lives in the devsamtools.com account. Create it there with `wrangler d1 create devsam-statement`, put the new `database_id` in `apps/statement/wrangler.jsonc`, then set it up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
 
 ## License
 

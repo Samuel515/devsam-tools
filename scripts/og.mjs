@@ -1,4 +1,4 @@
-// Generates the 1200x630 social share card for every tool: apps/<slug>/public/og.png
+// Generates the 1200x630 social share card for every tool and the home page: apps/<slug>/public/og.png
 // Usage: node scripts/og.mjs
 // Reads names, taglines and hues from packages/ui/src/tools.ts.
 import { readFile, mkdir } from "node:fs/promises";
@@ -9,6 +9,8 @@ const tools = [...src.matchAll(/slug: "([^"]+)",\s*name: "([^"]+)",\s*short: "[^
   ([, slug, name, tagline, hue, glyph, path]) => ({ slug, name, tagline, hue: Number(hue), glyph, path }),
 );
 if (!tools.length) throw new Error("No tools found in tools.ts");
+// The home page (apps/hub) uses the same card.
+tools.push({ slug: "hub", name: "devsam tools", tagline: "Free tools that never see your files.", hue: 165, glyph: "S/", path: "" });
 
 // OKLCH -> hex (same maths as packages/ui/src/lib/color.ts).
 function oklch(l, c, h) {
@@ -53,7 +55,7 @@ for (const t of tools) {
   <text x="80" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="#f3f5f4">${esc(t.name)}</text>
   ${lines.map((l, i) => `<text x="80" y="${392 + i * 52}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#aab3ae">${esc(l)}</text>`).join("\n  ")}
   <circle cx="88" cy="540" r="7" fill="${accent}"/>
-  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamc.xyz/tools/${t.path}</text>
+  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamtools.com/${t.path}</text>
 </svg>`;
   await mkdir(`apps/${t.slug}/public`, { recursive: true });
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(`apps/${t.slug}/public/og.png`);

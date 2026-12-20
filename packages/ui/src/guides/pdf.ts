@@ -46,7 +46,7 @@ export const guide: Guide = {
         { title: "Unlock", body: "removes the password from a PDF you can already open. You need the current password; it can't recover a forgotten one. If a PDF opens without a password but blocks printing or copying, those restrictions can be removed without a password." },
       ],
       after: [
-        "The tool accepts any password of four characters or more, but short passwords can be guessed by trying combinations. For anything sensitive, use a long passphrase or random password from the [Password Generator](/tools/password-generator/), and send it by a different route from the file, such as a text message rather than the same email.",
+        "The tool accepts any password of four characters or more, but short passwords can be guessed by trying combinations. For anything sensitive, use a long passphrase or random password from the [Password Generator](/password-generator/), and send it by a different route from the file, such as a text message rather than the same email.",
       ],
     },
     {
@@ -59,8 +59,8 @@ export const guide: Guide = {
     {
       heading: "Which tool for which job?",
       list: [
-        { title: "Sending one file for an application", body: "Merge your CV and certificates, add page numbers, then check the size. If it's over the portal's limit, use the [PDF Compressor](/tools/pdf-compressor/)." },
-        { title: "Sharing a bank statement", body: "Redact the account details, then add a watermark naming who it's for. To post a page online instead, convert it with [PDF to Image](/tools/pdf-to-image/)." },
+        { title: "Sending one file for an application", body: "Merge your CV and certificates, add page numbers, then check the size. If it's over the portal's limit, use the [PDF Compressor](/pdf-compressor/)." },
+        { title: "Sharing a bank statement", body: "Redact the account details, then add a watermark naming who it's for. To post a page online instead, convert it with [PDF to Image](/pdf-to-image/)." },
       ],
       after: [
         "Every tool runs in your browser. Your documents are never uploaded, and each tool creates a new file, leaving your original unchanged.",

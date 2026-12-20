@@ -66,7 +66,7 @@ export const guide: Guide = {
         "Try it in the real lighting, such as a dim restaurant or a shop window with glare.",
       ],
       after: [
-        "If you have a code image and want to see what's inside it, the [QR Code Scanner](/tools/qr-code-scanner/) reads it from a photo or screenshot. Everything here is generated in your browser, so Wi-Fi passwords and contact details never leave your device. For a strong Wi-Fi password to put in the code, try the [Password Generator](/tools/password-generator/).",
+        "If you have a code image and want to see what's inside it, the [QR Code Scanner](/qr-code-scanner/) reads it from a photo or screenshot. Everything here is generated in your browser, so Wi-Fi passwords and contact details never leave your device. For a strong Wi-Fi password to put in the code, try the [Password Generator](/password-generator/).",
       ],
     },
   ],

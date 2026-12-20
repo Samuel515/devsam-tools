@@ -53,16 +53,16 @@ export const guide: Guide = {
       heading: "When compression won't help",
       list: [
         { title: "The file is already small", body: "Images that were compressed well before have little left to remove. If the result would be bigger than the original in the same format, the tool keeps your original and marks it as already optimised." },
-        { title: "PNG screenshots of photos", body: "A photo saved as PNG is huge, and PNG compression can't fix that. Switch the format to JPG or WebP, or convert it first with the [Image Converter](/tools/image-converter/). The saving is often dramatic." },
+        { title: "PNG screenshots of photos", body: "A photo saved as PNG is huge, and PNG compression can't fix that. Switch the format to JPG or WebP, or convert it first with the [Image Converter](/image-converter/). The saving is often dramatic." },
         { title: "Screenshots with text as JPG", body: "Text and sharp edges compress badly as JPG and pick up blur. Keep them as PNG, or try WebP." },
-        { title: "The limit is very small", body: "Fitting a 12-megapixel photo into 20 KB means shrinking it to a small thumbnail. If the form expects a specific pixel size, set that first with the [Image Resizer](/tools/image-resizer/), then compress." },
+        { title: "The limit is very small", body: "Fitting a 12-megapixel photo into 20 KB means shrinking it to a small thumbnail. If the form expects a specific pixel size, set that first with the [Image Resizer](/image-resizer/), then compress." },
       ],
     },
     {
       heading: "Checking the result",
       paragraphs: [
         "Click a compressed image to open the before-and-after comparison, then drag the slider across the picture. Look at faces, text, skies and fine patterns such as hair or fabric. Those show artefacts first. If you can see a difference at normal viewing size, go up one level.",
-        "Everything happens in your browser, and your photos are never uploaded. For PDFs rather than images, use the [PDF Compressor](/tools/pdf-compressor/).",
+        "Everything happens in your browser, and your photos are never uploaded. For PDFs rather than images, use the [PDF Compressor](/pdf-compressor/).",
       ],
     },
   ],

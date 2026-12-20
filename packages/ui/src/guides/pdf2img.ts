@@ -62,13 +62,13 @@ export const guide: Guide = {
         { title: "Start from the original PDF", body: "A PDF exported from Word or Google Docs has real text and renders sharply at any resolution. A scanned PDF is already a picture, so a higher DPI can't add detail that the scan didn't capture." },
         { title: "Prefer PNG for text", body: "Lossless output avoids the soft halo that lossy formats add around letters." },
         { title: "Go up a resolution step before you zoom", body: "If people will zoom into the image, Print resolution keeps small type readable." },
-        { title: "Shrink afterwards, not before", body: "If a file is too big to upload, render at a good resolution first and then reduce it with the [Image Compressor](/tools/image-compressor/). That gives better results than rendering at Screen resolution." },
+        { title: "Shrink afterwards, not before", body: "If a file is too big to upload, render at a good resolution first and then reduce it with the [Image Compressor](/image-compressor/). That gives better results than rendering at Screen resolution." },
       ],
     },
     {
       heading: "Privacy and related tools",
       paragraphs: [
-        "Pages are rendered by a PDF engine running inside your browser, and the images are created on your device. Nothing is uploaded, which matters for bank statements, contracts and ID documents. If you need to cut a PDF down to a few pages and keep them as a PDF, use the split option in [PDF Tools](/tools/pdf-toolkit/). To make the whole PDF smaller instead, try the [PDF Compressor](/tools/pdf-compressor/).",
+        "Pages are rendered by a PDF engine running inside your browser, and the images are created on your device. Nothing is uploaded, which matters for bank statements, contracts and ID documents. If you need to cut a PDF down to a few pages and keep them as a PDF, use the split option in [PDF Tools](/pdf-toolkit/). To make the whole PDF smaller instead, try the [PDF Compressor](/pdf-compressor/).",
       ],
     },
   ],

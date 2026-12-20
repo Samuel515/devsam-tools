@@ -49,8 +49,8 @@ export const guide: Guide = {
       heading: "Troubleshooting",
       list: [
         { title: "The converted JPG has a white (or black) box around the logo", body: "The original had a transparent background, and JPG can't store transparency. Convert to PNG or WebP instead, or set the background colour to match where the image will be used." },
-        { title: "A website still rejects the file", body: "Some upload forms check the file extension, not just the content. Make sure the downloaded file ends in .jpg or .png. Many forms also have a size limit, so use the [Image Compressor](/tools/image-compressor/) to reduce the file afterwards." },
-        { title: "A very large image is slow or fails to convert", body: "Conversion happens on your device, so very large photos depend on your browser's available memory. Close other tabs, or make the image smaller first with the [Image Resizer](/tools/image-resizer/)." },
+        { title: "A website still rejects the file", body: "Some upload forms check the file extension, not just the content. Make sure the downloaded file ends in .jpg or .png. Many forms also have a size limit, so use the [Image Compressor](/image-compressor/) to reduce the file afterwards." },
+        { title: "A very large image is slow or fails to convert", body: "Conversion happens on your device, so very large photos depend on your browser's available memory. Close other tabs, or make the image smaller first with the [Image Resizer](/image-resizer/)." },
         { title: "Some HEIC files won't open", body: "A few HEIC files use features that browser decoders don't support. Re-exporting the photo from the Photos app as JPG, or setting the iPhone camera to \"Most Compatible\", avoids the problem in future." },
       ],
     },
