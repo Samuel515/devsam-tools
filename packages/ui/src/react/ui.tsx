@@ -1,5 +1,6 @@
 // Small shared React controls.
 import { useEffect, useState, type ReactNode } from "react";
+import { celebrateResult } from "../lib/celebrate.ts";
 
 export function Segmented<T extends string>({
   value,
@@ -66,6 +67,7 @@ export function useCopy(timeout = 1500) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      celebrateResult();
     } catch {
       setCopied(false);
     }
@@ -94,5 +96,5 @@ export function useStored<T>(key: string, initial: T) {
 }
 
 export function ToolCard({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`card p-3 sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`panel p-3 sm:p-5 ${className}`}>{children}</div>;
 }

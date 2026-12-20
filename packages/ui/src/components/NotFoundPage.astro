@@ -14,8 +14,8 @@ const tool = getTool(slug);
 
 <ToolLayout slug={slug} title={`Page not found · ${tool.name}`} description="This page doesn't exist." noindex>
   <section class="mx-auto max-w-2xl px-4 pt-24 text-center sm:px-6">
-    <p class="font-mono text-sm text-accent">404</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight">Page not found</h1>
+    <p class="font-display text-6xl">404</p>
+    <h1 class="mt-3 text-4xl">Page not found</h1>
     <p class="mt-4 text-muted">That link may be broken, or the page may have moved.</p>
     <a href={link("/")} class="btn btn-primary mt-8">Open {tool.name}</a>
   </section>

@@ -20,6 +20,11 @@ export type ToolSlug =
   | "photo"
   | "statement";
 
+export type Category = "Image" | "PDF" | "Text" | "Developer" | "Security" | "Money";
+
+/** Sidebar order. */
+export const categories: Category[] = ["Image", "PDF", "Text", "Developer", "Security", "Money"];
+
 export type Tool = {
   slug: ToolSlug;
   name: string;
@@ -34,6 +39,11 @@ export type Tool = {
   path: string;
   /** Closely related tools, shown first in "Related tools". */
   related: ToolSlug[];
+  category: Category;
+  /** File extensions the tool opens (lowercase, no dot). Empty if it takes no files. */
+  accepts: string[];
+  /** Extra words people search for, e.g. "heic to jpg". */
+  keywords: string[];
 };
 
 export const tools: Tool[] = [
@@ -46,6 +56,9 @@ export const tools: Tool[] = [
     glyph: "MD",
     path: "markdown-reader",
     related: ["dev", "words", "pdf"],
+    category: "Text",
+    accepts: ["md","markdown","mdown","mkd","mkdn","mdx","txt"],
+    keywords: ["markdown","md file","readme","md to pdf","md to html"],
   },
   {
     slug: "image",
@@ -56,6 +69,9 @@ export const tools: Tool[] = [
     glyph: "IM",
     path: "image-converter",
     related: ["compress", "resize", "bg"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["heic to jpg","webp to png","png to jpg","jpg to png","avif","convert image","favicon","ico"],
   },
   {
     slug: "pdf2img",
@@ -66,6 +82,9 @@ export const tools: Tool[] = [
     glyph: "P→",
     path: "pdf-to-image",
     related: ["pdf", "pdfcompress", "image"],
+    category: "PDF",
+    accepts: ["pdf"],
+    keywords: ["pdf to jpg","pdf to png","pdf to image"],
   },
   {
     slug: "compress",
@@ -76,6 +95,9 @@ export const tools: Tool[] = [
     glyph: "CP",
     path: "image-compressor",
     related: ["resize", "image", "pdfcompress"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["compress image","reduce image size","100kb","200kb","jpg compressor"],
   },
   {
     slug: "pdf",
@@ -86,6 +108,9 @@ export const tools: Tool[] = [
     glyph: "PDF",
     path: "pdf-toolkit",
     related: ["pdfcompress", "pdf2img", "image"],
+    category: "PDF",
+    accepts: ["pdf"],
+    keywords: ["merge pdf","split pdf","rotate pdf","sign pdf","watermark","page numbers","crop pdf","protect pdf"],
   },
   {
     slug: "qr",
@@ -96,6 +121,9 @@ export const tools: Tool[] = [
     glyph: "QR",
     path: "qr-code-generator",
     related: ["qrscan", "password", "resize"],
+    category: "Text",
+    accepts: [],
+    keywords: ["qr code","qr generator","wifi qr","barcode"],
   },
   {
     slug: "qrscan",
@@ -106,6 +134,9 @@ export const tools: Tool[] = [
     glyph: "SC",
     path: "qr-code-scanner",
     related: ["qr", "image", "password"],
+    category: "Text",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["scan qr","qr reader","qr scanner"],
   },
   {
     slug: "dev",
@@ -116,6 +147,9 @@ export const tools: Tool[] = [
     glyph: "{}",
     path: "dev-formatter",
     related: ["minify", "obfuscate", "md"],
+    category: "Developer",
+    accepts: ["json"],
+    keywords: ["json formatter","base64","url encode","jwt decoder"],
   },
   {
     slug: "minify",
@@ -126,6 +160,9 @@ export const tools: Tool[] = [
     glyph: "MN",
     path: "code-minifier",
     related: ["obfuscate", "dev", "compress"],
+    category: "Developer",
+    accepts: ["js","mjs","cjs","jsx","css","html","htm","json"],
+    keywords: ["minify","minifier","compress javascript","css minifier","html minifier"],
   },
   {
     slug: "obfuscate",
@@ -136,6 +173,9 @@ export const tools: Tool[] = [
     glyph: "OB",
     path: "javascript-obfuscator",
     related: ["minify", "dev", "password"],
+    category: "Developer",
+    accepts: ["js","mjs","cjs"],
+    keywords: ["obfuscate javascript","protect javascript","js obfuscator"],
   },
   {
     slug: "bg",
@@ -146,6 +186,9 @@ export const tools: Tool[] = [
     glyph: "BG",
     path: "background-remover",
     related: ["resize", "image", "compress"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["remove background","transparent background","cut out","background remover","signature"],
   },
   {
     slug: "resize",
@@ -156,6 +199,9 @@ export const tools: Tool[] = [
     glyph: "RS",
     path: "image-resizer",
     related: ["compress", "bg", "image"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["resize image","crop","passport photo","waec","instagram size"],
   },
   {
     slug: "pdfcompress",
@@ -166,6 +212,9 @@ export const tools: Tool[] = [
     glyph: "PC",
     path: "pdf-compressor",
     related: ["pdf", "compress", "pdf2img"],
+    category: "PDF",
+    accepts: ["pdf"],
+    keywords: ["compress pdf","reduce pdf size","1mb","2mb","pdf compressor"],
   },
   {
     slug: "words",
@@ -176,6 +225,9 @@ export const tools: Tool[] = [
     glyph: "WC",
     path: "word-counter",
     related: ["md", "dev", "password"],
+    category: "Text",
+    accepts: ["txt"],
+    keywords: ["word counter","character count","reading time"],
   },
   {
     slug: "password",
@@ -186,6 +238,9 @@ export const tools: Tool[] = [
     glyph: "PW",
     path: "password-generator",
     related: ["qr", "dev", "obfuscate"],
+    category: "Security",
+    accepts: [],
+    keywords: ["password generator","strong password","passphrase"],
   },
   {
     slug: "photo",
@@ -196,6 +251,9 @@ export const tools: Tool[] = [
     glyph: "PI",
     path: "photo-inspector",
     related: ["image", "bg", "compress"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["exif viewer","remove location","photo metadata","gps"],
   },
   {
     slug: "statement",
@@ -206,6 +264,9 @@ export const tools: Tool[] = [
     glyph: "ST",
     path: "bank-statement-converter",
     related: ["pdf", "pdfcompress", "pdf2img"],
+    category: "Money",
+    accepts: ["pdf"],
+    keywords: ["bank statement to excel","statement to csv","opay","palmpay","moniepoint"],
   },
 ];
 
@@ -218,3 +279,30 @@ export const getTool = (slug: ToolSlug): Tool => {
 export const origin = "https://devsamtools.com";
 export const toolBase = (slug: ToolSlug) => `/${getTool(slug).path}`;
 export const toolUrl = (slug: ToolSlug) => `${origin}${toolBase(slug)}/`;
+
+export const toolsIn = (category: Category) => tools.filter((t) => t.category === category);
+
+const popularFirst: ToolSlug[] = ["bg", "image", "pdf", "compress", "resize", "pdfcompress", "qr", "words"];
+/** Homepage order: the most used tools first, then the rest as listed above. */
+export const popularOrder: ToolSlug[] = [...popularFirst, ...tools.map((t) => t.slug).filter((s) => !popularFirst.includes(s))];
+
+const byPopularity = () => popularOrder.map(getTool);
+
+/** Tools whose name, tagline, category or keywords contain the query. */
+export function searchTools(query: string): Tool[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return byPopularity();
+  return byPopularity().filter((t) =>
+    [t.name, t.short, t.tagline, t.category, ...t.keywords].some((x) => x.toLowerCase().includes(q)),
+  );
+}
+
+/** Tools that can open a file, judged by its extension, or its MIME type when there is none. */
+export function toolsForFile(name: string, mime: string): Tool[] {
+  const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
+  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime === "application/pdf" ? ["pdf"] : [];
+  const fits = byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
+  // A tool with a job that starts with this type ("heic to jpg") goes first.
+  const named = (t: Tool) => t.keywords.some((w) => kinds.some((k) => w.startsWith(k + " ")));
+  return [...fits.filter(named), ...fits.filter((t) => !named(t))];
+}

@@ -43,20 +43,20 @@ const jsonLd = [
     ],
   },
 ];
-const link = "text-fg underline decoration-line-strong underline-offset-4 hover:text-accent";
+const link = "font-semibold text-fg underline decoration-2 underline-offset-4";
 ---
 
 <HubLayout title={`${article.metaTitle ?? article.title} | devsam`} description={article.description} jsonLd={jsonLd} ogType="article">
   <article class="mx-auto max-w-3xl px-4 pt-10 pb-8 sm:px-6 sm:pt-16">
     <nav aria-label="Breadcrumb">
-      <ol class="flex flex-wrap items-center gap-1.5 text-xs text-subtle">
+      <ol class="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-subtle">
         <li><a href="/" class="hover:text-fg">{site.family}</a></li>
         <li aria-hidden="true">/</li>
         <li><a href="/guides/" class="hover:text-fg">Guides</a></li>
       </ol>
     </nav>
-    <h1 class="mt-6 text-[clamp(2rem,5vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance">{article.title}</h1>
-    <p class="mt-5 font-mono text-xs text-subtle">
+    <h1 class="mt-6 text-[clamp(2rem,5vw,3.25rem)] leading-[1.05] text-balance">{article.title}</h1>
+    <p class="mt-5 font-mono text-xs font-semibold text-subtle">
       By <a href={`${site.portfolio}/about/`} class="hover:text-fg">{site.author}</a> · Last updated <time datetime={article.updated}>{formatDate(article.updated)}</time>
     </p>
 
@@ -88,8 +88,8 @@ const link = "text-fg underline decoration-line-strong underline-offset-4 hover:
 
     {
       article.sources.length > 0 && (
-        <section class="mt-16 border-t border-line pt-10" aria-labelledby="sources">
-          <h2 id="sources" class="label">Sources</h2>
+        <section class="mt-16 border-t-[3px] border-ink pt-10" aria-labelledby="sources">
+          <h2 id="sources" class="text-2xl">Sources</h2>
           <ul class="mt-4 space-y-2 text-sm text-muted">
             {article.sources.map((s) => (
               <li>
@@ -104,14 +104,14 @@ const link = "text-fg underline decoration-line-strong underline-offset-4 hover:
     {
       used.length > 0 && (
         <section class="mt-12" aria-labelledby="tools-used">
-          <h2 id="tools-used" class="label">Tools in this guide</h2>
+          <h2 id="tools-used" class="text-2xl">Tools in this guide</h2>
           <ul class="mt-4 grid gap-3 sm:grid-cols-2">
             {used.map((t) => (
               <li>
-                <a href={`/${t.path}/`} class="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-line-strong">
+                <a href={`/${t.path}/`} class="card lift flex h-full items-start gap-4 p-5">
                   <ToolIcon slug={t.slug} />
                   <span class="min-w-0">
-                    <span class="block font-medium tracking-tight group-hover:text-accent">{t.name}</span>
+                    <span class="block font-bold">{t.name}</span>
                     <span class="mt-1 block text-sm leading-relaxed text-muted">{t.tagline}</span>
                   </span>
                 </a>
@@ -123,7 +123,7 @@ const link = "text-fg underline decoration-line-strong underline-offset-4 hover:
     }
 
     <section class="mt-12" aria-labelledby="more">
-      <h2 id="more" class="label">More guides</h2>
+      <h2 id="more" class="text-2xl">More guides</h2>
       <ul class="mt-4 space-y-2 text-sm">
         {
           others.map((a) => (

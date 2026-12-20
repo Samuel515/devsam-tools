@@ -19,7 +19,7 @@ const { page: p } = Astro.props;
   <ToolHero title={p.h1} intro={p.intro} chips={["Runs in your browser", "Nothing is sent", "Works offline"]} />
 
   <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
+    <div class="panel p-3 sm:p-5">
       <DevTools client:load mode={p.mode} />
     </div>
   </section>

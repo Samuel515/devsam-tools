@@ -1,0 +1,44 @@
+---
+// Why the tools are private, over a grid that lights up under the cursor.
+import { site } from "@devsam/ui/config.ts";
+
+const points = [
+  { title: "Nothing is uploaded", body: "Your files are opened and processed by your own browser. They are never sent to a server, so there is nothing for anyone to keep, leak or look at." },
+  { title: "Works offline", body: "Once a tool has loaded, you can switch off Wi-Fi and keep working. That is the easiest way to check that a file stays on your device." },
+  { title: "Open source", body: "The code is public on GitHub under the MIT license, so anyone can check how the tools work." },
+];
+const fills = ["#7EE0B8", "#7CC4FF", "#C3A6FF"];
+---
+
+<section id="why" class="relative overflow-hidden border-y-[3px] border-ink bg-lilac" aria-labelledby="why-heading" data-pixels>
+  <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <canvas class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <h2 id="why-heading" class="max-w-2xl text-3xl sm:text-4xl">Built to be useful, not noisy.</h2>
+    <p class="mt-3 max-w-2xl font-medium text-muted">Open a tool, finish the task, and move on. No account, no clutter, and no file uploads.</p>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        points.map((p, i) => (
+          <article class="card p-6">
+            <span class="tile size-10 font-display" style={`background:${fills[i]}`} aria-hidden="true">{i + 1}</span>
+            <h3 class="mt-4 text-lg font-bold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              {p.body}
+              {i === 2 && (
+                <>
+                  {" "}
+                  <a href={site.repo} target="_blank" rel="noopener" class="font-bold text-fg underline decoration-2 underline-offset-2">View source</a>.
+                </>
+              )}
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import { startPixelGrid } from "./PixelGrid.ts";
+  startPixelGrid();
+</script>

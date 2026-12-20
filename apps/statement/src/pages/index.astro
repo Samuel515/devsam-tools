@@ -23,7 +23,7 @@ const proPreview = import.meta.env.PUBLIC_PRO_PREVIEW === "1";
   />
 
   <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="card p-3 sm:p-5">
+    <div class="panel p-3 sm:p-5">
       {proPreview ? <BulkConverter client:load /> : <StatementConverter client:load />}
     </div>
   </section>

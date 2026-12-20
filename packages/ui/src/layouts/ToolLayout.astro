@@ -5,8 +5,9 @@ import Footer from "../components/Footer.astro";
 import { getTool, origin, toolUrl, type ToolSlug } from "../tools";
 import { link } from "../lib/link";
 import { adsense, adsEnabled, site } from "../config";
-import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
-import geistMonoLatin from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
+import sansFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import { fillFor } from "../palette.ts";
 
 interface Props {
   slug: ToolSlug;
@@ -41,24 +42,22 @@ const graph = [
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" style={`--hue: ${tool.hue}`}>
+<html lang="en" data-theme="light" style={`--hue: ${tool.hue}; --fill: ${fillFor(tool.hue)}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={geistMonoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex" />}
 
     <script is:inline>
       (() => {
         let t = null;
         try { t = localStorage.getItem("theme"); } catch {}
-        if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-        }
+        if (t !== "dark") t = "light";
         document.documentElement.dataset.theme = t;
       })();
     </script>

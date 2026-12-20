@@ -1,11 +1,14 @@
 ---
 import HubLayout from "../layouts/HubLayout.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
-import ToolIcon from "@devsam/ui/components/ToolIcon.astro";
+import Hero from "../components/Hero.astro";
+import TickerBands from "../components/TickerBands.astro";
+import Directory from "../components/Directory.astro";
+import WhyPrivate from "../components/WhyPrivate.astro";
+import GuideCards from "../components/GuideCards.astro";
 import { origin } from "@devsam/ui/tools.ts";
 import { site } from "@devsam/ui/config.ts";
-import { hubTools, hubCategories } from "../data/hub";
-import { articles } from "../data/articles";
+import { hubTools } from "../data/hub";
 
 const title = "Free Browser Tools for Images, PDFs and Code · devsam tools";
 const description =
@@ -20,113 +23,13 @@ const jsonLd = [
     itemListElement: hubTools.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${origin}/${t.path}/`, name: t.name })),
   },
 ];
-const link = "text-fg underline decoration-line-strong underline-offset-4 hover:text-accent";
 ---
 
 <HubLayout title={title} description={description} jsonLd={jsonLd}>
-  <section class="relative overflow-hidden pt-16 pb-14 sm:pt-24 sm:pb-20">
-    <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-    <div class="glow pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
-      <p class="label"><span class="text-accent">devsam tools</span> / Free browser utilities</p>
-      <h1 class="mt-4 max-w-4xl text-[clamp(2.4rem,6.5vw,4.5rem)] leading-[1] font-semibold tracking-[-0.04em] text-balance">
-        Free tools that never see your files.
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
-        Browser-based tools for everyday file, image, PDF and developer tasks. They run on your device with JavaScript, WebAssembly
-        and Web Workers, so your files stay private.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-2.5 text-sm text-muted">
-        <span class="pill">No uploads</span>
-        <span class="pill">Free to use</span>
-        <span class="pill">Open source</span>
-        <span class="pill">Works in the browser</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="all-tools">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 id="all-tools" class="text-2xl font-semibold tracking-tight sm:text-3xl">Pick a tool, get the job done.</h2>
-      <p class="mt-3 max-w-2xl text-muted">Open a tool and start straight away. Each one also has a guide and answers to common questions.</p>
-
-      <AdSlot name="inContent" class="mt-10 !px-0" />
-
-      <div class="mt-12 space-y-12">
-        {
-          hubCategories.map((category) => (
-            <div>
-              <h3 class="label mb-4">{category}</h3>
-              <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {hubTools
-                  .filter((t) => t.category === category)
-                  .map((t) => (
-                    <li>
-                      <a href={`/${t.path}/`} class="card group flex h-full flex-col p-5 transition-colors hover:border-line-strong">
-                        <span class="flex items-start gap-4">
-                          <ToolIcon slug={t.slug} />
-                          <span class="min-w-0">
-                            <span class="block font-medium tracking-tight group-hover:text-accent">{t.name}</span>
-                            <span class="mt-1 block text-sm leading-relaxed text-muted">{t.tagline}</span>
-                          </span>
-                        </span>
-                        <span class="mt-4 block text-sm leading-relaxed text-subtle">{t.description}</span>
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="guides">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 id="guides" class="text-2xl font-semibold tracking-tight sm:text-3xl">Practical how-tos.</h2>
-      <p class="mt-3 max-w-2xl text-muted">
-        Step-by-step answers to common problems with files, photos and passwords, with sources for the facts they rely on.
-      </p>
-      <ul class="mt-10 grid gap-4 md:grid-cols-2">
-        {
-          articles.map((a) => (
-            <li>
-              <a href={`/guides/${a.slug}/`} class="card group block h-full p-6 transition-colors hover:border-line-strong">
-                <span class="block text-lg font-semibold tracking-tight text-balance group-hover:text-accent">{a.title}</span>
-                <span class="mt-2 block text-sm leading-relaxed text-muted">{a.description}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-8 text-sm text-muted"><a href="/guides/" class={link}>All guides</a></p>
-    </div>
-  </section>
-
-  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="why">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <h2 id="why" class="text-2xl font-semibold tracking-tight sm:text-3xl">Built to be useful, not noisy.</h2>
-      <p class="mt-3 max-w-2xl text-muted">
-        Open a tool, finish the task, and move on. No account, no clutter, and no file uploads for normal use.
-      </p>
-      <div class="mt-10 grid gap-4 md:grid-cols-3">
-        <article class="card p-6">
-          <h3 class="text-lg font-semibold tracking-tight">Private by design</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">Most processing happens in your browser. Your files stay on your device unless a tool clearly says otherwise.</p>
-        </article>
-        <article class="card p-6">
-          <h3 class="text-lg font-semibold tracking-tight">Free and practical</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">Everyday utilities for real tasks: converting files, compressing PDFs, scanning QR codes, formatting code, and more.</p>
-        </article>
-        <article class="card p-6">
-          <h3 class="text-lg font-semibold tracking-tight">Open source</h3>
-          <p class="mt-3 text-sm leading-relaxed text-muted">
-            The code is public on GitHub under the MIT license, so anyone can check how the tools work.{" "}
-            <a href={site.repo} target="_blank" rel="noopener" class={link}>View source</a>.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <Hero />
+  <TickerBands />
+  <Directory />
+  <AdSlot name="inContent" class="mb-12" />
+  <WhyPrivate />
+  <GuideCards />
 </HubLayout>

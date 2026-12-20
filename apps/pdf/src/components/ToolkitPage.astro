@@ -36,7 +36,7 @@ const wide = m === "edit" || m === "sign" || m === "forms";
       <Hub />
     ) : (
       <section id="tool" class:list={["mx-auto px-4 sm:px-6", wide ? "max-w-7xl" : "max-w-6xl"]}>
-        <div class:list={["card", wide ? "p-0" : "p-3 sm:p-5"]}>
+        <div class:list={["panel", wide ? "p-0" : "p-3 sm:p-5"]}>
           {(m === "merge" || m === "split" || m === "organize" || m === "images") && <PdfToolkit client:load mode={m} />}
           {(m === "edit" || m === "sign" || m === "forms") && <Editor client:load start={m} />}
           {(m === "remove" || m === "extract") && <PagePicker client:load action={m} />}
