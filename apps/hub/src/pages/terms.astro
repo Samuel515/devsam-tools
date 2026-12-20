@@ -1,0 +1,77 @@
+---
+import ProsePage from "../components/ProsePage.astro";
+import { site } from "@devsam/ui/config.ts";
+
+const updated = "20 December 2026";
+---
+
+<ProsePage
+  title="Terms of Use · devsam tools"
+  description="Terms of use for devsamtools.com and its free browser tools: provided as-is, your responsibility for your files, acceptable use, ads and the MIT licence."
+  heading="Terms of use"
+  updated={updated}
+>
+  <h2>About these terms</h2>
+  <p>
+    These terms apply to devsamtools.com and to the free tools on it, including the older tool addresses on devsamc.xyz
+    (devsamc.xyz/tools/ and subdomains such as image.devsamc.xyz), which now redirect here. The site and tools are run by {site.author}. By using them, you agree to
+    these terms. If you don't agree, please don't use the tools.
+  </p>
+  <h2>The tools are provided as-is</h2>
+  <p>
+    The tools are free and provided "as is" and "as available", without any warranty of any kind, express or implied. That
+    includes, without limitation, any warranty that they are fit for a particular purpose, accurate, error-free, secure or
+    always available. I may change, pause or remove any tool at any time without notice.
+  </p>
+  <p>
+    To the fullest extent the law allows, I'm not liable for any loss or damage arising from your use of, or inability to use,
+    the site or the tools. That includes lost or damaged files, rejected uploads, missed deadlines, and any indirect or
+    consequential loss.
+  </p>
+  <h2>Your files and your results</h2>
+  <p>
+    The tools process files in your browser, on your device. You remain responsible for the files you open with them and for
+    what you do with the output. In particular:
+  </p>
+  <ul>
+    <li>Keep a copy of your original files. Converting, compressing, redacting or editing creates new files, and results can differ from what you expect.</li>
+    <li>Check every result before you rely on it, especially redacted documents, compressed uploads, signed forms and anything you submit to an employer, school, bank or government office.</li>
+    <li>Only process files you have the right to use. You're responsible for respecting copyright, privacy and confidentiality obligations that apply to them.</li>
+    <li>Guides and tool pages give general practical information, not legal, financial or security advice. Where an organisation publishes its own requirements, such as photo or file rules for an application, follow those.</li>
+  </ul>
+  <h2>Acceptable use</h2>
+  <p>You must not use the site or the tools:</p>
+  <ul>
+    <li>for anything illegal, or to infringe anyone else's rights;</li>
+    <li>to create forged, fraudulent or misleading documents, signatures or images, or to remove protections from files you aren't entitled to unlock;</li>
+    <li>to try to disrupt, overload or gain unauthorised access to the site or the services it relies on.</li>
+  </ul>
+  <h2>Source code and licence</h2>
+  <p>
+    The source code of the tools is open source under the MIT licence and is available at
+    <a href={site.repo} target="_blank" rel="noopener">{site.repo.replace("https://", "")}</a>. The licence file in that repository
+    sets out what you may do with the code. The names, guides and other written content on this site are not covered by that
+    licence, except where stated.
+  </p>
+  <h2>Third-party services and links</h2>
+  <p>
+    Some tools load code or AI models from third-party providers when you first use them, and pages may link to other websites.
+    Those services have their own terms and privacy policies, and I'm not responsible for their content or availability. The
+    <a href="/privacy/">privacy policy</a> explains which providers are involved.
+  </p>
+  <h2>Advertising</h2>
+  <p>
+    To keep the tools free, pages on this site may show ads, served by Google AdSense. Ads are provided by Google and its partners,
+    and I don't control which ads appear. Ads never have access to the files you process. The
+    <a href="/privacy/">privacy policy</a> explains how ad cookies work and how to opt out of personalised ads.
+  </p>
+  <h2>Changes to these terms</h2>
+  <p>
+    I may update these terms from time to time. The date at the top shows when they last changed. Continuing to use the site
+    after a change means you accept the updated terms.
+  </p>
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms? Email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+  </p>
+</ProsePage>

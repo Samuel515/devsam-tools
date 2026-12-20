@@ -4,6 +4,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 
 | Tool | Site | App |
 | --- | --- | --- |
+| Home page, guides, privacy, terms, about, contact | [/](https://devsamtools.com/) | `apps/hub` |
 | Markdown Reader | [/markdown-reader/](https://devsamtools.com/markdown-reader/) | `apps/md` |
 | Image Converter | [/image-converter/](https://devsamtools.com/image-converter/) | `apps/image` |
 | PDF to Image | [/pdf-to-image/](https://devsamtools.com/pdf-to-image/) | `apps/pdf2img` |
@@ -40,7 +41,6 @@ packages/ui/src/
   components/         shared page sections
   react/              Dropzone, dialogs, small controls
   guides/             long guides for the main pages
-  worker.ts           redirects from the old subdomains
   lib/                image codecs, PDF rendering, file helpers
   styles/base.css     tokens and component styles
 scripts/              scaffolding, icons, OG images, checks
@@ -72,7 +72,7 @@ Each app is a separate Cloudflare Worker built from the repo root:
 | Deploy | `npx wrangler deploy --config apps/<tool>/wrangler.jsonc` |
 | Watch paths | `apps/<tool>/*`, `packages/*`, `package-lock.json` |
 
-The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamtools.com/<path>/` for the tool, and the old `<tool>.devsamc.xyz` subdomain, which redirects there. The tools index, guides, privacy page and main sitemap (which includes every tool's pages) are in the portfolio repo. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
+Everything deploys to the Cloudflare account that holds devsamtools.com (wrangler profile `devsamtools`). The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamtools.com/<path>/` for a tool. `apps/hub` takes the bare domain and serves everything else: home page, guides, legal pages, `ads.txt` and `/sitemap.xml`, which lists each tool's own sitemap. The old addresses (`devsamc.xyz/tools/…` and `<tool>.devsamc.xyz`) are redirected by the portfolio's Worker. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 
 ### Bank Statement Converter Pro waiting list
 
@@ -85,7 +85,7 @@ npm run emails -w apps/statement     # the email list
 
 Bulk conversion (many statements, one combined workbook) is built but hidden until Pro launches. Try it locally with `PUBLIC_PRO_PREVIEW=1 npm run dev -w apps/statement`.
 
-The database was created with `wrangler d1 create devsam-statement` and set up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
+The database lives in the devsamtools.com account. Create it there with `wrangler d1 create devsam-statement`, put the new `database_id` in `apps/statement/wrangler.jsonc`, then set it up with `wrangler d1 migrations apply devsam-statement --remote --config apps/statement/wrangler.jsonc`.
 
 ## License
 

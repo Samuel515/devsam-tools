@@ -3,7 +3,7 @@ import { origin, tools, toolUrl, type ToolSlug } from "../tools";
 import { site } from "../config";
 
 interface Props {
-  slug: ToolSlug;
+  slug?: ToolSlug;
 }
 const { slug } = Astro.props;
 const year = new Date().getFullYear();
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
           <li><a href={`${origin}/privacy/`} class="transition-colors hover:text-fg">Privacy</a></li>
           <li><a href={`${origin}/guides/`} class="transition-colors hover:text-fg">Guides</a></li>
           <li><a href={`${origin}/terms/`} class="transition-colors hover:text-fg">Terms</a></li>
-          <li><a href={`${origin}/about/`} class="transition-colors hover:text-fg">About</a></li>
+          <li><a href={`${site.portfolio}/about/`} class="transition-colors hover:text-fg">About</a></li>
           <li><a href={`${origin}/contact/`} class="transition-colors hover:text-fg">Contact</a></li>
           <li><a href={site.repo} class="transition-colors hover:text-fg" target="_blank" rel="noopener">Source code (MIT)</a></li>
           <li><a href={`${site.repo}/issues`} class="transition-colors hover:text-fg" target="_blank" rel="noopener">Report a problem</a></li>
