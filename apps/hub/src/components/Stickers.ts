@@ -1,9 +1,10 @@
 // Drag-and-throw stickers in the homepage hero. Movement comes from step() in @devsam/ui.
 import { step, type Body, type Rect } from "@devsam/ui/lib/stickers";
 
-const SIZE = 64;
+const sizeNow = () => (innerWidth < 640 ? 56 : 64);
 
 export function startStickers() {
+  const SIZE = sizeNow();
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   if (!hero) return;
   const els = [...hero.querySelectorAll<HTMLElement>("[data-sticker]")].filter((el) => getComputedStyle(el).display !== "none");
@@ -33,13 +34,18 @@ export function startStickers() {
   const bodies: Body[] = els.map((_, i) => {
     let x = 0;
     let y = 0;
-    for (let tries = 0; tries < 60; tries++) {
-      const side = i % 2 === 0 ? 0 : 1;
-      const band = Math.max(SIZE, Math.min(width * 0.28, (width - 600) / 2));
-      x = side === 0 ? 12 + Math.random() * Math.max(1, band - SIZE) : width - 12 - SIZE - Math.random() * Math.max(1, band - SIZE);
-      if (width < 640) x = 12 + Math.random() * (width - SIZE - 24);
-      y = 12 + Math.random() * (height - SIZE - 24);
-      if (!overlaps(x, y, avoid) && !overlaps(x, y, placed)) break;
+    let found = false;
+    for (let tries = 0; tries < 400 && !found; tries++) {
+      if (tries < 40 && width >= 640) {
+        // First try the space beside the headline.
+        const band = Math.max(SIZE, Math.min(width * 0.28, (width - 600) / 2));
+        x = i % 2 === 0 ? 12 + Math.random() * Math.max(1, band - SIZE) : width - 12 - SIZE - Math.random() * Math.max(1, band - SIZE);
+      } else {
+        x = 12 + Math.random() * Math.max(1, width - SIZE - 24);
+      }
+      y = 12 + Math.random() * Math.max(1, height - SIZE - 24);
+      // Never on the text or the drop box; other stickers may touch after many tries.
+      found = !overlaps(x, y, avoid) && (tries > 300 || !overlaps(x, y, placed));
     }
     placed.push({ x: x - 6, y: y - 6, w: SIZE + 12, h: SIZE + 12 });
     return { x, y, vx: 0, vy: 0, r: (Math.random() - 0.5) * 24, vr: 0, size: SIZE, held: false };

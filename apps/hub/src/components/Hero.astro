@@ -11,7 +11,7 @@ const labels = ["JPG", "PDF", "PNG", "HEIC", "QR", "ZIP", "✂", "★", "{ }", "
 <section id="hero" class="relative overflow-hidden border-b-[3px] border-ink bg-cream" data-hero>
   <div class="bg-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-  <div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-14 pb-16 text-center sm:px-6 sm:pt-20 sm:pb-20">
+  <div class="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-4 pt-24 pb-28 text-center sm:px-6 sm:pt-20 sm:pb-20">
     <h1 class="max-w-3xl text-[clamp(2.3rem,6.5vw,4.6rem)] leading-[0.98] text-balance" data-avoid>
       Your files never leave your device.
     </h1>
@@ -27,7 +27,7 @@ const labels = ["JPG", "PDF", "PNG", "HEIC", "QR", "ZIP", "✂", "★", "{ }", "
     {
       labels.map((l, i) => (
         <div
-          class:list={["sticker pointer-events-auto", i >= 5 && "max-sm:hidden"]}
+          class="sticker pointer-events-auto"
           style={`background:${colours[i % colours.length]}; --tilt:${(i % 2 ? 1 : -1) * (4 + ((i * 7) % 9))}deg`}
           data-sticker
         >
@@ -98,6 +98,12 @@ const labels = ["JPG", "PDF", "PNG", "HEIC", "QR", "ZIP", "✂", "★", "{ }", "
     0%, 100% { transform: rotate(0); }
     30% { transform: rotate(-10deg); }
     70% { transform: rotate(8deg); }
+  }
+  @media (max-width: 639px) {
+    .sticker:nth-child(n + 6) { display: none; }
+    .sticker { width: 56px; height: 56px; font-size: 0.95rem; }
+    .throw-note { left: -2px; top: 60px; }
+    .throw-note svg { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .sticker { cursor: default; }

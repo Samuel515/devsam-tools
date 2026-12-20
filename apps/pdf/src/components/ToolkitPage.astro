@@ -29,7 +29,7 @@ const wide = m === "edit" || m === "sign" || m === "forms";
 
 <ToolLayout slug="pdf" title={p.title} description={p.description}>
   {p.slug && <Breadcrumbs slug="pdf" current={p.label} />}
-  <ToolHero slug="pdf" title={p.h1} intro={p.intro} />
+  <ToolHero title={p.h1} intro={p.intro} />
 
   {
     m === "hub" ? (

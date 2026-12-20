@@ -1,23 +1,18 @@
 ---
-import ToolIcon from "./ToolIcon.astro";
-import type { ToolSlug } from "../tools";
 
 interface Props {
   /** The H1. Include the main search phrase, e.g. "Convert images to PNG, JPG, WebP and more". */
   title: string;
   intro: string;
-  /** Shows the tool's icon tile next to the heading. */
-  slug?: ToolSlug;
   /** Short reassurance chips shown under the intro. */
   chips?: string[];
 }
-const { title, intro, slug, chips = ["Runs in your browser", "No uploads", "Free, no sign-up"] } = Astro.props;
+const { title, intro, chips = ["Runs in your browser", "No uploads", "Free, no sign-up"] } = Astro.props;
 ---
 
 <section class="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-10">
-  <div class="flex items-start gap-4">
-    {slug && <span class="mt-1 hidden sm:block"><ToolIcon slug={slug} size="lg" /></span>}
-    <div class="min-w-0">
+  <div>
+    <div>
       <h1 class="max-w-4xl text-[clamp(1.9rem,4.5vw,3.1rem)] leading-[1.05] text-balance">{title}</h1>
       <p class="mt-3 max-w-2xl text-base leading-relaxed text-muted text-pretty sm:text-lg">{intro}</p>
       <ul class="mt-4 flex flex-wrap items-center gap-2">

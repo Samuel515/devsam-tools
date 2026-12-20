@@ -32,14 +32,14 @@ const homeFaqs = [
     "Resize and crop images to any size or to presets for Instagram, WhatsApp, YouTube, X, LinkedIn and passports. Batch resize, free, nothing is uploaded."}
 >
   {v && <Breadcrumbs slug="resize" current={v.label} />}
-  <ToolHero slug="resize"
+  <ToolHero
     title={v?.h1 ?? "Resize and crop images, perfectly framed"}
     intro={v?.intro ?? "Pick a size for Instagram, WhatsApp, YouTube, passports or anything custom. Drag to frame the photo, then download."}
   />
 
   <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
     <h2 id="variants" class="label !font-sans">Resize for</h2>
-    <ul class="mt-2 flex flex-wrap gap-2">
+    <ul class="mt-2 -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
       <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Any size</a></li>
       {
         pages.map((x) => (
