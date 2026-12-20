@@ -1,0 +1,114 @@
+---
+// Search across every tool. Without JavaScript it is a link to the homepage list.
+import { origin } from "../tools";
+
+interface Props {
+  id?: string;
+}
+const { id = "tool-search" } = Astro.props;
+---
+
+<div class="tool-search relative w-full" data-search>
+  <label for={id} class="sr-only">Search tools</label>
+  <svg class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+  </svg>
+  <input
+    id={id}
+    type="search"
+    class="input !h-10 pr-12 pl-9"
+    placeholder="Search tools…"
+    autocomplete="off"
+    spellcheck="false"
+    role="combobox"
+    aria-expanded="false"
+    aria-controls={`${id}-results`}
+    aria-autocomplete="list"
+  />
+  <span class="kbd pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 sm:inline" aria-hidden="true">/</span>
+  <ul id={`${id}-results`} role="listbox" class="card absolute inset-x-0 top-full z-50 mt-2 hidden max-h-[min(60vh,26rem)] overflow-y-auto p-1.5"></ul>
+  <noscript><a href={`${origin}/`} class="pill mt-2">Browse all tools</a></noscript>
+</div>
+
+<script>
+  import { searchTools, toolUrl } from "../tools";
+  import { fillFor } from "../palette.ts";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-search]")) {
+    const input = box.querySelector("input")!;
+    const list = box.querySelector("ul")!;
+    let active = 0;
+    let shown: ReturnType<typeof searchTools> = [];
+
+    const close = () => {
+      list.classList.add("hidden");
+      input.setAttribute("aria-expanded", "false");
+    };
+    const render = () => {
+      shown = searchTools(input.value).slice(0, 8);
+      active = 0;
+      list.replaceChildren(
+        ...(shown.length
+          ? shown.map((t, i) => {
+              const li = document.createElement("li");
+              li.setAttribute("role", "option");
+              li.id = `${input.id}-opt-${i}`;
+              const a = document.createElement("a");
+              a.href = toolUrl(t.slug);
+              a.className = "flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-hover";
+              const tile = document.createElement("span");
+              tile.className = "tile size-7 font-mono text-[10px] font-bold !rounded-lg !border-2 !shadow-none";
+              tile.style.background = fillFor(t.hue);
+              tile.textContent = t.glyph;
+              const text = document.createElement("span");
+              text.className = "min-w-0";
+              text.innerHTML = `<span class="block text-sm font-bold"></span><span class="block truncate text-xs text-subtle"></span>`;
+              text.children[0]!.textContent = t.name;
+              text.children[1]!.textContent = t.category;
+              a.append(tile, text);
+              li.append(a);
+              return li;
+            })
+          : [Object.assign(document.createElement("li"), { className: "px-3 py-2.5 text-sm text-muted", textContent: "No tool matches that yet." })]),
+      );
+      highlight();
+      list.classList.remove("hidden");
+      input.setAttribute("aria-expanded", "true");
+    };
+    const highlight = () => {
+      list.querySelectorAll("a").forEach((a, i) => a.classList.toggle("bg-hover", i === active));
+      if (shown.length) input.setAttribute("aria-activedescendant", `${input.id}-opt-${active}`);
+    };
+
+    input.addEventListener("input", render);
+    input.addEventListener("focus", render);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!shown.length) return;
+        active = (active + (e.key === "ArrowDown" ? 1 : shown.length - 1)) % shown.length;
+        highlight();
+      } else if (e.key === "Enter" && shown[active]) {
+        e.preventDefault();
+        location.href = toolUrl(shown[active]!.slug);
+      } else if (e.key === "Escape") {
+        close();
+        input.blur();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!box.contains(e.target as Node)) close();
+    });
+  }
+
+  // "/" or Ctrl/Cmd+K jumps to the first search box on the page.
+  document.addEventListener("keydown", (e) => {
+    const typing = (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]");
+    if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) {
+      const input = document.querySelector<HTMLInputElement>("[data-search] input");
+      if (!input || input.offsetParent === null) return;
+      e.preventDefault();
+      input.focus();
+    }
+  });
+</script>

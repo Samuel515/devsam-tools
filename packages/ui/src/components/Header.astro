@@ -1,7 +1,8 @@
 ---
 import { link } from "../lib/link";
 import ToolIcon from "./ToolIcon.astro";
-import { getTool, origin, tools, toolUrl, type ToolSlug } from "../tools";
+import ToolSearch from "./ToolSearch.astro";
+import { categories, getTool, origin, toolsIn, toolUrl, type ToolSlug } from "../tools";
 import { site } from "../config";
 
 interface Props {
@@ -12,18 +13,18 @@ const { slug } = Astro.props;
 const tool = slug ? getTool(slug) : undefined;
 ---
 
-<header id="tool-header" class="no-print sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="Main">
-    <div class="flex min-w-0 items-center gap-2.5">
-      <a href={`${origin}/`} class="flex shrink-0 items-center gap-2.5 font-medium tracking-tight" aria-label={tool ? `${site.family} home` : undefined}>
-        <span class="grid size-8 place-items-center rounded-lg border border-line-strong font-mono text-[13px] font-semibold text-accent" aria-hidden="true">S/</span>
-        <span class:list={["truncate", tool && "hidden sm:inline"]}>{site.family}</span>
+<header id="tool-header" class="no-print sticky top-0 z-50 border-b-[3px] border-ink bg-bg">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6" aria-label="Main">
+    <div class="flex min-w-0 shrink-0 items-center gap-2.5">
+      <a href={`${origin}/`} class="flex shrink-0 items-center gap-2.5" aria-label={tool ? `${site.family} home` : undefined}>
+        <span class="tile size-8 bg-[#FF8FB8]! font-display text-[13px] !shadow-[2px_2px_0_var(--ink)]" aria-hidden="true">S/</span>
+        <span class:list={["font-display text-[17px] whitespace-nowrap", tool && "hidden md:inline"]}>{site.family}</span>
       </a>
       {
         tool && slug && (
           <>
-            <span class="text-subtle" aria-hidden="true">/</span>
-            <a href={link("/")} class="flex min-w-0 items-center gap-2 font-medium tracking-tight">
+            <span class="font-display text-subtle" aria-hidden="true">/</span>
+            <a href={link("/")} class="flex min-w-0 items-center gap-2 font-bold">
               <ToolIcon slug={slug} size="sm" />
               <span class="truncate">{tool.name}</span>
             </a>
@@ -32,74 +33,75 @@ const tool = slug ? getTool(slug) : undefined;
       }
     </div>
 
-    <div class="flex items-center gap-1">
+    <div class="ml-auto hidden w-full max-w-sm sm:block lg:max-w-md">
+      <ToolSearch id="header-search" />
+    </div>
+
+    <div class="ml-auto flex items-center gap-1.5 sm:ml-0">
+      <button id="search-toggle" type="button" class="btn btn-ghost btn-icon sm:hidden" aria-label="Search tools" aria-expanded="false" aria-controls="search-row">
+        <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </button>
+
       <details id="tools-menu" class="relative">
-        <summary
-          class="btn btn-ghost btn-sm list-none [&::-webkit-details-marker]:hidden"
-          aria-label="All tools"
-        >
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <summary class="btn btn-sm list-none [&::-webkit-details-marker]:hidden" aria-label="All tools">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
           </svg>
           <span class="hidden sm:inline">All tools</span>
         </summary>
-        <div class="card fade-up absolute right-0 mt-2 max-h-[min(70vh,36rem)] w-[min(21rem,calc(100vw-2rem))] overflow-y-auto p-2">
-          <p class="label px-2.5 pt-1.5 pb-2">devsam tools</p>
-          <ul>
-            {
-              tools.map((t) => (
-                <li>
-                  <a
-                    href={toolUrl(t.slug)}
-                    class:list={[
-                      "flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-hover",
-                      t.slug === slug && "bg-hover",
-                    ]}
-                    aria-current={t.slug === slug ? "page" : undefined}
-                  >
-                    <ToolIcon slug={t.slug} size="sm" />
-                    <span class="min-w-0">
-                      <span class="block text-sm font-medium">{t.name}</span>
-                      <span class="block truncate text-xs text-subtle">{t.tagline}</span>
-                    </span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+        <div class="card fade-up absolute right-0 mt-3 max-h-[min(75vh,40rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto p-2">
+          {
+            categories.map((c) => (
+              <div class="mb-1">
+                <p class="label flex justify-between px-2.5 pt-2 pb-1.5">
+                  {c}
+                  <span>{toolsIn(c).length}</span>
+                </p>
+                <ul>
+                  {toolsIn(c).map((t) => (
+                    <li>
+                      <a
+                        href={toolUrl(t.slug)}
+                        class:list={["flex items-center gap-3 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-hover", t.slug === slug && "bg-hover"]}
+                        aria-current={t.slug === slug ? "page" : undefined}
+                      >
+                        <ToolIcon slug={t.slug} size="sm" />
+                        <span class="min-w-0 truncate text-sm font-bold">{t.name}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
         </div>
       </details>
 
-      <a href={site.repo} class="btn btn-ghost btn-icon" aria-label="Source code on GitHub" target="_blank" rel="noopener">
-        <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path>
-        </svg>
-      </a>
-
-      <button id="theme-toggle" type="button" class="btn btn-ghost btn-icon relative overflow-hidden" aria-label="Switch to light mode">
-        <svg class="theme-icon theme-icon--sun size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <button id="theme-toggle" type="button" class="btn btn-ghost btn-icon relative overflow-hidden" aria-label="Switch to dark mode">
+        <svg class="theme-icon theme-icon--sun size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
         </svg>
-        <svg class="theme-icon theme-icon--moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="theme-icon theme-icon--moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
         </svg>
       </button>
     </div>
   </nav>
+  <div id="search-row" class="hidden border-t-[3px] border-ink px-4 py-3 sm:hidden">
+    <ToolSearch id="mobile-search" />
+  </div>
 </header>
 
 <script>
-  const header = document.getElementById("tool-header")!;
-  const onScroll = () => {
-    const s = window.scrollY > 4;
-    header.classList.toggle("bg-bg/80", s);
-    header.classList.toggle("backdrop-blur-xl", s);
-    header.classList.toggle("border-line", s);
-    header.classList.toggle("border-transparent", !s);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // Phones: the search icon opens the search row.
+  const searchToggle = document.getElementById("search-toggle");
+  const searchRow = document.getElementById("search-row");
+  searchToggle?.addEventListener("click", () => {
+    const open = searchRow!.classList.toggle("hidden") === false;
+    searchToggle.setAttribute("aria-expanded", String(open));
+    if (open) searchRow!.querySelector("input")?.focus();
+  });
 
   // Close the tools menu on outside click or Escape.
   const menu = document.getElementById("tools-menu") as HTMLDetailsElement;
@@ -121,7 +123,7 @@ const tool = slug ? getTool(slug) : undefined;
     root.dataset.theme = t;
     toggle.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
   };
-  apply(root.dataset.theme === "light" ? "light" : "dark");
+  apply(root.dataset.theme === "dark" ? "dark" : "light");
 
   toggle.addEventListener("click", () => {
     const next: Theme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -147,12 +149,4 @@ const tool = slug ? getTool(slug) : undefined;
       .catch(() => {});
   });
 
-  const mq = window.matchMedia("(prefers-color-scheme: light)");
-  mq.addEventListener("change", () => {
-    let saved: string | null = null;
-    try {
-      saved = localStorage.getItem("theme");
-    } catch {}
-    if (!saved) apply(mq.matches ? "light" : "dark");
-  });
 </script>
