@@ -10,7 +10,9 @@ const pages = [];
 for (const app of readdirSync("apps")) {
   const dist = join("apps", app, "dist");
   if (!existsSync(dist)) continue;
-  const sitemap = existsSync(join(dist, "sitemap.xml")) ? readFileSync(join(dist, "sitemap.xml"), "utf8") : "";
+  // apps/hub's sitemap.xml is an index of the tool sitemaps; its own pages are in sitemap-0.xml.
+  const file = ["sitemap-0.xml", "sitemap.xml"].map((n) => join(dist, n)).find((p) => existsSync(p) && readFileSync(p, "utf8").includes("<urlset"));
+  const sitemap = file ? readFileSync(file, "utf8") : "";
   const walk = (dir) => {
     for (const name of readdirSync(dir)) {
       const p = join(dir, name);
@@ -54,7 +56,7 @@ for (const p of pages) {
   if (p.h1s.length !== 1) problems.push(`${id}: ${p.h1s.length} H1s`);
   if (p.title.length > 70) problems.push(`${id}: title ${p.title.length} chars`);
   if (p.description.length < 70 || p.description.length > 170) problems.push(`${id}: description ${p.description.length} chars`);
-  if (!/^https:\/\/devsamtools\.com\/[a-z0-9-]+\//.test(p.canonical) || !p.canonical.endsWith(p.url)) problems.push(`${id}: canonical ${p.canonical}`);
+  if (!/^https:\/\/devsamtools\.com\//.test(p.canonical) || !p.canonical.endsWith(p.url)) problems.push(`${id}: canonical ${p.canonical}`);
   if (!p.inSitemap) problems.push(`${id}: missing from sitemap`);
 }
 

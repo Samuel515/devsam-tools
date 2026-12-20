@@ -1,0 +1,41 @@
+---
+import ProsePage from "../components/ProsePage.astro";
+import { site } from "@devsam/ui/config.ts";
+import { elsewhere } from "../data/hub";
+
+const email = site.contactEmail;
+---
+
+<ProsePage
+  title="Contact · devsam tools"
+  description="How to contact Samuel Ogbodo about devsamtools.com and its free browser tools, and where to report bugs."
+  heading="Contact"
+>
+  <h2>Email</h2>
+  <p>
+    For questions about the site, the tools or privacy, email <a href={`mailto:${email}`}>{email}</a>. I usually reply within a day.
+  </p>
+
+  <h2>Bugs and feature requests</h2>
+  <p>
+    If a tool isn't working as it should, the quickest way to get it fixed is to
+    <a href={`${site.repo}/issues`} target="_blank" rel="noopener">open an issue on GitHub</a>. Please include:
+  </p>
+  <ul>
+    <li>which tool you were using, and the page address;</li>
+    <li>your browser and device, for example Chrome on Android or Safari on iPhone;</li>
+    <li>what you did, what you expected, and what happened instead.</li>
+  </ul>
+  <p>
+    GitHub issues are public, so don't attach personal files or documents. If a problem only happens with a private file, describe
+    it, or email me instead.
+  </p>
+
+  <h2>Elsewhere</h2>
+  <p>
+    You can also find me on <a href={elsewhere.linkedin} target="_blank" rel="noopener">LinkedIn</a> and
+    <a href={elsewhere.github} target="_blank" rel="noopener">GitHub</a>, and my portfolio is at
+    <a href={site.portfolio}>{site.portfolio.replace("https://", "")}</a>. For more about who runs this site, see the
+    <a href={`${site.portfolio}/about/`}>about page</a>.
+  </p>
+</ProsePage>

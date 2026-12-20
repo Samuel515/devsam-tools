@@ -1,23 +1,33 @@
 ---
 import { link } from "../lib/link";
 import ToolIcon from "./ToolIcon.astro";
-import { getTool, tools, toolUrl, type ToolSlug } from "../tools";
+import { getTool, origin, tools, toolUrl, type ToolSlug } from "../tools";
 import { site } from "../config";
 
 interface Props {
-  slug: ToolSlug;
+  /** The current tool. Leave out on the home page, guides and legal pages. */
+  slug?: ToolSlug;
 }
 const { slug } = Astro.props;
-const tool = getTool(slug);
+const tool = slug ? getTool(slug) : undefined;
 ---
 
 <header id="tool-header" class="no-print sticky top-0 z-50 border-b border-transparent transition-colors duration-300">
   <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="Main">
     <div class="flex min-w-0 items-center gap-2.5">
-      <a href={link("/")} class="flex min-w-0 items-center gap-2.5 font-medium tracking-tight">
-        <ToolIcon slug={slug} />
-        <span class="truncate">{tool.name}</span>
-      </a>
+      {
+        tool && slug ? (
+          <a href={link("/")} class="flex min-w-0 items-center gap-2.5 font-medium tracking-tight">
+            <ToolIcon slug={slug} />
+            <span class="truncate">{tool.name}</span>
+          </a>
+        ) : (
+          <a href={`${origin}/`} class="flex min-w-0 items-center gap-2.5 font-medium tracking-tight">
+            <span class="grid size-8 place-items-center rounded-lg border border-line-strong font-mono text-[13px] font-semibold text-accent" aria-hidden="true">S/</span>
+            <span class="truncate">{site.family}</span>
+          </a>
+        )
+      }
       <span class="hidden text-subtle sm:inline" aria-hidden="true">/</span>
       <a href={site.portfolio} class="hidden font-mono text-xs text-subtle transition-colors hover:text-fg sm:inline">
         by devsam

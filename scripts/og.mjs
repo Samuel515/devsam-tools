@@ -1,4 +1,4 @@
-// Generates the 1200x630 social share card for every tool: apps/<slug>/public/og.png
+// Generates the 1200x630 social share card for every tool and the home page: apps/<slug>/public/og.png
 // Usage: node scripts/og.mjs
 // Reads names, taglines and hues from packages/ui/src/tools.ts.
 import { readFile, mkdir } from "node:fs/promises";
@@ -9,6 +9,8 @@ const tools = [...src.matchAll(/slug: "([^"]+)",\s*name: "([^"]+)",\s*short: "[^
   ([, slug, name, tagline, hue, glyph, path]) => ({ slug, name, tagline, hue: Number(hue), glyph, path }),
 );
 if (!tools.length) throw new Error("No tools found in tools.ts");
+// The home page (apps/hub) uses the same card.
+tools.push({ slug: "hub", name: "devsam tools", tagline: "Free tools that never see your files.", hue: 165, glyph: "S/", path: "" });
 
 // OKLCH -> hex (same maths as packages/ui/src/lib/color.ts).
 function oklch(l, c, h) {
