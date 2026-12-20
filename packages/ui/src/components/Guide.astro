@@ -11,6 +11,9 @@ const { slug } = Astro.props;
 const guide = guides[slug];
 
 // "**JPG** is the safe choice…" runs on from the title; "**Contrast.** Phones need…" is a label.
+const idFor = (h: string) => "g-" + h.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const plain = (h: string) => h.replace(/\*\*|`/g, "");
+
 const leadIn = (title: string, body: string) => (/^[a-z(`"]/.test(body) || /[.?!:]$/.test(title) ? " " : ". ");
 ---
 
@@ -18,11 +21,21 @@ const leadIn = (title: string, body: string) => (/^[a-z(`"]/.test(body) || /[.?!
   guide && (
     <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="guide">
       <article class="prose">
-        <h2 id="guide" class="!mt-0 !border-0 !pb-0 text-2xl sm:text-3xl">{getTool(slug).name} guide</h2>
+        <h2 id="guide" class="!mt-0 text-2xl sm:text-3xl">{getTool(slug).name} guide</h2>
         <p set:html={inline(guide.intro)} />
+        {guide.sections.length > 2 && (
+          <nav class="not-prose rounded-[14px] border-[2.5px] border-ink bg-yellow p-5 text-[#111] shadow-[4px_4px_0_var(--ink)]" aria-label="On this page">
+            <p class="text-xs font-bold tracking-wider uppercase">On this page</p>
+            <ol class="mt-2 grid gap-1.5 text-sm font-semibold sm:grid-cols-2">
+              {guide.sections.map((s) => (
+                <li><a href={`#${idFor(s.heading)}`} class="underline decoration-2 underline-offset-2 hover:decoration-[3px]">{plain(s.heading)}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
         {guide.sections.map((s) => (
           <>
-            <h3>{s.heading}</h3>
+            <h3 id={idFor(s.heading)}>{s.heading}</h3>
             {s.paragraphs?.map((p) => <p set:html={inline(p)} />)}
             {s.steps && <ol>{s.steps.map((x) => <li set:html={inline(x)} />)}</ol>}
             {s.list && (

@@ -1,0 +1,28 @@
+---
+// Guides on the main site that use this tool. Hidden when there are none.
+import { guidesFor } from "../articles.ts";
+import { origin, type ToolSlug } from "../tools";
+
+interface Props {
+  slug: ToolSlug;
+}
+const list = guidesFor(Astro.props.slug);
+---
+
+{
+  list.length > 0 && (
+    <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="related-guides">
+      <h2 id="related-guides" class="text-2xl sm:text-3xl">Related guides</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((g) => (
+          <li>
+            <a href={`${origin}/guides/${g.slug}/`} class="card lift block h-full bg-cream! p-5">
+              <span class="block font-bold leading-snug">{g.title}</span>
+              <span class="mt-2 block text-sm leading-relaxed text-muted">{g.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

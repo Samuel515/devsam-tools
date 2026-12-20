@@ -1,0 +1,24 @@
+---
+// A row of pills linking to a tool's variants, e.g. "HEIC to JPG".
+interface Props {
+  items: { href: string; label: string; current?: boolean }[];
+  label?: string;
+}
+const { items, label = "Popular" } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <nav class="no-print mx-auto max-w-6xl px-4 pb-5 sm:px-6" aria-label={label}>
+      <ul class="flex flex-wrap gap-2">
+        {items.map((i) => (
+          <li>
+            <a href={i.href} class="pill" aria-current={i.current ? "page" : undefined}>
+              {i.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
