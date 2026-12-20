@@ -1,4 +1,4 @@
-// POST /tools/bank-statement-converter/api/interest counts people who would pay for Pro.
+// POST /bank-statement-converter/api/interest counts people who would pay for Pro.
 // This is the only thing the converter ever sends, and only when someone presses the button.
 // Body: { id: <random UUID kept by the browser>, email?: string }. Sending the same id again only adds the email.
 

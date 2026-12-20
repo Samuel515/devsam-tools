@@ -61,7 +61,7 @@ export const guide: Guide = {
     {
       heading: "Privacy, and related tools",
       paragraphs: [
-        "Counting happens in your browser as you type, so drafts, essays and confidential documents are never sent anywhere. If your text is written in Markdown, preview and export it with the [Markdown Reader](/tools/markdown-reader/), which shows its own word count and reading time.",
+        "Counting happens in your browser as you type, so drafts, essays and confidential documents are never sent anywhere. If your text is written in Markdown, preview and export it with the [Markdown Reader](/markdown-reader/), which shows its own word count and reading time.",
       ],
     },
   ],

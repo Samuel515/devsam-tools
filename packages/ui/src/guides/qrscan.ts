@@ -59,7 +59,7 @@ export const guide: Guide = {
       heading: "Privacy, and making your own",
       paragraphs: [
         "Scanning happens entirely in your browser, using the browser's built-in barcode reader where available and an open-source decoder otherwise. Camera frames and images aren't uploaded, and scan history isn't saved.",
-        "To create a code for your own link, Wi-Fi network or WhatsApp number, use the [QR Code Generator](/tools/qr-code-generator/). If a code image comes in a format your device won't open, such as HEIC, convert it first with the [Image Converter](/tools/image-converter/).",
+        "To create a code for your own link, Wi-Fi network or WhatsApp number, use the [QR Code Generator](/qr-code-generator/). If a code image comes in a format your device won't open, such as HEIC, convert it first with the [Image Converter](/image-converter/).",
       ],
     },
   ],

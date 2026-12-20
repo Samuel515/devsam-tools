@@ -54,7 +54,7 @@ export const guide: Guide = {
         { title: "Protect your email first", body: "Password resets go to your email account, so it deserves your strongest passphrase." },
       ],
       after: [
-        "Passwords are generated in your browser and never sent anywhere or saved. To share a Wi-Fi password without reading it out, put it in a code with the [QR Code Generator](/tools/qr-code-generator/), and to lock a PDF with a password, use [PDF Tools](/tools/pdf-toolkit/).",
+        "Passwords are generated in your browser and never sent anywhere or saved. To share a Wi-Fi password without reading it out, put it in a code with the [QR Code Generator](/qr-code-generator/), and to lock a PDF with a password, use [PDF Tools](/pdf-toolkit/).",
       ],
     },
   ],

@@ -18,7 +18,7 @@ export const guide: Guide = {
         { title: "JavaScript", body: "uses Terser, the same minifier many build tools use. It removes whitespace and comments, rewrites expressions more compactly, and drops code that can never run. **Shorten names** renames local variables to one or two letters, usually the biggest saving. **Remove console.*** deletes `console.log` and similar calls. **ES module** treats the file as a module, which allows `import` and `export` and some extra optimisations; turn it off for old-style scripts. **Keep license comments** preserves comments marked `@license`, `@preserve` or starting with `/*!`." },
         { title: "CSS", body: "uses CSSO. Beyond removing whitespace and comments, **Merge rules** combines duplicate selectors and repeated declarations into fewer rules. License comments in the `/*! ... */` form can be kept." },
         { title: "HTML", body: "collapses whitespace between tags, removes comments, drops attributes that are already the default (such as `type=\"text/javascript\"`), shortens boolean attributes like `disabled=\"disabled\"` to just `disabled`, and can minify CSS and JavaScript inside `<style>` and `<script>` tags." },
-        { title: "JSON", body: "removes every space and line break. If the JSON isn't valid, you'll get an error instead. The [Dev Formatter](/tools/dev-formatter/) explains JSON errors in more detail and can format the result back for reading." },
+        { title: "JSON", body: "removes every space and line break. If the JSON isn't valid, you'll get an error instead. The [Dev Formatter](/dev-formatter/) explains JSON errors in more detail and can format the result back for reading." },
       ],
     },
     {
@@ -53,7 +53,7 @@ export const guide: Guide = {
     {
       heading: "Minifying is not protecting",
       paragraphs: [
-        "Minified code looks unreadable, but any browser's developer tools can reformat it with one click, and the logic is still all there. If you want to make copying harder, the [JavaScript Obfuscator](/tools/javascript-obfuscator/) goes further, with real costs in size and speed that its guide explains.",
+        "Minified code looks unreadable, but any browser's developer tools can reformat it with one click, and the logic is still all there. If you want to make copying harder, the [JavaScript Obfuscator](/javascript-obfuscator/) goes further, with real costs in size and speed that its guide explains.",
         "Everything runs in your browser, in a background worker so the page stays responsive. Your code isn't uploaded anywhere.",
       ],
     },

@@ -146,7 +146,7 @@ export default function Security({ action }: { action: "unlock" | "protect" }) {
               </fieldset>
               <p className="text-xs text-subtle">
                 Encrypted with AES-256. Keep the password safe: it can't be recovered. Need a strong one? Try the{" "}
-                <a className="underline" href="https://devsamc.xyz/tools/password-generator/">
+                <a className="underline" href="https://devsamtools.com/password-generator/">
                   Password Generator
                 </a>
                 .

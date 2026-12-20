@@ -53,7 +53,7 @@ for (const t of tools) {
   <text x="80" y="320" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="84" font-weight="700" letter-spacing="-2" fill="#f3f5f4">${esc(t.name)}</text>
   ${lines.map((l, i) => `<text x="80" y="${392 + i * 52}" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" fill="#aab3ae">${esc(l)}</text>`).join("\n  ")}
   <circle cx="88" cy="540" r="7" fill="${accent}"/>
-  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamc.xyz/tools/${t.path}</text>
+  <text x="108" y="549" font-family="Consolas, Menlo, monospace" font-size="26" fill="#8a948f">devsamtools.com/${t.path}</text>
 </svg>`;
   await mkdir(`apps/${t.slug}/public`, { recursive: true });
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(`apps/${t.slug}/public/og.png`);
