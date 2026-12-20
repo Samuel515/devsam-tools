@@ -143,7 +143,7 @@ function ProDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
                 </button>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-subtle">
-                Only used to tell you about Pro. <a className="underline" href="https://devsamc.xyz/tools/privacy/">Privacy policy</a>
+                Only used to tell you about Pro. <a className="underline" href="https://devsamtools.com/privacy/">Privacy policy</a>
               </p>
             </form>
           )}

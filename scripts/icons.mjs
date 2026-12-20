@@ -1,4 +1,4 @@
-// Generates PNG/ICO favicons for every tool from the same design as favicon.svg:
+// Generates PNG/ICO favicons for every tool and the home page from the same design as favicon.svg:
 //   apps/<slug>/public/favicon.ico          16, 32 and 48 px (what crawlers request by default)
 //   apps/<slug>/public/favicon-96x96.png    Google prefers multiples of 48 px
 //   apps/<slug>/public/apple-touch-icon.png 180 px for iOS home screens
@@ -9,6 +9,8 @@ import sharp from "sharp";
 const src = await readFile("packages/ui/src/tools.ts", "utf8");
 const tools = [...src.matchAll(/slug: "([^"]+)",[\s\S]*?hue: (\d+),\s*glyph: "([^"]+)"/g)].map(([, slug, hue, glyph]) => ({ slug, hue: Number(hue), glyph }));
 if (!tools.length) throw new Error("No tools found in tools.ts");
+// The home page (apps/hub) gets the same style of icon.
+tools.push({ slug: "hub", hue: 165, glyph: "S/" });
 
 function oklch(l, c, h) {
   const hr = (h * Math.PI) / 180;

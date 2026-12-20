@@ -17,7 +17,7 @@ export const guide: Guide = {
       heading: "The first-use download",
       paragraphs: [
         "The first time you remove a background, your browser has to download the AI engine and model files: about 115 to 175 MB depending on which model your device uses. A progress bar shows how far it has got. On a slow or metered connection, start this on Wi-Fi.",
-        "After that, the browser keeps the model in its cache, so later visits start quickly and work without downloading it again, unless you clear your browser data. The engine comes from the jsDelivr CDN and the model files from Hugging Face. Both see a normal download request, including your IP address, as the [privacy page](/tools/privacy/) explains. Your photos are never sent to either of them.",
+        "After that, the browser keeps the model in its cache, so later visits start quickly and work without downloading it again, unless you clear your browser data. The engine comes from the jsDelivr CDN and the model files from Hugging Face. Both see a normal download request, including your IP address, as the [privacy page](/privacy/) explains. Your photos are never sent to either of them.",
       ],
     },
     {
@@ -36,7 +36,7 @@ export const guide: Guide = {
       heading: "Signatures and logos: a different mode",
       paragraphs: [
         "AI cut-out models are built for objects, and they treat the inside of an \"o\" or the loop of a signature as part of the object, leaving paper trapped inside. For ink on paper, switch to **Signature or logo** mode. It doesn't use AI at all. It works out the colour of the paper across the whole photo and makes every pixel close to it transparent, including inside loops.",
-        "If you drop a signature in Photo mode, the tool notices and offers to switch. For the best result, photograph the paper flat and evenly lit, without shadows across it. If specks of paper texture remain, raise the **Clean-up** slider. A transparent signature like this can then be placed on documents with the Sign tool in [PDF Tools](/tools/pdf-toolkit/).",
+        "If you drop a signature in Photo mode, the tool notices and offers to switch. For the best result, photograph the paper flat and evenly lit, without shadows across it. If specks of paper texture remain, raise the **Clean-up** slider. A transparent signature like this can then be placed on documents with the Sign tool in [PDF Tools](/pdf-toolkit/).",
       ],
     },
     {
@@ -59,7 +59,7 @@ export const guide: Guide = {
         { title: "Download all", body: "saves every processed image as a PNG in one ZIP file when you've added several photos." },
       ],
       after: [
-        "Need a specific size, such as a square profile picture? Run the result through the [Image Resizer](/tools/image-resizer/), and use the [Image Compressor](/tools/image-compressor/) if a site has an upload limit.",
+        "Need a specific size, such as a square profile picture? Run the result through the [Image Resizer](/image-resizer/), and use the [Image Compressor](/image-compressor/) if a site has an upload limit.",
       ],
     },
   ],

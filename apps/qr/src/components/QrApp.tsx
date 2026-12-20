@@ -45,7 +45,7 @@ export default function QrApp({ defaultKind = "url" }: { defaultKind?: Kind }) {
   const setS = <K extends keyof Style>(k: K, v: Style[K]) => setStyle((s) => ({ ...s, [k]: v }));
 
   const text = payload(kind, fields);
-  const sample = "https://devsamc.xyz";
+  const sample = "https://devsamtools.com";
   const shown = text || sample;
 
   const result = useMemo(() => {

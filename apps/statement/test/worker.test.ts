@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import worker from "../worker.ts";
 
-const URL_ = "https://devsamc.xyz/tools/bank-statement-converter/api/interest";
+const URL_ = "https://devsamtools.com/bank-statement-converter/api/interest";
 const id = "3f2b8c1e-0a4d-4c55-9b1a-1234567890ab";
 
-async function call(body: unknown, { origin = "https://devsamc.xyz", method = "POST", allowed = true } = {}) {
+async function call(body: unknown, { origin = "https://devsamtools.com", method = "POST", allowed = true } = {}) {
   const saved: unknown[][] = [];
   const env = {
     DB: { prepare: () => ({ bind: (...v: unknown[]) => ({ run: async () => saved.push(v) }) }) },

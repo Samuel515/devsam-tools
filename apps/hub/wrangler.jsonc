@@ -1,0 +1,13 @@
+// Serves the root of devsamtools.com: home page, guides, legal pages, ads.txt and the sitemap.
+// Tool routes (devsamtools.com/<path>/*) are more specific, so those requests go to the tool Workers.
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-hub",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "devsamtools.com", "custom_domain": true }]
+}
