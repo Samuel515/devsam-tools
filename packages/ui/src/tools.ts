@@ -30,7 +30,7 @@ export type Tool = {
   hue: number;
   /** Two-letter glyph shown in the tool's icon. */
   glyph: string;
-  /** The tool lives at devsamc.xyz/tools/<path>/. */
+  /** The tool lives at devsamtools.com/<path>/. */
   path: string;
   /** Closely related tools, shown first in "Related tools". */
   related: ToolSlug[];
@@ -215,6 +215,6 @@ export const getTool = (slug: ToolSlug): Tool => {
   return t;
 };
 
-export const origin = "https://devsamc.xyz";
-export const toolBase = (slug: ToolSlug) => `/tools/${getTool(slug).path}`;
+export const origin = "https://devsamtools.com";
+export const toolBase = (slug: ToolSlug) => `/${getTool(slug).path}`;
 export const toolUrl = (slug: ToolSlug) => `${origin}${toolBase(slug)}/`;

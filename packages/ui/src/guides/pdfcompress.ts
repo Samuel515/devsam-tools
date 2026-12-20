@@ -48,7 +48,7 @@ export const guide: Guide = {
       list: [
         { title: "Text-only documents", body: "A PDF exported from Word with no images is already small. There's little to remove, and rendering text pages as images can even make them bigger. The tool spots this and tells you to keep your original." },
         { title: "Already compressed files", body: "A PDF that has been compressed once, by this tool or another, has little left to give." },
-        { title: "Lots of pages at a tiny limit", body: "Every page needs a minimum amount of data to stay readable. A 40-page scan won't fit into 100 KB without becoming illegible. Split the file into parts with [PDF Tools](/tools/pdf-toolkit/), or check whether the portal accepts several uploads." },
+        { title: "Lots of pages at a tiny limit", body: "Every page needs a minimum amount of data to stay readable. A 40-page scan won't fit into 100 KB without becoming illegible. Split the file into parts with [PDF Tools](/pdf-toolkit/), or check whether the portal accepts several uploads." },
         { title: "Fonts and vector drawings", body: "Embedded fonts, maps and technical drawings are stored as shapes, not pictures. They compress little, and rendering them as images loses their sharpness." },
       ],
     },
@@ -62,7 +62,7 @@ export const guide: Guide = {
         "Keep your original file. Compression can't be undone, and you may need the full-quality version later.",
       ],
       after: [
-        "If a password-protected PDF won't compress with the Light level, remove the password first with the Unlock tool in [PDF Tools](/tools/pdf-toolkit/). The other levels ask for the password and work directly. Nothing is uploaded: the PDF is read and rebuilt in your browser. For single images rather than PDFs, use the [Image Compressor](/tools/image-compressor/), and to turn a few pages into pictures, use [PDF to Image](/tools/pdf-to-image/).",
+        "If a password-protected PDF won't compress with the Light level, remove the password first with the Unlock tool in [PDF Tools](/pdf-toolkit/). The other levels ask for the password and work directly. Nothing is uploaded: the PDF is read and rebuilt in your browser. For single images rather than PDFs, use the [Image Compressor](/image-compressor/), and to turn a few pages into pictures, use [PDF to Image](/pdf-to-image/).",
       ],
     },
   ],

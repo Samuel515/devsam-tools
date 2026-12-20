@@ -67,7 +67,7 @@ export const guide: Guide = {
     {
       heading: "Where your files go",
       paragraphs: [
-        "Files you open are read and rendered in your browser and are never uploaded. The only network request is when you paste a link, and that request goes straight from your browser to the site hosting the file. If you need a word count with more detail, paste the text into the [Word Counter](/tools/word-counter/), and use the [Dev Formatter](/tools/dev-formatter/) to tidy any JSON snippets before you add them to your docs.",
+        "Files you open are read and rendered in your browser and are never uploaded. The only network request is when you paste a link, and that request goes straight from your browser to the site hosting the file. If you need a word count with more detail, paste the text into the [Word Counter](/word-counter/), and use the [Dev Formatter](/dev-formatter/) to tidy any JSON snippets before you add them to your docs.",
       ],
     },
   ],

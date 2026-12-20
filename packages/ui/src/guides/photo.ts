@@ -68,7 +68,7 @@ export const guide: Guide = {
         "Post or send the clean copy, and keep the original privately if you want the details.",
       ],
       after: [
-        "Photos are read and cleaned entirely in your browser and never uploaded. If a photo is in a format a website won't accept, convert it with the [Image Converter](/tools/image-converter/), and to cut out the subject before sharing, try the [Background Remover](/tools/background-remover/).",
+        "Photos are read and cleaned entirely in your browser and never uploaded. If a photo is in a format a website won't accept, convert it with the [Image Converter](/image-converter/), and to cut out the subject before sharing, try the [Background Remover](/background-remover/).",
       ],
     },
   ],

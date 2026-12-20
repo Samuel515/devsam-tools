@@ -14,7 +14,7 @@ const tool = getTool(slug);
 const here = origin + Astro.url.pathname;
 
 const items = [
-  { name: site.family, url: origin + "/tools/" },
+  { name: site.family, url: origin + "/" },
   { name: tool.name, url: toolUrl(slug) },
   { name: current, url: here },
 ];

@@ -60,7 +60,7 @@ export const guide: Guide = {
     {
       heading: "Where your data goes",
       paragraphs: [
-        "All four modes run in your browser. JSON, tokens and files are processed on your device and never sent to a server, so it's safe to use with real API responses. When the JSON is ready for production, the [Code Minifier](/tools/code-minifier/) can shrink JavaScript, CSS and HTML too, and the [Markdown Reader](/tools/markdown-reader/) is useful for previewing the docs that go with your API.",
+        "All four modes run in your browser. JSON, tokens and files are processed on your device and never sent to a server, so it's safe to use with real API responses. When the JSON is ready for production, the [Code Minifier](/code-minifier/) can shrink JavaScript, CSS and HTML too, and the [Markdown Reader](/markdown-reader/) is useful for previewing the docs that go with your API.",
       ],
     },
   ],
