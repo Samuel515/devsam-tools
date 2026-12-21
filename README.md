@@ -22,6 +22,10 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Password Generator | [/password-generator/](https://devsamtools.com/password-generator/) | `apps/password` |
 | Photo Inspector | [/photo-inspector/](https://devsamtools.com/photo-inspector/) | `apps/photo` |
 | Bank Statement Converter | [/bank-statement-converter/](https://devsamtools.com/bank-statement-converter/) | `apps/statement` |
+| CV Builder | [/cv-builder/](https://devsamtools.com/cv-builder/) | `apps/cv` |
+| Receipt Maker | [/receipt-maker/](https://devsamtools.com/receipt-maker/) | `apps/receipt` |
+| Email Signature Generator | [/email-signature-generator/](https://devsamtools.com/email-signature-generator/) | `apps/signature` |
+| Business Card Maker | [/business-card-maker/](https://devsamtools.com/business-card-maker/) | `apps/card` |
 
 ## Stack
 
@@ -29,6 +33,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 - npm workspaces: one app per tool in `apps/`, shared code in `packages/ui`
 - WebAssembly codecs (mozjpeg, libwebp, libavif) in a Web Worker
 - pdf.js, pdf-lib and qpdf (WebAssembly) for PDFs
+- Carlito, Lato, Fira Sans and Gentium (OFL) embedded in the PDFs that the CV, receipt and card tools create
 - exifr and c2pa-web for photo metadata and Content Credentials
 - transformers.js for background removal: BiRefNet (MIT) on WebGPU, U-2-Net (Apache-2.0) on CPU
 

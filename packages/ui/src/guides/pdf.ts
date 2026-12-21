@@ -53,7 +53,7 @@ export const guide: Guide = {
       heading: "Making new PDFs",
       list: [
         { title: "Images to PDF", body: "turns JPG, PNG, WebP or iPhone HEIC photos into one PDF, one image per page. Choose A4, Letter, or Fit image (each page takes the shape of its image), and a margin. Sideways phone photos are turned upright automatically." },
-        { title: "Scan to PDF", body: "uses your phone's camera, or photos you already have. Drag the corners to the edges of each page to straighten it, then pick a filter: Document for crisp black-and-white text, Greyscale, or Original. Lay the page on a dark surface in good light for the best result." },
+        { title: "Scan to PDF", body: "uses your phone's camera, or photos you already have. The page edges are found and the page is straightened for you. If a corner is off, drag it into place. Then pick a filter: Document for crisp black-and-white text, Greyscale, or Original. Lay the page on a dark surface in good light for the best result." },
       ],
     },
     {

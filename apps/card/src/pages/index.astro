@@ -1,0 +1,69 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CardMaker from "../components/CardMaker";
+---
+
+<ToolLayout
+  slug="card"
+  title="Free Business Card Maker with Print-Ready PDF"
+  description="Design a business card with your logo and a QR code, then download a PDF with bleed for a print shop or a sheet of 10 to print yourself. Free, no sign-up."
+>
+  <ToolHero
+    title="Make a business card"
+    intro="Fill in your details, pick a design, and download a PDF for a print shop or your own printer."
+    chips={["Your details stay on your device", "No watermark", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CardMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      heading: "Six designs",
+      paragraphs: ["Each design works with or without a logo, in any colour."],
+      list: [
+        { title: "Classic:", body: "company at the top, contact details at the bottom, and a line of colour along the edge." },
+        { title: "Centred:", body: "everything in the middle. Good for a round or tall logo." },
+        { title: "Panel:", body: "a block of colour on the left for your company, details on the right." },
+        { title: "Solid:", body: "your colour across the whole card." },
+        { title: "Band:", body: "your name on a wide stripe of colour." },
+        { title: "Minimal:", body: "mostly white space, with details in the corners." },
+      ],
+    }}
+  />
+
+  <Explainer
+    slug="card"
+    howToTitle="How to make a business card"
+    steps={[
+      { title: "Add your details", body: "Type your name, role and contact details, and add a logo if you have one." },
+      { title: "Choose a design", body: "Pick a design, font, colour and size, and what goes on the back." },
+      { title: "Download the PDF", body: "Get one file for a print shop, or a sheet of 10 cards for your own printer." },
+    ]}
+    features={[
+      { title: "Made for print", body: "The print shop PDF includes bleed and marks where the card should be cut." },
+      { title: "Print at home", body: "Ten cards on one sheet, with cutting marks around the outside." },
+      { title: "QR code on the back", body: "Scanning it saves your contact details or opens your website." },
+      { title: "Text that fits", body: "Long names and addresses shrink to fit, and you're told if they get too small to read." },
+      { title: "Two standard sizes", body: "85 × 55 mm, or 3.5 × 2 inches for the US and Canada." },
+      { title: "Accented names", body: "Letters such as ẹ, ọ, ṣ, é and ñ print correctly." },
+    ]}
+    faqs={[
+      { q: "Which size should I choose?", a: "85 × 55 mm is common in the UK and much of Europe. 3.5 × 2 inches is standard in the US and Canada. If you're not sure, ask the print shop." },
+      { q: "Is the PDF in CMYK?", a: "No, it's RGB. Many print shops convert it for you, and the printed colour can look slightly different from your screen. Ask first if yours only accepts CMYK." },
+      { q: "Does the QR code expire?", a: "No. It holds your details or web address directly, so it doesn't go through a service that could switch it off." },
+      { q: "What if my phone number changes?", a: "Cards already printed can't be updated. Edit the details here and download a new file." },
+      { q: "Are my details uploaded?", a: "No. The card is made in your browser, and your details are saved only there. Press Clear details to remove them." },
+      { q: "Can I use my own design file?", a: "Not here. This tool places your details and logo in one of six ready-made designs." },
+    ]}
+  />
+</ToolLayout>

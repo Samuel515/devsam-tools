@@ -1,0 +1,68 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import ReceiptMaker from "../components/ReceiptMaker";
+---
+
+<ToolLayout
+  slug="receipt"
+  title="Free Receipt Maker: PDF or Image for WhatsApp"
+  description="Make a receipt for your customer in your browser. Add items, discount, tax and delivery, then download a PDF or an image to send on WhatsApp. No sign-up."
+>
+  <ToolHero
+    title="Make a receipt and send it"
+    intro="Enter what you sold and get a clean receipt with the sums done for you, as a PDF or an image for WhatsApp."
+    chips={["Your sales stay on your device", "Naira and 8 other currencies", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <ReceiptMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      heading: "What a good receipt shows",
+      paragraphs: ["A receipt is proof that a payment was made. It protects you as much as the customer, because both sides can see what was agreed."],
+      list: [
+        { title: "Who sold it:", body: "your business name and a way to reach you." },
+        { title: "What was sold:", body: "each item with its quantity and price, not only a total." },
+        { title: "When and how it was paid:", body: "the date, and whether it was cash, transfer or card." },
+        { title: "A number:", body: "so you can both find the same receipt later." },
+      ],
+    }}
+  />
+
+  <Explainer
+    slug="receipt"
+    howToTitle="How to make a receipt"
+    steps={[
+      { title: "Add your business", body: "Type your name, contact details and logo once. They're kept in this browser for next time." },
+      { title: "Enter the sale", body: "Add each item with its quantity and price. The totals are worked out as you type." },
+      { title: "Download or share", body: "Save a PDF or an image. On most phones you can share it straight to WhatsApp." },
+    ]}
+    features={[
+      { title: "Sums you can trust", body: "Amounts are added in whole kobo or cents, so there are no rounding surprises." },
+      { title: "Part payments", body: "Enter what the customer paid and the receipt shows the balance, or the change." },
+      { title: "Three layouts", body: "Classic and Bold for A5 or A4 paper, and a narrow slip like a till receipt." },
+      { title: "PDF or image", body: "PDF for printing and records, or PNG for chat apps." },
+      { title: "Numbers that count up", body: "Next receipt keeps your details and raises the receipt number by one." },
+      { title: "Nine currencies", body: "Naira, dollar, pound, euro, cedi, shilling, rand and both CFA francs." },
+    ]}
+    faqs={[
+      { q: "Is this receipt valid?", a: "It records the sale in your business's name, as a handwritten receipt would. It isn't an official tax invoice or fiscal receipt. If the law requires those for your business, use the system your tax authority accepts." },
+      { q: "Are my sales uploaded?", a: "No. The receipt is made in your browser. Your business details and the current receipt are stored only in this browser." },
+      { q: "Does it keep a history of my receipts?", a: "No. It keeps only the receipt you're working on, so save a copy of each PDF or image for your records." },
+      { q: "How do I show a deposit or part payment?", a: "Type the amount received under Amount paid. The receipt then shows a balance due." },
+      { q: "How is tax worked out?", a: "The rate you enter is applied to the items after any discount. Delivery isn't taxed. Check the right rate and rules for your business." },
+      { q: "Can I print the slip on a receipt printer?", a: "The slip is 80 mm wide, a common till roll width. Print it at actual size. Results depend on your printer and its driver." },
+      { q: "Can I copy another company's receipt?", a: "No. These are plain templates for your own sales. Making a receipt for a sale that didn't happen, or in another business's name, is fraud." },
+    ]}
+  />
+</ToolLayout>

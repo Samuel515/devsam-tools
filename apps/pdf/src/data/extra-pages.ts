@@ -393,20 +393,21 @@ export const extraPages: ToolkitPage[] = [
     topic: {
       heading: "Scanning without a scanner",
       paragraphs: [
-        "A phone camera is all you need. Take a photo of each page, drag the corners to the edges of the paper, and the page is straightened as if it had been scanned flat. The Document filter brightens the paper to white and evens out shadows, so it looks like a proper scan.",
+        "A phone camera is all you need. Take a photo of each page and the edges of the paper are found for you. Drag a corner if one is off, and the page is straightened as if it had been scanned flat. The Document filter brightens the paper to white and evens out shadows, so it looks like a proper scan.",
       ],
       list: [
         { title: "Best results:", body: "lay the page on a dark surface, use daylight or a bright room, and hold the phone directly above it." },
-        { title: "Several pages:", body: "keep adding photos; they become pages in the order shown, and you can drag to reorder." },
+        { title: "Several pages:", body: "keep adding photos; they become pages in the order shown, and the arrows under each page move it." },
       ],
     },
     steps: [
       { title: "Take photos", body: "Tap Use camera or add photos you already have." },
-      { title: "Crop and clean", body: "Drag the corners to the edges of each page and choose a filter: Document, Greyscale or Original." },
+      { title: "Crop and clean", body: "The page edges are found automatically. Adjust the corners if needed and choose a filter: Document, Greyscale or Original." },
       { title: "Save as PDF", body: "Click Create PDF to download your scanned document." },
     ],
     faqs: [
       privacyFaq,
+      { q: "What if the page edges aren't found?", a: "The page is marked Set the corners. Drag the four corners yourself, or retake the photo with the whole page in view on a surface of a different colour." },
       { q: "Do I need an app?", a: "No. It works in your phone's browser, using the camera directly." },
       { q: "Can I scan several pages into one PDF?", a: "Yes. Add as many photos as you need, put them in order, and they're saved as one PDF." },
       { q: "Is the PDF too large to upload?", a: "Pages are saved as compressed images at a sensible resolution. If a portal has a strict limit, shrink it further with the PDF Compressor." },

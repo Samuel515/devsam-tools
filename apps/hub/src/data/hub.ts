@@ -127,6 +127,34 @@ const listings: [ToolSlug, Listing][] = [
         "Photo Inspector shows what a photo says about itself: when and where it was taken, the camera, the app that saved it, AI labels and Content Credentials, and clues about how it was shared. It can then remove the metadata, without re-saving the image, before you share it.",
     },
   ],
+  [
+    "cv",
+    {
+      description:
+        "CV Builder lays out your experience in eight templates, from engineering and corporate to academic, graduate and creative. It downloads a PDF with real text that you can select and copy, and your draft stays in your browser.",
+    },
+  ],
+  [
+    "receipt",
+    {
+      description:
+        "Receipt Maker creates receipts for your customers with the sums done for you: items, discount, tax, delivery and any balance. Download a PDF, or an image to send on WhatsApp.",
+    },
+  ],
+  [
+    "signature",
+    {
+      description:
+        "Email Signature Generator builds a signature with your contact details, links and logo, ready to paste into Gmail or Outlook. It comes with setup steps and adds no branding.",
+    },
+  ],
+  [
+    "card",
+    {
+      description:
+        "Business Card Maker puts your details and logo into one of six designs, with an optional QR code on the back. Download a print-ready PDF with bleed, or a sheet of ten cards to print at home.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;
