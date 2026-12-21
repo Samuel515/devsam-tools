@@ -66,6 +66,16 @@ function getWorker() {
       retry.delete(m.id);
     }
   };
+  // The worker's own file couldn't be downloaded, such as without internet on the first use.
+  worker.onerror = () => {
+    const message = "The AI couldn't be downloaded.";
+    worker?.terminate();
+    worker = null;
+    listeners.forEach((l) => l({ type: "error", message }));
+    waiting.forEach((w) => w.reject(new Error(message)));
+    waiting.clear();
+    retry.clear();
+  };
   return worker;
 }
 

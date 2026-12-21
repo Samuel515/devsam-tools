@@ -1,0 +1,14 @@
+---
+// Hidden until the browser says the site can be installed. The script is in AppClient.astro.
+interface Props {
+  class?: string;
+}
+const { class: extra } = Astro.props;
+---
+
+<button type="button" class:list={["btn btn-sm", extra]} data-install hidden>
+  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 3v11M7.5 10 12 14.5 16.5 10M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+  </svg>
+  Install app
+</button>
