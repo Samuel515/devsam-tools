@@ -1,0 +1,101 @@
+---
+import { link } from "@devsam/ui/lib/link";
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import Breadcrumbs from "@devsam/ui/components/Breadcrumbs.astro";
+import { guide } from "@devsam/ui/guides/barcode.ts";
+import BarcodeMaker from "../components/BarcodeMaker";
+---
+
+<ToolLayout
+  slug="qr"
+  title="Free Barcode Generator: EAN-13, UPC-A and Code 128"
+  description="Make barcodes for product and stock labels: EAN-13, UPC-A, EAN-8 and Code 128. Checks the last digit, sets the printed size, and saves PNG or SVG."
+>
+  <Breadcrumbs slug="qr" current="Barcode generator" />
+  <ToolHero
+    title="Make a product barcode"
+    intro="Create EAN, UPC and Code 128 barcodes for packs and stock labels, at the right size for printing."
+    chips={["Checks your number", "PNG and SVG", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-4 sm:p-6">
+      <BarcodeMaker client:load />
+    </div>
+    <p class="mt-4 text-sm">Need a code for a link, Wi-Fi or a contact? <a class="font-semibold underline underline-offset-4" href={link("/")}>Make a QR code</a>.</p>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <Explainer
+    slug="qr"
+    guide={guide}
+    guideTitle="Barcode guide"
+    howToTitle="How to make a barcode"
+    steps={[
+      {
+        "title": "Choose a type",
+        "body": "Pick EAN-13 or UPC-A for shop products, or Code 128 for your own labels."
+      },
+      {
+        "title": "Type your numbers",
+        "body": "Add one, or put several on separate lines. A missing check digit is worked out."
+      },
+      {
+        "title": "Download",
+        "body": "Save a PNG or SVG. Several barcodes come as a ZIP."
+      }
+    ]}
+    features={[
+      {
+        "title": "Four common types",
+        "body": "EAN-13, UPC-A, EAN-8 and Code 128."
+      },
+      {
+        "title": "Catches typing mistakes",
+        "body": "The last digit is checked, and you're told if it doesn't match."
+      },
+      {
+        "title": "Real printed size",
+        "body": "See the width in millimetres and keep it within the standard range."
+      },
+      {
+        "title": "White space included",
+        "body": "The margins that scanners need are part of every file."
+      },
+      {
+        "title": "Up to 200 at once",
+        "body": "Paste a column from a spreadsheet and get them all."
+      },
+      {
+        "title": "Private",
+        "body": "Barcodes are made in your browser. Your numbers aren't sent anywhere."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I make up a number for my product?",
+        "a": "Not for EAN or UPC. Shops need a number registered with GS1 through your national office. For labels used only inside your business, choose Code 128 and use any code you like."
+      },
+      {
+        "q": "Is a barcode the same as a QR code?",
+        "a": "No. A barcode usually holds only a product number, and a till looks up the rest. A QR code holds more, such as a web address, and is made for phones."
+      },
+      {
+        "q": "Does the barcode contain the price?",
+        "a": "No. It holds the number. The shop's system connects it to a name and a price."
+      },
+      {
+        "q": "What size should I print it?",
+        "a": "Use 100% when you have the space. The standard range for shop tills is 80% to 200%."
+      },
+      {
+        "q": "Can I change the colour?",
+        "a": "Not here. Black on white scans most reliably, so that's what you get."
+      }
+    ]}
+  />
+</ToolLayout>

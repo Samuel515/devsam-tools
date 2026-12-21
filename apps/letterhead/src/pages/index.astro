@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import LetterheadMaker from "../components/LetterheadMaker";
+---
+
+<ToolLayout
+  slug="letterhead"
+  title="Free Letterhead Maker for Word and PDF"
+  description="Create a company letterhead with your logo and contact details, then download an editable Word file or a PDF. Four layouts, no sign-up, nothing uploaded."
+>
+  <ToolHero
+    title="Make a company letterhead"
+    intro="Add your logo and details, pick a layout, and download a Word file you can type in or a PDF to print."
+    chips={["Editable Word file","No watermark","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <LetterheadMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Built for real letters",
+      "paragraphs": [
+        "A letterhead made as a picture moves around when you type, and it only shows on the first page. Here the design goes in the page header and footer of a real Word document."
+      ],
+      "list": [
+        {
+          "title": "It stays put:",
+          "body": "typing a letter can't push the logo out of place."
+        },
+        {
+          "title": "It repeats:",
+          "body": "a second page gets the same letterhead."
+        },
+        {
+          "title": "You can edit it:",
+          "body": "double-click the top of the page in Word to change a phone number."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="letterhead"
+    howToTitle="How to make a letterhead"
+    steps={[
+      {
+        "title": "Add your details",
+        "body": "Type your company name, contact details and footer, and choose a logo."
+      },
+      {
+        "title": "Pick a look",
+        "body": "Choose one of four layouts, a font, a colour and the paper size."
+      },
+      {
+        "title": "Download",
+        "body": "Get the Word file for writing letters, or the PDF for printing."
+      }
+    ]}
+    features={[
+      {
+        "title": "Word file",
+        "body": "Your design sits in the header and footer, ready to type under."
+      },
+      {
+        "title": "PDF",
+        "body": "Sharp text and logo, for printing or for a print shop."
+      },
+      {
+        "title": "Four layouts",
+        "body": "Left, Centred, Split and Band."
+      },
+      {
+        "title": "Write the letter too",
+        "body": "Type it here and download the finished letter with your letterhead."
+      },
+      {
+        "title": "A4 and Letter",
+        "body": "Pick the paper size your printer uses."
+      },
+      {
+        "title": "No branding",
+        "body": "Nothing is added to your page."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does the Word file work in Google Docs?",
+        "a": "It's made for Microsoft Word. Google Docs can open Word files, but parts of the design may move, so check the page before you use it. If it doesn't look right, use the PDF."
+      },
+      {
+        "q": "Why does the Word file look slightly different from the preview?",
+        "a": "The preview shows the PDF, which carries its own fonts. The Word file uses fonts that come with Word."
+      },
+      {
+        "q": "How do I change the letterhead in Word?",
+        "a": "Double-click the area at the top or bottom of the page. Double-click the middle when you're done."
+      },
+      {
+        "q": "Do I have to show my company registration number?",
+        "a": "It depends on your country and type of company. Check with your company registry. The footer is the usual place for it."
+      },
+      {
+        "q": "Are my details uploaded?",
+        "a": "No. The files are made in your browser, and your details are saved only there."
+      }
+    ]}
+  />
+</ToolLayout>

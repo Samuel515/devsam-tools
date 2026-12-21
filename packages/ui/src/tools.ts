@@ -22,7 +22,11 @@ export type ToolSlug =
   | "cv"
   | "receipt"
   | "signature"
-  | "card";
+  | "card"
+  | "certificate"
+  | "letterhead"
+  | "watermark"
+  | "blur";
 
 export type Category = "Image" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
@@ -120,14 +124,14 @@ export const tools: Tool[] = [
     slug: "qr",
     name: "QR Code Generator",
     short: "QR codes",
-    tagline: "Make QR codes for links, Wi-Fi, contacts and more.",
+    tagline: "Make QR codes for links, Wi-Fi and contacts, and barcodes for products.",
     hue: 295,
     glyph: "QR",
     path: "qr-code-generator",
     related: ["qrscan", "password", "resize"],
     category: "Text",
     accepts: [],
-    keywords: ["qr code","qr generator","wifi qr","barcode"],
+    keywords: ["qr code","qr generator","wifi qr","barcode generator","ean-13","upc","code 128"],
   },
   {
     slug: "qrscan",
@@ -323,6 +327,58 @@ export const tools: Tool[] = [
     category: "Work",
     accepts: [],
     keywords: ["visiting card","complimentary card","name card","business card template"],
+  },
+  {
+    slug: "certificate",
+    name: "Certificate Maker",
+    short: "Certificates",
+    tagline: "Make one certificate or a whole class set from a list of names.",
+    hue: 75,
+    glyph: "CT",
+    path: "certificate-maker",
+    related: ["letterhead", "card", "pdf"],
+    category: "Work",
+    accepts: [],
+    keywords: ["certificate template","award certificate","certificate of completion","bulk certificates","certificate of participation"],
+  },
+  {
+    slug: "letterhead",
+    name: "Letterhead Maker",
+    short: "Letterheads",
+    tagline: "Design a company letterhead and download it for Word or as PDF.",
+    hue: 240,
+    glyph: "LH",
+    path: "letterhead-maker",
+    related: ["signature", "card", "receipt"],
+    category: "Work",
+    accepts: [],
+    keywords: ["letterhead template","headed paper","company letterhead","letterhead word"],
+  },
+  {
+    slug: "watermark",
+    name: "Photo Watermark",
+    short: "Watermark photos",
+    tagline: "Stamp your name or logo on one photo or a whole batch.",
+    hue: 195,
+    glyph: "WM",
+    path: "photo-watermark",
+    related: ["blur", "resize", "compress"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["watermark photos","add logo to photo","copyright photo","batch watermark"],
+  },
+  {
+    slug: "blur",
+    name: "Photo Blur",
+    short: "Blur photos",
+    tagline: "Blur or cover faces, number plates and private details in a photo.",
+    hue: 305,
+    glyph: "BL",
+    path: "photo-blur",
+    related: ["photo", "watermark", "resize"],
+    category: "Image",
+    accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
+    keywords: ["blur face","pixelate","censor photo","hide number plate","redact image"],
   },
 ];
 

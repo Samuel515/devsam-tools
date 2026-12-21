@@ -1,7 +1,7 @@
 // Draws business cards: for the screen, for a print shop (with bleed), or ten to a sheet for home printing.
 import { PDFName, type PDFImage } from "pdf-lib";
 import qrcode from "qrcode-generator";
-import { A4, buildPdf, fileName, inkOn, LETTER, mm, webLink, type Built, type Family, type FontLoader, type Sheet, type TextStyle } from "@devsam/ui/lib/pdfdoc";
+import { A4, buildPdf, fileName, inkOn, LETTER, mm, stackText, webLink, type Block, type Built, type Family, type FontLoader, type Sheet, type TextStyle } from "@devsam/ui/lib/pdfdoc";
 
 export type Design = "classic" | "centred" | "panel" | "solid" | "band" | "minimal";
 export type Back = "none" | "brand" | "qr";
@@ -95,7 +95,6 @@ export function qrMatrix(text: string): boolean[][] {
 type Box = { sheet: Sheet; page: number; x: number; y: number; w: number; h: number; bleed: number; used: number[] };
 /** `smallest` is the smallest text on the card, in points. */
 export type BuiltCard = Built & { smallest: number };
-type Block = { text: string; style: TextStyle; gap?: number; oneLine?: boolean };
 
 export async function renderCard(c: Card, output: Output, paper: "a4" | "letter" = "a4", load?: FontLoader): Promise<BuiltCard> {
   const s = sizes[c.size];
@@ -133,29 +132,7 @@ export async function renderCard(c: Card, output: Output, paper: "a4" | "letter"
   return { ...built, smallest: Math.min(...used, 99) };
 }
 
-/** Text blocks one under another, shrunk together until they fit the height. */
-function stack(b: Box, x: number, w: number, y: number, h: number, at: "top" | "middle" | "bottom", blocks: Block[]) {
-  const { sheet, page } = b;
-  const list = blocks.filter((k) => k.text.trim());
-  if (!list.length) return;
-  const fit = (k: Block, s: number): TextStyle => {
-    const size = k.style.size * s;
-    if (!k.oneLine) return { ...k.style, size };
-    const natural = sheet.widthOf(k.text.trim(), { ...k.style, size });
-    return { ...k.style, size: natural > w ? Math.max(size * 0.5, (size * w) / natural - 0.01) : size };
-  };
-  const heights = (s: number) => list.map((k, i) => (i ? (k.gap ?? 0) * s : 0) + sheet.heightOf(k.text.trim(), fit(k, s), w));
-  let s = 1;
-  while (s > 0.45 && heights(s).reduce((n, v) => n + v, 0) > h) s -= 0.03;
-  const total = heights(s).reduce((n, v) => n + v, 0);
-  let cy = at === "top" ? y : at === "bottom" ? y + h - total : y + (h - total) / 2;
-  list.forEach((k, i) => {
-    if (i) cy += (k.gap ?? 0) * s;
-    const style = fit(k, s);
-    b.used.push(style.size);
-    cy = sheet.text(page, k.text.trim(), x, cy, w, style);
-  });
-}
+const stack = (b: Box, x: number, w: number, y: number, h: number, at: "top" | "middle" | "bottom", blocks: Block[]) => void b.used.push(...stackText(b.sheet, b.page, x, w, y, h, at, blocks));
 
 /** Fills to the edge of the card, and past it when there's bleed. */
 function fill(b: Box, x: number, y: number, w: number, h: number, color: string) {

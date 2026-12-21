@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Blurrer from "../components/Blurrer";
+---
+
+<ToolLayout
+  slug="blur"
+  title="Blur Faces and Hide Details in Photos, Free"
+  description="Blur, pixelate or cover faces, number plates and private details in a photo. Works in your browser, so the photo is never uploaded. Free, no sign-up."
+>
+  <ToolHero
+    title="Blur or hide parts of a photo"
+    intro="Drag over a face, number plate or account number, choose how to hide it, and download a safe copy."
+    chips={["Photo never uploaded","Location details removed","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Blurrer client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Hide it so it stays hidden",
+      "paragraphs": [
+        "A light blur looks safe, but it can leave enough detail to guess what was there. This tool removes the detail first, then makes it look good."
+      ],
+      "list": [
+        {
+          "title": "Faces:",
+          "body": "blur or pixelate the whole head, not only the eyes."
+        },
+        {
+          "title": "Text and numbers:",
+          "body": "use Solid. Pixelated text can be worked out."
+        },
+        {
+          "title": "QR codes and barcodes:",
+          "body": "use Solid here too, because phones can read them."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="blur"
+    howToTitle="How to blur part of a photo"
+    steps={[
+      {
+        "title": "Add a photo",
+        "body": "Open it from your phone or computer."
+      },
+      {
+        "title": "Mark the areas",
+        "body": "Drag over each part, then move or resize the box."
+      },
+      {
+        "title": "Download",
+        "body": "Save a new copy with those parts hidden for good."
+      }
+    ]}
+    features={[
+      {
+        "title": "Three ways to hide",
+        "body": "Blur, large pixels or a solid colour, chosen for each area."
+      },
+      {
+        "title": "Box or oval",
+        "body": "Use an oval for faces and a box for text."
+      },
+      {
+        "title": "Strong by default",
+        "body": "There's no weak setting that only looks safe."
+      },
+      {
+        "title": "As many areas as you need",
+        "body": "Hide everyone in a group photo, one by one."
+      },
+      {
+        "title": "Hidden details removed",
+        "body": "The new file doesn't include the location or camera model."
+      },
+      {
+        "title": "Works with a keyboard",
+        "body": "Move, resize and remove areas without a mouse."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can someone undo it?",
+        "a": "Solid areas can't be undone, because the saved photo holds nothing from underneath. Blur and pixels are very hard to undo for faces, but text can sometimes be guessed, so use Solid for text."
+      },
+      {
+        "q": "Does it find faces by itself?",
+        "a": "No. You mark each area, so you decide what's hidden."
+      },
+      {
+        "q": "Can I hide something in a video?",
+        "a": "No, only in photos."
+      },
+      {
+        "q": "Will the photo lose quality?",
+        "a": "It keeps its width and height. JPGs are saved again at high quality. Everything outside your areas looks the same."
+      },
+      {
+        "q": "Is my photo uploaded or saved?",
+        "a": "No. It stays in your browser and is gone when you close the tab."
+      }
+    ]}
+  />
+</ToolLayout>
