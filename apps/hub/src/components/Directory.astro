@@ -1,5 +1,5 @@
 ---
-// Every tool on one grid. The sidebar filters it in place; without JavaScript every card still shows.
+// Every tool on one grid. The sidebar (a dropdown on phones) filters it in place; without JavaScript every card still shows.
 import ToolIcon from "@devsam/ui/components/ToolIcon.astro";
 import { categories, getTool, popularOrder, toolsIn } from "@devsam/ui/tools.ts";
 import { hubTools } from "../data/hub";
@@ -11,10 +11,19 @@ const filters = [{ key: "all", label: "Everything", count: cards.length }, ...ca
 <section id="tools" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6" aria-labelledby="directory-heading" data-directory>
   <div class="grid gap-8 md:grid-cols-[200px_1fr]">
     <nav aria-label="Tool categories">
-      <ul class="flex gap-2 overflow-x-auto pb-2 md:sticky md:top-24 md:flex-col md:overflow-visible md:pb-0">
+      <div class="flex gap-3 md:hidden">
+        <div class="relative min-w-0 flex-1">
+          <select class="filter picker" aria-label="Tool category" data-filter-select>
+            {filters.map((f) => <option value={f.key}>{`${f.label} (${f.count})`}</option>)}
+          </select>
+          <svg class="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-[#111]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+        </div>
+        <div class="shrink-0"><a href="#guides" class="filter h-full">Guides</a></div>
+      </div>
+      <ul class="sticky top-24 hidden flex-col gap-2 md:flex">
         {
           filters.map((f) => (
-            <li class="shrink-0">
+            <li>
               <button type="button" class="filter" data-filter={f.key} aria-pressed={f.key === "all" ? "true" : "false"}>
                 {f.label}
                 <span class="count">{f.count}</span>
@@ -22,7 +31,7 @@ const filters = [{ key: "all", label: "Everything", count: cards.length }, ...ca
             </li>
           ))
         }
-        <li class="shrink-0 md:mt-3"><a href="#guides" class="filter">Guides</a></li>
+        <li class="mt-3"><a href="#guides" class="filter">Guides</a></li>
       </ul>
     </nav>
 
@@ -70,6 +79,9 @@ const filters = [{ key: "all", label: "Everything", count: cards.length }, ...ca
   }
   .filter:hover { background: var(--bg-hover); }
   .filter[aria-pressed="true"] { background: var(--yellow); color: #111; box-shadow: 3px 3px 0 var(--ink); }
+  .picker { appearance: none; min-height: 2.75rem; padding-right: 2.5rem; background: var(--yellow); color: #111; box-shadow: 3px 3px 0 var(--ink); }
+  .picker:hover { background: var(--yellow); }
+  .picker option { background: var(--bg-elev); color: var(--fg); }
   .count { font-size: 0.75rem; padding: 0 0.45rem; border-radius: 999px; border: 2px solid currentColor; }
 </style>
 
@@ -78,13 +90,16 @@ const filters = [{ key: "all", label: "Everything", count: cards.length }, ...ca
     const heading = root.querySelector<HTMLElement>("[data-heading]")!;
     const buttons = root.querySelectorAll<HTMLButtonElement>("[data-filter]");
     const items = root.querySelectorAll<HTMLElement>("[data-category]");
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => {
-        const key = b.dataset.filter!;
-        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        items.forEach((li) => (li.hidden = key !== "all" && li.dataset.category !== key));
-        heading.textContent = key === "all" ? "Popular" : `${key} tools`;
-      }),
-    );
+    const select = root.querySelector<HTMLSelectElement>("[data-filter-select]")!;
+    const show = (key: string) => {
+      select.value = key;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === key)));
+      items.forEach((li) => (li.hidden = key !== "all" && li.dataset.category !== key));
+      heading.textContent = key === "all" ? "Popular" : `${key} tools`;
+    };
+    buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.filter!)));
+    select.addEventListener("change", () => show(select.value));
+    // Back/forward can restore an earlier choice in the dropdown.
+    if (select.value !== "all") show(select.value);
   }
 </script>

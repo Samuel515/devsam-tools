@@ -42,14 +42,15 @@ const tool = slug ? getTool(slug) : undefined;
         <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       </button>
 
-      <details id="tools-menu" class="relative">
+      {/* Phones: the panel hangs off the header, so it always fits the screen. */}
+      <details id="tools-menu" class="sm:relative">
         <summary class="btn btn-sm list-none [&::-webkit-details-marker]:hidden" aria-label="All tools">
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect>
           </svg>
           <span class="hidden sm:inline">All tools</span>
         </summary>
-        <div class="card fade-up absolute right-0 mt-3 max-h-[min(75vh,40rem)] w-[min(22rem,calc(100vw-2rem))] overflow-y-auto p-2">
+        <div class="card fade-up absolute inset-x-4 top-full mt-3 max-h-[min(75vh,40rem)] sm:left-auto sm:right-0 sm:w-[22rem] overflow-y-auto p-2">
           {
             categories.map((c) => (
               <div class="mb-1">
