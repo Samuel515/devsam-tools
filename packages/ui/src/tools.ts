@@ -18,12 +18,16 @@ export type ToolSlug =
   | "password"
   | "qrscan"
   | "photo"
-  | "statement";
+  | "statement"
+  | "cv"
+  | "receipt"
+  | "signature"
+  | "card";
 
-export type Category = "Image" | "PDF" | "Text" | "Developer" | "Security" | "Money";
+export type Category = "Image" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
 /** Sidebar order. */
-export const categories: Category[] = ["Image", "PDF", "Text", "Developer", "Security", "Money"];
+export const categories: Category[] = ["Image", "PDF", "Work", "Text", "Developer", "Security", "Money"];
 
 export type Tool = {
   slug: ToolSlug;
@@ -267,6 +271,58 @@ export const tools: Tool[] = [
     category: "Money",
     accepts: ["pdf"],
     keywords: ["bank statement to excel","statement to csv","opay","palmpay","moniepoint"],
+  },
+  {
+    slug: "cv",
+    name: "CV Builder",
+    short: "CV builder",
+    tagline: "Fill in your details, pick a template and download a CV as PDF.",
+    hue: 220,
+    glyph: "CV",
+    path: "cv-builder",
+    related: ["pdf", "pdfcompress", "words"],
+    category: "Work",
+    accepts: [],
+    keywords: ["cv maker","resume builder","resume","curriculum vitae","cv template","ats cv"],
+  },
+  {
+    slug: "receipt",
+    name: "Receipt Maker",
+    short: "Receipts",
+    tagline: "Make a clean receipt for your customer as PDF or image.",
+    hue: 160,
+    glyph: "RC",
+    path: "receipt-maker",
+    related: ["card", "qr", "statement"],
+    category: "Work",
+    accepts: [],
+    keywords: ["receipt generator","sales receipt","payment receipt","receipt template","whatsapp receipt"],
+  },
+  {
+    slug: "signature",
+    name: "Email Signature Generator",
+    short: "Email signature",
+    tagline: "Design an email signature and paste it into Gmail or Outlook.",
+    hue: 345,
+    glyph: "@",
+    path: "email-signature-generator",
+    related: ["card", "cv", "qr"],
+    category: "Work",
+    accepts: [],
+    keywords: ["gmail signature","outlook signature","html signature","email footer"],
+  },
+  {
+    slug: "card",
+    name: "Business Card Maker",
+    short: "Business cards",
+    tagline: "Design a business card and download a print-ready PDF.",
+    hue: 50,
+    glyph: "BC",
+    path: "business-card-maker",
+    related: ["signature", "qr", "cv"],
+    category: "Work",
+    accepts: [],
+    keywords: ["visiting card","complimentary card","name card","business card template"],
   },
 ];
 

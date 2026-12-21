@@ -1,0 +1,65 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CvBuilder from "../components/CvBuilder";
+import { templates } from "../lib/templates";
+---
+
+<ToolLayout
+  slug="cv"
+  title="Free CV Builder: 8 Templates, PDF Download, No Sign-Up"
+  description="Build a CV in your browser and download it as a PDF. Eight templates for different jobs, no account, no watermark, and your details are never uploaded."
+>
+  <ToolHero
+    title="Build a CV and download it as PDF"
+    intro="Fill in your details, choose a template that suits the job, and download a CV that's ready to send."
+    chips={["Your details stay on your device", "No watermark", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CvBuilder client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      heading: "Which template to choose",
+      paragraphs: ["The templates differ in more than looks. Each one puts the sections that matter most for that kind of job nearest the top."],
+      list: templates.map((t) => ({ title: `${t.name}:`, body: `${t.suits}.` })),
+      outro: "You can switch template at any time without retyping anything, and move sections into a different order.",
+    }}
+  />
+
+  <Explainer
+    slug="cv"
+    howToTitle="How to make a CV"
+    steps={[
+      { title: "Pick a template", body: "Choose the one that matches the job. The preview shows a sample until you start typing." },
+      { title: "Fill in your details", body: "Add your experience, education and skills. Parts you leave empty don't appear on the CV." },
+      { title: "Check and download", body: "Read the preview, choose the paper size, and download the PDF." },
+    ]}
+    features={[
+      { title: "Eight templates", body: "Layouts for engineering, corporate, marketing, graduate, academic, health, teaching and creative jobs." },
+      { title: "Real text", body: "The PDF holds selectable text and working links, not a picture of a CV." },
+      { title: "Fit one page", body: "Shrinks the text a little at a time until your CV fits, and tells you if it can't." },
+      { title: "Your names, spelled right", body: "Letters such as ẹ, ọ, ṣ, ị and ɓ, tone marks and the ₦ sign all print properly." },
+      { title: "Saved as you type", body: "Your draft stays in this browser. Save a copy to move it to another device." },
+      { title: "The preview is the PDF", body: "You see the actual file you'll download, page for page." },
+    ]}
+    faqs={[
+      { q: "Is it really free?", a: "Yes. There's no account, no watermark and no charge at the download step." },
+      { q: "Are my details uploaded?", a: "No. The PDF is made by your browser, and your draft is stored only in this browser. On a shared computer, press Clear when you finish." },
+      { q: "Can applicant tracking systems read the CV?", a: "The seven one-column templates use real text, standard headings and no tables or text boxes, which is what university careers services recommend. No one can promise how every system behaves. The Creative template has two columns, so avoid it for online portals." },
+      { q: "Can I edit the CV later?", a: "Yes. Your draft is there when you come back in the same browser. To use another device, press Save a copy, then open that file there." },
+      { q: "Can I download it as a Word file?", a: "Not at the moment, only PDF. If an employer asks for Word, you'll need to copy the text into a document." },
+      { q: "Can I add a photo?", a: "No. Many employers prefer CVs without one, so the templates don't include a photo." },
+      { q: "How do I make words bold?", a: "Put two stars on each side, like **this**. It works in summaries, bullet points and details." },
+    ]}
+  />
+</ToolLayout>

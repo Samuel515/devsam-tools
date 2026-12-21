@@ -1,0 +1,67 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import SignatureMaker from "../components/SignatureMaker";
+---
+
+<ToolLayout
+  slug="signature"
+  title="Free Email Signature Generator for Gmail and Outlook"
+  description="Create an email signature with your name, role, phone, links and logo, then paste it into Gmail or Outlook. Four layouts, no sign-up, nothing uploaded."
+>
+  <ToolHero
+    title="Create an email signature"
+    intro="Fill in your details, pick a layout, and paste the finished signature into Gmail or Outlook."
+    chips={["Works in Gmail and Outlook", "No branding added", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <SignatureMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      heading: "What to put in a signature",
+      paragraphs: ["A signature answers two questions: who sent this, and how else can I reach them? Anything beyond that makes it slower to read."],
+      list: [
+        { title: "Always:", body: "your name, your role and your company." },
+        { title: "Usually:", body: "one phone number and your website." },
+        { title: "Sometimes:", body: "an address, if people visit you, and the one or two social links you keep up to date." },
+        { title: "Rarely:", body: "quotes, long legal notices and several pictures." },
+      ],
+    }}
+  />
+
+  <Explainer
+    slug="signature"
+    howToTitle="How to make an email signature"
+    steps={[
+      { title: "Fill in your details", body: "Add your name, role, contact details and links. Empty parts are left out." },
+      { title: "Choose a look", body: "Pick one of four layouts, a font and a colour that matches your business." },
+      { title: "Copy and paste", body: "Press Copy signature and paste it into your email app's signature box." },
+    ]}
+    features={[
+      { title: "Four layouts", body: "Bar, Side, Stacked and Compact, from a full block to two or three short lines." },
+      { title: "Links that work", body: "Phone, email, website, social and WhatsApp details become links people can tap." },
+      { title: "Built for email", body: "Uses tables and inline styles, the format email apps handle most reliably." },
+      { title: "Checks as you type", body: "Points out a broken link, an odd email address or a logo that others couldn't load." },
+      { title: "HTML code too", body: "Copy the code itself for email systems that ask for it." },
+      { title: "No branding", body: "Nothing is added to your signature. There's no badge and no tracking." },
+    ]}
+    faqs={[
+      { q: "Does it work on phones?", a: "You can make the signature on a phone, but set it up in Gmail or Outlook on a computer. Phone apps often keep their own separate signature." },
+      { q: "Why does my logo need a web address?", a: "Email apps load the logo from the internet when someone opens your message. This page has no upload step, so it can't put your picture online. You can also insert the picture in Gmail's or Outlook's own editor after pasting." },
+      { q: "Gmail says my signature is too long. What now?", a: "Gmail allows 10,000 characters, counting the hidden code and any image. These signatures use well under half of that. Remove the old signature first, and insert a smaller logo if you added one inside Gmail." },
+      { q: "Why does it look different for some people?", a: "Each email app shows messages in its own way, and some change colours in dark mode. The layouts are plain on purpose so they stay readable." },
+      { q: "Are my details stored?", a: "Only in this browser, so you can come back and edit. Press Clear details to remove them." },
+      { q: "Can my whole team use it?", a: "Yes. Choose the layout, font, colour and logo together, and have each person fill in their own details." },
+    ]}
+  />
+</ToolLayout>

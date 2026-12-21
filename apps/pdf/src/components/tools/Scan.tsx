@@ -6,14 +6,33 @@ import { uid } from "@devsam/ui/lib/files";
 import { decodeImage, IMAGE_ACCEPT, resizeCanvas } from "@devsam/ui/lib/image";
 import { whitenPaper } from "@devsam/ui/lib/ink";
 import { finish } from "../../lib/ops";
-import { rotate, warp, type Pt } from "../../lib/warp";
+import { findPage, type Quad } from "../../lib/edges";
+import { rotate, warp } from "../../lib/warp";
 import { ErrorNote, savePdf, useWidth } from "./common";
 
 type Filter = "document" | "grey" | "original";
-type Quad = [Pt, Pt, Pt, Pt];
-type Shot = { id: string; source: HTMLCanvasElement; quad: Quad; turn: number; filter: Filter; result?: HTMLCanvasElement; thumb?: string };
+/** `found` is false when the page edges weren't found, so the corners need checking. */
+type Shot = { id: string; source: HTMLCanvasElement; quad: Quad; found: boolean; turn: number; filter: Filter; result?: HTMLCanvasElement; thumb?: string };
 
 const MAX_SOURCE = 2400;
+
+/** Looks for the page on a small greyscale copy. Null when nothing convincing is there. */
+function detect(source: HTMLCanvasElement): Quad | null {
+  const k = Math.min(1, 320 / Math.max(source.width, source.height));
+  const small = resizeCanvas(source, Math.round(source.width * k), Math.round(source.height * k));
+  const { data, width, height } = small.getContext("2d")!.getImageData(0, 0, small.width, small.height);
+  const grey = new Float32Array(width * height);
+  for (let i = 0; i < grey.length; i++) grey[i] = 0.299 * data[i * 4]! + 0.587 * data[i * 4 + 1]! + 0.114 * data[i * 4 + 2]!;
+  const q = findPage({ data: grey, width, height });
+  return q && (q.map((p) => ({ x: (p.x * source.width) / width, y: (p.y * source.height) / height })) as Quad);
+}
+
+/** Corners just inside the photo, for when the page isn't found. */
+function wholePhoto(source: HTMLCanvasElement): Quad {
+  const { width: w, height: h } = source;
+  const x = w * 0.03, y = h * 0.03;
+  return [{ x, y }, { x: w - x, y }, { x: w - x, y: h - y }, { x, y: h - y }];
+}
 
 function process(s: Shot): Shot {
   let c = warp(s.source, s.quad);
@@ -41,14 +60,8 @@ export default function Scan() {
         const d = await decodeImage(f);
         const s = Math.min(1, MAX_SOURCE / Math.max(d.width, d.height));
         const source = s < 1 ? resizeCanvas(d.canvas, Math.round(d.width * s), Math.round(d.height * s)) : d.canvas;
-        const ix = source.width * 0.03, iy = source.height * 0.03;
-        const quad: Quad = [
-          { x: ix, y: iy },
-          { x: source.width - ix, y: iy },
-          { x: source.width - ix, y: source.height - iy },
-          { x: ix, y: source.height - iy },
-        ];
-        fresh.push(process({ id: uid(), source, quad, turn: 0, filter: "document" }));
+        const quad = detect(source);
+        fresh.push(process({ id: uid(), source, quad: quad ?? wholePhoto(source), found: !!quad, turn: 0, filter: "document" }));
       } catch (e) {
         setError(`${f.name}: ${(e as Error).message}`);
       }
@@ -134,6 +147,11 @@ export default function Scan() {
             <button type="button" className="block w-full" onClick={() => setEditing(s.id)} aria-label={`Edit page ${i + 1}`}>
               <img src={s.thumb} alt={`Page ${i + 1}`} className="mx-auto max-h-48 bg-white shadow-sm" />
             </button>
+            {!s.found && (
+              <button type="button" className="mt-2 w-full rounded-lg border-2 border-ink bg-yellow px-2 py-1 text-xs font-bold text-[#111]" onClick={() => setEditing(s.id)}>
+                Set the corners
+              </button>
+            )}
             <div className="mt-2 flex items-center justify-between gap-1">
               <span className="font-mono text-xs text-subtle">{i + 1}</span>
               <div className="flex">
@@ -222,7 +240,9 @@ function CropView({ shot, onDone, onCancel }: { shot: Shot; onDone: (patch: Part
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted">Drag the four corners onto the corners of the page.</p>
+      <p className="text-sm text-muted" role="status">
+        {shot.found ? "The page edges were found for you. Drag a corner if it's not quite right." : "The page edges weren't clear in this photo. Drag the four corners onto the corners of the page."}
+      </p>
       <div ref={ref}>
         {view > 0 && src && (
           <div className="relative mx-auto touch-none select-none" style={{ width: view }}>
@@ -257,12 +277,15 @@ function CropView({ shot, onDone, onCancel }: { shot: Shot; onDone: (patch: Part
           <button type="button" className="btn btn-sm" onClick={() => setTurn((t) => t + 1)}>
             <Icon d={icons.rotate} /> Rotate
           </button>
+          <button type="button" className="btn btn-sm" onClick={() => setQuad(wholePhoto(shot.source))}>
+            Use whole photo
+          </button>
         </div>
         <div className="flex gap-2">
           <button type="button" className="btn btn-ghost" onClick={onCancel}>
             Cancel
           </button>
-          <button type="button" className="btn btn-primary" onClick={() => onDone({ quad, filter, turn })}>
+          <button type="button" className="btn btn-primary" onClick={() => onDone({ quad, filter, turn, found: true })}>
             Done
           </button>
         </div>
