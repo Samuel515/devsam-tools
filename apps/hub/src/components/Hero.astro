@@ -1,5 +1,6 @@
 ---
 // Top of the homepage: headline, the drop-any-file box and the throwable stickers.
+import InstallButton from "@devsam/ui/components/InstallButton.astro";
 import DropAnyFile from "./DropAnyFile.astro";
 import { tools } from "@devsam/ui/tools.ts";
 import { fills } from "@devsam/ui/palette.ts";
@@ -21,6 +22,8 @@ const labels = ["JPG", "PDF", "PNG", "HEIC", "QR", "ZIP", "✂", "★", "{ }", "
     <div class="mt-8 w-full max-w-xl" data-avoid>
       <DropAnyFile />
     </div>
+    {/* The space is kept, so nothing moves when the button appears. */}
+    <div class="mt-6 min-h-11 min-w-40" data-avoid><InstallButton /></div>
   </div>
 
   <div class="stickers pointer-events-none absolute inset-0 z-20" aria-hidden="true">

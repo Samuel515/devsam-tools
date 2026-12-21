@@ -1,6 +1,7 @@
 ---
 import { link } from "../lib/link";
 import ToolIcon from "./ToolIcon.astro";
+import InstallButton from "./InstallButton.astro";
 import ToolSearch from "./ToolSearch.astro";
 import { categories, getTool, origin, toolsIn, toolUrl, type ToolSlug } from "../tools";
 import { site } from "../config";
@@ -51,6 +52,8 @@ const tool = slug ? getTool(slug) : undefined;
           <span class="hidden sm:inline">All tools</span>
         </summary>
         <div class="card fade-up absolute inset-x-4 top-full mt-3 max-h-[min(75vh,40rem)] sm:left-auto sm:right-0 sm:w-[22rem] overflow-y-auto p-2">
+          <InstallButton class="btn-primary mb-1 w-full" />
+          <p class="px-2.5 pt-1 text-xs font-semibold text-subtle" data-offline-status hidden></p>
           {
             categories.map((c) => (
               <div class="mb-1">
@@ -122,6 +125,8 @@ const tool = slug ? getTool(slug) : undefined;
   const toggle = document.getElementById("theme-toggle")!;
   const apply = (t: Theme) => {
     root.dataset.theme = t;
+    // Colours the title bar of the installed app.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#1b1b1d" : "#ffffff");
     toggle.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
   };
   apply(root.dataset.theme === "dark" ? "dark" : "light");

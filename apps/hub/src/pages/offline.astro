@@ -1,0 +1,16 @@
+---
+// Shown by the service worker when there's no connection and the page isn't saved.
+import HubLayout from "../layouts/HubLayout.astro";
+---
+
+<HubLayout title="You're offline · devsam tools" description="This page isn't saved on your device yet." noindex>
+  <section class="mx-auto max-w-2xl px-4 pt-24 text-center sm:px-6">
+    <h1 class="text-4xl">You're offline</h1>
+    <p class="mt-4 text-muted">This page isn't saved on your device yet. Connect to the internet and try again.</p>
+    <p class="mt-2 text-muted">If you've installed the app, open it once while you're online so it can save every tool.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="" class="btn btn-primary">Try again</a>
+      <a href="/" class="btn">See all tools</a>
+    </div>
+  </section>
+</HubLayout>

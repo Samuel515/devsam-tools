@@ -2,8 +2,10 @@
 //   apps/<slug>/public/favicon.ico          16, 32 and 48 px (what crawlers request by default)
 //   apps/<slug>/public/favicon-96x96.png    Google prefers multiples of 48 px
 //   apps/<slug>/public/apple-touch-icon.png 180 px for iOS home screens
+//   apps/hub/public/app-*.png               icons for the installed app, with the yellow S/ from the header
 // Usage: node scripts/icons.mjs   (run locally; uses your system's monospace font)
 import { readFile, writeFile } from "node:fs/promises";
+import fontkit from "@pdf-lib/fontkit";
 import sharp from "sharp";
 
 const src = await readFile("packages/ui/src/tools.ts", "utf8");
@@ -68,4 +70,22 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}` || proc
     await writeFile(`${dir}/apple-touch-icon.png`, await png(svg(t, true), 180));
     console.log("icons for", t.slug);
   }
+  const font = fontkit.create(await readFile("node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff"));
+  const run = font.layout("S/");
+  /** `fill` is how much of the width the letters take. Phones crop maskable icons to a circle, so those get more room. */
+  const app = (fill, edge) => {
+    const k = (512 * fill) / run.advanceWidth;
+    let x = (512 - run.advanceWidth * k) / 2;
+    const y = 256 + (font.capHeight * k) / 2;
+    const letters = run.glyphs.map((g) => {
+      const p = `<path transform="translate(${x} ${y}) scale(${k} ${-k})" d="${g.path.toSVG()}"/>`;
+      x += g.advanceWidth * k;
+      return p;
+    });
+    const tile = edge ? '<rect x="14" y="14" width="484" height="484" rx="104" fill="#ffe14d" stroke="#111" stroke-width="28"/>' : '<rect width="512" height="512" fill="#ffe14d"/>';
+    return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">${tile}<g fill="#111">${letters.join("")}</g></svg>`);
+  };
+  for (const [name, art, px] of [["app-192", app(0.6, true), 192], ["app-512", app(0.6, true), 512], ["app-maskable-512", app(0.5, false), 512], ["app-180", app(0.6, false), 180]])
+    await sharp(art).resize(px, px).png({ compressionLevel: 9 }).toFile(`apps/hub/public/${name}.png`);
+  console.log("app icons");
 }

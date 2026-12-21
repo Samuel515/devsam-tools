@@ -1,0 +1,18 @@
+---
+// Head tags for the installable app. Both layouts use it. The app is the whole site, so every address starts at the root.
+import { BUILD_MARK } from "../offline";
+---
+
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/app-180.png" />
+<meta name="apple-mobile-web-app-title" content="devsam tools" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="build" content={BUILD_MARK} />
+<script is:inline>
+  // The browser can offer to install before the page's own scripts are ready.
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    window.installPrompt = e;
+    dispatchEvent(new Event("install-ready"));
+  });
+</script>

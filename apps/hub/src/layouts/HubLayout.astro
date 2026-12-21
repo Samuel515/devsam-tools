@@ -3,6 +3,8 @@
 import "@devsam/ui/styles/base.css";
 import Header from "@devsam/ui/components/Header.astro";
 import Footer from "@devsam/ui/components/Footer.astro";
+import AppHead from "@devsam/ui/components/AppHead.astro";
+import AppClient from "@devsam/ui/components/AppClient.astro";
 import { origin } from "@devsam/ui/tools.ts";
 import { adsense, adsEnabled, site } from "@devsam/ui/config.ts";
 import displayFont from "@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url";
@@ -50,7 +52,7 @@ const ogImage = `${origin}/og.png`;
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <AppHead />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.family} />
@@ -88,5 +90,6 @@ const ogImage = `${origin}/og.png`;
       <slot />
     </main>
     <Footer />
+    <AppClient />
   </body>
 </html>

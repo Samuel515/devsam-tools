@@ -1,0 +1,35 @@
+---
+// Installing, saving for offline use, and update notices. Goes at the end of the body in both layouts.
+import { toolBase, type ToolSlug } from "../tools";
+
+interface Props {
+  /** Leave out on the home page, guides and legal pages. */
+  slug?: ToolSlug;
+}
+const { slug } = Astro.props;
+---
+
+<div id="app-client" data-base={slug ? `${toolBase(slug)}/` : "/"} hidden></div>
+
+<div id="app-note" class="no-print fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-md" role="status" hidden>
+  <div class="card flex flex-wrap items-center gap-3 p-3">
+    <p class="min-w-0 flex-1 text-sm font-semibold" data-text></p>
+    <button type="button" class="btn btn-primary btn-sm" data-reload hidden>Reload</button>
+    <button type="button" class="btn btn-sm" data-close>Close</button>
+  </div>
+</div>
+
+<dialog id="ios-install" aria-labelledby="ios-install-title" class="confirm-dialog m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border-[3px] border-ink bg-elev p-5 text-fg shadow-[6px_6px_0_var(--ink)]">
+  <h2 id="ios-install-title" class="text-xl">Install on iPhone or iPad</h2>
+  <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed">
+    <li>Tap the <strong>Share</strong> button in your browser. It's a square with an arrow pointing up.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+    <li>Tap <strong>Add</strong>.</li>
+  </ol>
+  <p class="mt-3 text-sm text-muted">Then open it from your home screen while you're online, so it can save the tools for offline use.</p>
+  <form method="dialog" class="mt-5"><button class="btn btn-primary btn-sm">OK</button></form>
+</dialog>
+
+<script>
+  import "../app/client";
+</script>
