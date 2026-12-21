@@ -7,7 +7,7 @@ export const article: Article = {
   description:
     "Photos can carry the exact place they were taken. How to check a photo for location data, remove it on iPhone, Android or any computer, and stop it being added.",
   published: "2026-12-04",
-  updated: "2026-12-04",
+  updated: "2026-12-21",
   intro:
     "Most phone photos record where they were taken, precisely enough to point to a single house. That information travels with the file when you share it in some ways, even though you never see it. This guide explains when it matters, how to check a photo, how to remove the location on any device, and how to stop your camera adding it in the first place.",
   sections: [
@@ -67,7 +67,7 @@ export const article: Article = {
       heading: "Other details worth a look",
       paragraphs: [
         "Location isn't the only personal detail in a photo. Metadata can also include the exact time a photo was taken, the phone or camera model, and on some cameras a serial number or the owner's name. Editing apps may add their names and edit history. Removing **Everything** in the Photo Inspector clears all of these while keeping the colour profile and the photo's orientation, so it looks the same and stays the right way up.",
-        "Also look at the picture itself. Metadata is only part of the story: a house number, a street sign, a school logo, a car number plate or the view from a window can reveal as much as GPS coordinates. Crop or blur those before posting.",
+        "Also look at the picture itself. Metadata is only part of the story: a house number, a street sign, a school logo, a car number plate or the view from a window can reveal as much as GPS coordinates. Crop them out, or cover them with [Photo Blur](/photo-blur/), before posting. For text such as an address or a number plate, choose **Solid**, because blurred text can sometimes be worked out.",
       ],
     },
     {
@@ -83,7 +83,7 @@ export const article: Article = {
       ],
     },
   ],
-  tools: ["photo-inspector", "image-converter"],
+  tools: ["photo-inspector", "image-converter", "photo-blur"],
   sources: [
     { label: "Apple Support: Manage location metadata in Photos", url: "https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web" },
     { label: "Google Photos Help: Understand, find and edit your photos' locations", url: "https://support.google.com/photos/answer/6153599" },

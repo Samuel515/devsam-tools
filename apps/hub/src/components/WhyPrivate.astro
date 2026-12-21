@@ -1,10 +1,11 @@
 ---
 // Why the tools are private, over a grid that lights up under the cursor.
+import InstallButton from "@devsam/ui/components/InstallButton.astro";
 import { site } from "@devsam/ui/config.ts";
 
 const points = [
   { title: "Nothing is uploaded", body: "Your files are opened and processed by your own browser. They are never sent to a server, so there is nothing for anyone to keep, leak or look at." },
-  { title: "Works offline", body: "Once a tool has loaded, you can switch off Wi-Fi and keep working. That is the easiest way to check that a file stays on your device." },
+  { title: "Works offline", body: "Once a tool has loaded, you can switch off Wi-Fi and keep working. Install the app to save every tool on your device, so they all open without internet." },
   { title: "Open source", body: "The code is public on GitHub under the MIT license, so anyone can check how the tools work." },
 ];
 const fills = ["#7EE0B8", "#7CC4FF", "#C3A6FF"];
@@ -24,6 +25,12 @@ const fills = ["#7EE0B8", "#7CC4FF", "#C3A6FF"];
             <h3 class="mt-4 text-lg font-bold">{p.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-muted">
               {p.body}
+              {i === 1 && (
+                <>
+                  {" "}
+                  <a href="/guides/install-and-use-offline/" class="font-bold text-fg underline decoration-2 underline-offset-2">How to install it</a>.
+                </>
+              )}
               {i === 2 && (
                 <>
                   {" "}
@@ -31,6 +38,7 @@ const fills = ["#7EE0B8", "#7CC4FF", "#C3A6FF"];
                 </>
               )}
             </p>
+            {i === 1 && <InstallButton class="btn-primary mt-4" />}
           </article>
         ))
       }
