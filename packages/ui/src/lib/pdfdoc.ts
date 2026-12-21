@@ -1,7 +1,7 @@
 // Writes designed PDFs with real, selectable text: CVs, receipts and cards.
 // Positions are in points from the top left of the page.
 import fontkitModule from "@pdf-lib/fontkit";
-import { PDFDocument, PDFString, rgb, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
+import { beginText, endText, PDFDocument, PDFHexString, PDFString, popGraphicsState, pushGraphicsState, rgb, setFillingColor, setFontAndSize, setTextMatrix, showText, type PDFFont, type PDFImage, type PDFPage, type RGB } from "pdf-lib";
 
 export type Family = "carlito" | "lato" | "fira" | "gentium";
 export type FontBytes = { regular: Uint8Array; bold: Uint8Array };
@@ -70,13 +70,25 @@ type Subset = { glyf: Uint8Array[]; offset: number; _addGlyph: (gid: number) => 
 const kit = ((fontkitModule as unknown as { default?: typeof fontkitModule }).default ?? fontkitModule) as typeof fontkitModule;
 
 /**
- * fontkit with one fix. Small font subsets store glyph offsets halved, so every glyph must have
+ * fontkit with a fix and a memory. Small font subsets store glyph offsets halved, so every glyph must have
  * an even length. fontkit doesn't pad odd ones, which makes later letters blank or wrong.
+ * Laying out text is slow, so each string is only done once. That matters for hundreds of pages alike.
  */
 export const fontkit: typeof fontkitModule = {
   ...kit,
   create: (...args: Parameters<typeof kit.create>) => {
     const font = kit.create(...args);
+    const layout = font.layout.bind(font);
+    const seen = new Map<string, ReturnType<typeof layout>>();
+    font.layout = (text, features) => {
+      const key = `${text}\n${features ? JSON.stringify(features) : ""}`;
+      let run = seen.get(key);
+      if (!run) {
+        if (seen.size > 5000) seen.clear();
+        seen.set(key, (run = layout(text, features)));
+      }
+      return run;
+    };
     const createSubset = font.createSubset.bind(font);
     font.createSubset = () => {
       const subset = createSubset();
@@ -101,6 +113,7 @@ export const fontkit: typeof fontkitModule = {
   },
 };
 
+type Font = { unitsPerEm: number; layout(text: string, features?: object): { glyphs: { advanceWidth: number }[]; positions: { xOffset: number; yOffset: number }[] } };
 type Face = { font: PDFFont; has: Set<number> };
 type FaceSet = { regular: Face; bold: Face };
 type Piece = { text: string; font: PDFFont; size: number; color: string; link?: string; w: number };
@@ -260,13 +273,44 @@ export class Sheet {
         } else joined.push({ ...q });
       }
       for (const q of joined) {
-        p.drawText(q.text, { x: cx, y: base, size: q.size, font: q.font, color: hex(q.color) });
+        if (/\p{M}/u.test(q.text)) this.drawMarked(p, q, cx, base);
+        else p.drawText(q.text, { x: cx, y: base, size: q.size, font: q.font, color: hex(q.color) });
         if (q.link) this.linkArea(p, cx, base - q.size * 0.2, q.w, q.size, q.link);
         cx += q.w;
       }
       y += lh;
     }
     return y;
+  }
+
+  /**
+   * Text with separate accents, such as Ẹ̀. pdf-lib leaves out the font's own placing for them, so on
+   * capitals they'd land on top of the letter. Here each accent is moved to where the font wants it.
+   */
+  private drawMarked(p: PDFPage, q: Piece, x: number, y: number) {
+    const { font, fontFeatures } = (q.font as unknown as { embedder: { font: Font; fontFeatures?: object } }).embedder;
+    const { glyphs, positions } = font.layout(q.text, fontFeatures);
+    const codes = q.font.encodeText(q.text).asString().match(/.{4}/g) ?? [];
+    const k = q.size / font.unitsPerEm;
+    const ops = [pushGraphicsState(), beginText(), setFillingColor(hex(q.color)), setFontAndSize(p.node.newFontDictionary(q.font.name, q.font.ref), q.size)];
+    let run = "", at = x, pen = x;
+    const show = () => {
+      if (run) ops.push(setTextMatrix(1, 0, 0, 1, at, y), showText(PDFHexString.of(run)));
+      run = "";
+    };
+    codes.forEach((code, i) => {
+      const { xOffset = 0, yOffset = 0 } = positions[i] ?? {};
+      if (xOffset || yOffset) {
+        show();
+        ops.push(setTextMatrix(1, 0, 0, 1, pen + xOffset * k, y + yOffset * k), showText(PDFHexString.of(code)));
+      } else {
+        if (!run) at = pen;
+        run += code;
+      }
+      pen += (glyphs[i]?.advanceWidth ?? 0) * k;
+    });
+    show();
+    p.pushOperators(...ops, endText(), popGraphicsState());
   }
 
   text(page: number, rich: Rich, x: number, y: number, width: number, style: TextStyle): number {
@@ -306,6 +350,30 @@ export class Sheet {
       c.register(c.obj({ Type: "Annot", Subtype: "Link", Rect: [x, y, x + w, y + h], Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: PDFString.of(uri) } })),
     );
   }
+}
+
+export type Block = { text: string; style: TextStyle; gap?: number; oneLine?: boolean };
+
+/** Text blocks one under another, shrunk together until they fit the height. Returns the sizes used. */
+export function stackText(sheet: Sheet, page: number, x: number, w: number, y: number, h: number, at: "top" | "middle" | "bottom", blocks: Block[]): number[] {
+  const list = blocks.filter((k) => k.text.trim());
+  const fit = (k: Block, s: number): TextStyle => {
+    const size = k.style.size * s;
+    if (!k.oneLine) return { ...k.style, size };
+    const natural = sheet.widthOf(k.text.trim(), { ...k.style, size });
+    return { ...k.style, size: natural > w ? Math.max(size * 0.5, (size * w) / natural - 0.01) : size };
+  };
+  const height = (s: number) => list.reduce((n, k, i) => n + (i ? (k.gap ?? 0) * s : 0) + sheet.heightOf(k.text.trim(), fit(k, s), w), 0);
+  let s = 1;
+  while (s > 0.45 && height(s) > h) s -= 0.03;
+  const total = height(s);
+  let cy = at === "top" ? y : at === "bottom" ? y + h - total : y + (h - total) / 2;
+  return list.map((k, i) => {
+    if (i) cy += (k.gap ?? 0) * s;
+    const style = fit(k, s);
+    cy = sheet.text(page, k.text.trim(), x, cy, w, style);
+    return style.size;
+  });
 }
 
 /** A column of text that runs on to the next page when it's full. */

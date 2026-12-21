@@ -54,7 +54,7 @@ const listings: [ToolSlug, Listing][] = [
     "qr",
     {
       description:
-        "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use.",
+        "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use. It also makes EAN, UPC and Code 128 barcodes for product labels.",
     },
   ],
   [
@@ -153,6 +153,34 @@ const listings: [ToolSlug, Listing][] = [
     {
       description:
         "Business Card Maker puts your details and logo into one of six designs, with an optional QR code on the back. Download a print-ready PDF with bleed, or a sheet of ten cards to print at home.",
+    },
+  ],
+  [
+    "certificate",
+    {
+      description:
+        "Certificate Maker turns a list of names into certificates with your wording, logo and signatures. Download one PDF with a page for each person, or a separate file for everyone.",
+    },
+  ],
+  [
+    "letterhead",
+    {
+      description:
+        "Letterhead Maker puts your logo and contact details on headed paper in four layouts. Download a Word file you can type letters in, or a PDF to print.",
+    },
+  ],
+  [
+    "watermark",
+    {
+      description:
+        "Photo Watermark stamps your name or logo on photos before you share them, one at a time or in bulk. Place it in a corner, or repeat it all over so it can't be cropped out.",
+    },
+  ],
+  [
+    "blur",
+    {
+      description:
+        "Photo Blur hides faces, number plates and private details in a photo with a strong blur, large pixels or a solid colour. The photo never leaves your device.",
     },
   ],
 ];

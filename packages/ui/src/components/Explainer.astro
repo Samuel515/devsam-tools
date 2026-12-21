@@ -6,6 +6,7 @@ import OtherTools from "./OtherTools.astro";
 import RelatedGuides from "./RelatedGuides.astro";
 import AllTools from "./AllTools.astro";
 import { fills } from "../palette.ts";
+import type { Guide as GuideContent } from "../guides/types";
 import { toolBase, type ToolSlug } from "../tools";
 
 interface Props {
@@ -15,8 +16,11 @@ interface Props {
   steps: { title: string; body: string }[];
   features: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
+  /** A guide for this page. The tool's own guide shows on its main page. */
+  guide?: GuideContent;
+  guideTitle?: string;
 }
-const { slug, howToTitle, steps, features, faqs } = Astro.props;
+const { guide, guideTitle, slug, howToTitle, steps, features, faqs } = Astro.props;
 const fillList = Object.values(fills);
 const isMain = Astro.url.pathname.replace(/\/$/, "") === toolBase(slug);
 
@@ -69,9 +73,9 @@ const ld = [
 
   <AdSlot name="inContent" class="mt-16" />
 
-  {isMain && <Guide slug={slug} />}
+  {(isMain || guide) && <Guide slug={slug} guide={guide} title={guideTitle} />}
 
-  {isMain && <AdSlot name="inContent" class="mt-16" />}
+  {(isMain || guide) && <AdSlot name="inContent" class="mt-16" />}
 
   <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="faq">
     <h2 id="faq" class="text-2xl sm:text-3xl">Frequently asked questions</h2>

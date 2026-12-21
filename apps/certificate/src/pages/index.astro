@@ -1,0 +1,126 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CertificateMaker from "../components/CertificateMaker";
+---
+
+<ToolLayout
+  slug="certificate"
+  title="Free Certificate Maker: One or a Whole Class at Once"
+  description="Make certificates in your browser. Paste a list of names and get a printable PDF for everyone, with your logo and signatures. No sign-up, no watermark."
+>
+  <ToolHero
+    title="Make certificates from a list of names"
+    intro="Write the wording once, paste your names, and download a certificate for everyone."
+    chips={["Up to 500 at a time","No watermark","Names stay on your device"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CertificateMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "What a good certificate says",
+      "paragraphs": [
+        "Someone reading it years later should understand it without asking you."
+      ],
+      "list": [
+        {
+          "title": "Who gave it:",
+          "body": "your school, company or group, with a logo if you have one."
+        },
+        {
+          "title": "Who earned it:",
+          "body": "the person's full name, spelled the way they spell it."
+        },
+        {
+          "title": "What for:",
+          "body": "the course, event or result, with the dates or hours."
+        },
+        {
+          "title": "Who confirms it:",
+          "body": "a signature with a name and role, and a number you can look up."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="certificate"
+    howToTitle="How to make certificates"
+    steps={[
+      {
+        "title": "Add names",
+        "body": "Type or paste one name on each line, or open a CSV file."
+      },
+      {
+        "title": "Write the wording",
+        "body": "Add your title, what it's for, the date, your logo and signatures."
+      },
+      {
+        "title": "Download",
+        "body": "Get one PDF with a page for each person, or a ZIP of separate files."
+      }
+    ]}
+    features={[
+      {
+        "title": "Whole classes at once",
+        "body": "Make up to 500 certificates from one list."
+      },
+      {
+        "title": "Details for each person",
+        "body": "Paste a table and use its columns, such as course or score, in the wording."
+      },
+      {
+        "title": "Automatic numbers",
+        "body": "Give the first number and the rest count up."
+      },
+      {
+        "title": "Five designs",
+        "body": "Classic, Frame, Bands, Side panel and Minimal, in any colour."
+      },
+      {
+        "title": "Two signatures",
+        "body": "Add signature pictures, or leave the line empty and sign by hand."
+      },
+      {
+        "title": "Names print correctly",
+        "body": "Letters such as ẹ, ọ, ṣ, ɓ and é appear as they should."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I use my Excel list?",
+        "a": "Yes. Copy the cells and paste them, or save the sheet as CSV and open it. Make the first heading Name if you have more than one column."
+      },
+      {
+        "q": "Can I send them on WhatsApp?",
+        "a": "Yes. Choose separate PDFs. You get one file for each person, named after them."
+      },
+      {
+        "q": "Do the certificates have a watermark?",
+        "a": "No. Nothing is added to them."
+      },
+      {
+        "q": "Can I make portrait certificates?",
+        "a": "Not yet. All five designs are landscape."
+      },
+      {
+        "q": "Is the list of names uploaded?",
+        "a": "No. The certificates are made in your browser. The list is saved only there, until you press Clear everything."
+      },
+      {
+        "q": "Does this make a certificate official?",
+        "a": "No. It's a design tool. A certificate means as much as the group that issues it, so keep your own record of who received one."
+      }
+    ]}
+  />
+</ToolLayout>

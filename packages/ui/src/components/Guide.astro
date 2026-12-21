@@ -2,13 +2,16 @@
 // The long guide on a tool's main page.
 import { guides } from "../guides";
 import { inline } from "../lib/inline";
+import type { Guide as GuideContent } from "../guides/types";
 import { getTool, type ToolSlug } from "../tools";
 
 interface Props {
   slug: ToolSlug;
+  /** For pages other than the tool's main one. */
+  guide?: GuideContent;
+  title?: string;
 }
-const { slug } = Astro.props;
-const guide = guides[slug];
+const { slug, guide = guides[slug], title = `${getTool(slug).name} guide` } = Astro.props;
 
 // "**JPG** is the safe choice…" runs on from the title; "**Contrast.** Phones need…" is a label.
 const idFor = (h: string) => "g-" + h.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -21,7 +24,7 @@ const leadIn = (title: string, body: string) => (/^[a-z(`"]/.test(body) || /[.?!
   guide && (
     <section class="mx-auto mt-20 max-w-3xl px-4 sm:px-6" aria-labelledby="guide">
       <article class="prose">
-        <h2 id="guide" class="!mt-0 text-2xl sm:text-3xl">{getTool(slug).name} guide</h2>
+        <h2 id="guide" class="!mt-0 text-2xl sm:text-3xl">{title}</h2>
         <p set:html={inline(guide.intro)} />
         {guide.sections.length > 2 && (
           <nav class="not-prose rounded-[14px] border-[2.5px] border-ink bg-yellow p-5 text-[#111] shadow-[4px_4px_0_var(--ink)]" aria-label="On this page">

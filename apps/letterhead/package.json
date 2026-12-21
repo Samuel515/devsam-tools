@@ -1,0 +1,18 @@
+{
+  "name": "@devsam/letterhead",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@devsam/ui": "*",
+    "fflate": "^0.8.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Watermarker from "../components/Watermarker";
+---
+
+<ToolLayout
+  slug="watermark"
+  title="Free Photo Watermark: Add Your Name or Logo in Bulk"
+  description="Stamp your name or logo on photos in your browser, one at a time or in bulk. Choose the position, size and opacity. Free, no sign-up, nothing uploaded."
+>
+  <ToolHero
+    title="Add a watermark to your photos"
+    intro="Stamp your name or logo on one photo or a whole batch, then download them all together."
+    chips={["Many photos at once","No uploads","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Watermarker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "When a watermark helps",
+      "paragraphs": [
+        "Photos get shared without your name on them. A small mark lets people find their way back to you."
+      ],
+      "list": [
+        {
+          "title": "Selling online:",
+          "body": "stop other sellers from posting your product photos as their own."
+        },
+        {
+          "title": "Photography:",
+          "body": "send proofs to a client before they pay."
+        },
+        {
+          "title": "Events and pages:",
+          "body": "let people who see a shared photo know who took it."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="watermark"
+    howToTitle="How to watermark photos"
+    steps={[
+      {
+        "title": "Add photos",
+        "body": "Choose one or many from your phone or computer."
+      },
+      {
+        "title": "Set the mark",
+        "body": "Type your text or choose a logo, then set its position, size and opacity."
+      },
+      {
+        "title": "Download",
+        "body": "One photo is saved on its own. Several come as a ZIP."
+      }
+    ]}
+    features={[
+      {
+        "title": "Text or logo",
+        "body": "Use your name, your handle or a PNG logo."
+      },
+      {
+        "title": "Whole batches",
+        "body": "The same mark goes on every photo, sized to suit each one."
+      },
+      {
+        "title": "Nine positions, or all over",
+        "body": "Place it once, or repeat it across the photo so it can't be cropped out."
+      },
+      {
+        "title": "Readable on any photo",
+        "body": "A soft shadow keeps text clear on light and dark backgrounds."
+      },
+      {
+        "title": "iPhone photos",
+        "body": "HEIC files are opened and saved as JPG."
+      },
+      {
+        "title": "Settings remembered",
+        "body": "Your text, logo and position are ready next time."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does it lower the photo quality?",
+        "a": "Photos keep their width and height. JPGs are saved again at high quality, and the difference is hard to see."
+      },
+      {
+        "q": "How many photos can I add?",
+        "a": "There's no set limit. It depends on your device's memory, so on a phone try about 20 at a time."
+      },
+      {
+        "q": "Can someone remove my watermark?",
+        "a": "A determined person can. A larger mark, or one repeated all over, makes it much more work."
+      },
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. They're stamped in your browser. Only your settings and logo are saved, on this device."
+      },
+      {
+        "q": "Does it keep the location and camera details?",
+        "a": "No. The new copies don't include them. Your originals aren't changed."
+      }
+    ]}
+  />
+</ToolLayout>

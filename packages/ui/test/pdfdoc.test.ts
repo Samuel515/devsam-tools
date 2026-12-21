@@ -63,3 +63,14 @@ test("text on a colour uses the more readable of black and white", () => {
 });
 
 test("file names drop accents and symbols", () => assert.equal(fileName("Ṣọlá & Co.", "receipt 12"), "Sola-Co-receipt-12"));
+
+test("accents on capitals are lifted clear of the letter, and the name still copies as typed", async () => {
+  const name = "Ẹ̀bùn Ọ́lá";
+  const b = await buildPdf({ family: "gentium", size: A4, top: 40, bottom: 40, title: "t", load: diskFonts }, (s) => void s.text(0, name, 40, 40, 400, { size: 40 }));
+  assert.equal((await pdfText(b.bytes)).join("").normalize("NFC").trim(), name.normalize("NFC"));
+  const doc = await PDFDocument.load(b.bytes);
+  const refs = doc.getPage(0).node.Contents() as unknown as { asArray(): unknown[] };
+  const code = refs.asArray().map((r) => new TextDecoder().decode(decodePDFRawStream(doc.context.lookup(r as never) as PDFRawStream).decode())).join("\n");
+  const heights = [...code.matchAll(/([\d.]+) ([\d.]+) Tm/g)].map((m) => Number(m[2]));
+  assert.ok(Math.max(...heights) - Math.min(...heights) > 5, "no accent was lifted");
+});

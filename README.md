@@ -10,7 +10,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | PDF to Image | [/pdf-to-image/](https://devsamtools.com/pdf-to-image/) | `apps/pdf2img` |
 | Image Compressor | [/image-compressor/](https://devsamtools.com/image-compressor/) | `apps/compress` |
 | PDF Tools (edit, sign, merge, split, protect…) | [/pdf-toolkit/](https://devsamtools.com/pdf-toolkit/) | `apps/pdf` |
-| QR Code Generator | [/qr-code-generator/](https://devsamtools.com/qr-code-generator/) | `apps/qr` |
+| QR Code Generator (and barcodes) | [/qr-code-generator/](https://devsamtools.com/qr-code-generator/) | `apps/qr` |
 | QR Code Scanner | [/qr-code-scanner/](https://devsamtools.com/qr-code-scanner/) | `apps/qrscan` |
 | Dev Formatter | [/dev-formatter/](https://devsamtools.com/dev-formatter/) | `apps/dev` |
 | Code Minifier | [/code-minifier/](https://devsamtools.com/code-minifier/) | `apps/minify` |
@@ -26,6 +26,10 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Receipt Maker | [/receipt-maker/](https://devsamtools.com/receipt-maker/) | `apps/receipt` |
 | Email Signature Generator | [/email-signature-generator/](https://devsamtools.com/email-signature-generator/) | `apps/signature` |
 | Business Card Maker | [/business-card-maker/](https://devsamtools.com/business-card-maker/) | `apps/card` |
+| Certificate Maker | [/certificate-maker/](https://devsamtools.com/certificate-maker/) | `apps/certificate` |
+| Letterhead Maker | [/letterhead-maker/](https://devsamtools.com/letterhead-maker/) | `apps/letterhead` |
+| Photo Watermark | [/photo-watermark/](https://devsamtools.com/photo-watermark/) | `apps/watermark` |
+| Photo Blur | [/photo-blur/](https://devsamtools.com/photo-blur/) | `apps/blur` |
 
 ## Stack
 
@@ -33,7 +37,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 - npm workspaces: one app per tool in `apps/`, shared code in `packages/ui`
 - WebAssembly codecs (mozjpeg, libwebp, libavif) in a Web Worker
 - pdf.js, pdf-lib and qpdf (WebAssembly) for PDFs
-- Carlito, Lato, Fira Sans and Gentium (OFL) embedded in the PDFs that the CV, receipt and card tools create
+- Carlito, Lato, Fira Sans and Gentium (OFL) embedded in the PDFs that the CV, receipt, card, certificate and letterhead tools create
 - exifr and c2pa-web for photo metadata and Content Credentials
 - transformers.js for background removal: BiRefNet (MIT) on WebGPU, U-2-Net (Apache-2.0) on CPU
 

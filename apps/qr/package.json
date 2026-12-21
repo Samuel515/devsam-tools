@@ -6,10 +6,14 @@
     "dev": "astro dev",
     "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@devsam/ui": "*",
     "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@zxing/library": "^0.21.3"
   }
 }
