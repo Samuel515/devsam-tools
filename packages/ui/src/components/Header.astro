@@ -43,6 +43,16 @@ const tool = slug ? getTool(slug) : undefined;
         <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
       </button>
 
+      <button id="theme-toggle" type="button" class="btn btn-ghost btn-icon relative overflow-hidden" aria-label="Switch to dark mode">
+        <svg class="theme-icon theme-icon--sun size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="theme-icon theme-icon--moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+        </svg>
+      </button>
+
       {/* Phones: the panel hangs off the header, so it always fits the screen. */}
       <details id="tools-menu" class="sm:relative">
         <summary class="btn btn-sm list-none [&::-webkit-details-marker]:hidden" aria-label="All tools">
@@ -80,16 +90,6 @@ const tool = slug ? getTool(slug) : undefined;
           }
         </div>
       </details>
-
-      <button id="theme-toggle" type="button" class="btn btn-ghost btn-icon relative overflow-hidden" aria-label="Switch to dark mode">
-        <svg class="theme-icon theme-icon--sun size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
-        </svg>
-        <svg class="theme-icon theme-icon--moon size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
-        </svg>
-      </button>
     </div>
   </nav>
   <div id="search-row" class="hidden border-t-[3px] border-ink px-4 py-3 sm:hidden">
