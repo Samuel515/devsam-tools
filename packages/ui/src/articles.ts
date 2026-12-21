@@ -21,7 +21,7 @@ export const articleLinks: ArticleLink[] = [
     slug: "remove-location-from-photos",
     title: "How to remove location data from photos before you post them",
     description: "Check a photo for hidden GPS data and strip it before you share it.",
-    tools: ["photo", "image"],
+    tools: ["photo", "image", "blur"],
   },
   {
     slug: "png-vs-jpg-vs-webp-vs-avif",
@@ -34,6 +34,12 @@ export const articleLinks: ArticleLink[] = [
     title: "How to make a strong password you can actually remember",
     description: "Passphrases, length versus symbols, and how to keep a strong password in your head.",
     tools: ["password"],
+  },
+  {
+    slug: "install-and-use-offline",
+    title: "How to install devsam tools and use them offline",
+    description: "Put the tools on your phone or computer like an app, and use them without internet.",
+    tools: ["bg"],
   },
 ];
 
