@@ -40,7 +40,12 @@ export type ToolSlug =
   | "animate"
   | "sticker"
   | "meme"
-  | "collage";
+  | "collage"
+  | "grid"
+  | "shot"
+  | "palette"
+  | "diff"
+  | "regex";
 
 export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
@@ -560,7 +565,7 @@ export const tools: Tool[] = [
     path: "meme-maker",
     related: ["sticker", "collage", "blur"],
     category: "Image",
-    accepts: ["jpg","jpeg","png","webp","heic","heif","avif"],
+    accepts: ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif"],
     keywords: ["meme generator","caption photo","add text to photo","top text bottom text"],
   },
   {
@@ -573,8 +578,73 @@ export const tools: Tool[] = [
     path: "collage-maker",
     related: ["resize", "watermark", "meme"],
     category: "Image",
-    accepts: ["jpg","jpeg","png","webp","heic","heif","avif"],
+    accepts: ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif"],
     keywords: ["photo collage","combine photos","photo grid","merge pictures","side by side"],
+  },
+  {
+    slug: "grid",
+    name: "Instagram Grid Splitter",
+    short: "Grid splitter",
+    tagline: "Cut one picture into posts that join up on your profile.",
+    hue: 345,
+    glyph: "IG",
+    path: "instagram-grid-splitter",
+    related: ["collage", "resize", "shot"],
+    category: "Image",
+    accepts: ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif"],
+    keywords: ["split image","photo grid","3x3 grid","carousel splitter","image slicer","profile grid"],
+  },
+  {
+    slug: "shot",
+    name: "Screenshot Beautifier",
+    short: "Screenshot frame",
+    tagline: "Put a screenshot in a clean frame on a nice background.",
+    hue: 265,
+    glyph: "SB",
+    path: "screenshot-beautifier",
+    related: ["blur", "palette", "watermark"],
+    category: "Image",
+    accepts: ["png","jpg","jpeg","webp","avif"],
+    keywords: ["screenshot mockup","device frame","browser frame","screenshot background","app mockup"],
+  },
+  {
+    slug: "palette",
+    name: "Colour Palette Picker",
+    short: "Colour palette",
+    tagline: "Get the main colours of a picture as HEX and RGB codes.",
+    hue: 310,
+    glyph: "CP",
+    path: "color-palette-picker",
+    related: ["shot", "image", "qr"],
+    category: "Image",
+    accepts: ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif"],
+    keywords: ["color palette","colour picker","eyedropper","hex code","rgb","colors from image"],
+  },
+  {
+    slug: "diff",
+    name: "Diff Checker",
+    short: "Compare text",
+    tagline: "Compare two texts and see every line and word that changed.",
+    hue: 140,
+    glyph: "±",
+    path: "diff-checker",
+    related: ["dev", "regex", "words"],
+    category: "Developer",
+    accepts: ["txt", "md", "csv", "json", "js", "ts", "css", "html", "xml", "yml", "yaml", "log"],
+    keywords: ["compare text","text difference","compare code","diff tool","compare files"],
+  },
+  {
+    slug: "regex",
+    name: "Regex Tester",
+    short: "Regex tester",
+    tagline: "Test a regular expression and see every match as you type.",
+    hue: 50,
+    glyph: ".*",
+    path: "regex-tester",
+    related: ["diff", "dev", "minify"],
+    category: "Developer",
+    accepts: [],
+    keywords: ["regular expression","regexp","pattern tester","javascript regex","regex replace"],
   },
 ];
 

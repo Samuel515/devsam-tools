@@ -281,6 +281,41 @@ const listings: [ToolSlug, Listing][] = [
         "Collage Maker puts two to nine photos in one picture. Choose a layout and shape, drag each photo into place, and download a large JPG or PNG.",
     },
   ],
+  [
+    "grid",
+    {
+      description:
+        "Instagram Grid Splitter cuts one picture into posts that join up on your profile, numbered in the order to post them. It also makes carousels that flow from slide to slide.",
+    },
+  ],
+  [
+    "shot",
+    {
+      description:
+        "Screenshot Beautifier puts a screenshot in a browser, window or phone frame on a clean background. Paste it, choose a look, then download or copy.",
+    },
+  ],
+  [
+    "palette",
+    {
+      description:
+        "Colour Palette Picker finds the main colours of a picture and lets you pick any spot in it. Copy HEX, RGB or HSL codes, or export CSS and a swatch picture.",
+    },
+  ],
+  [
+    "diff",
+    {
+      description:
+        "Diff Checker compares two texts or files and marks every line and word that changed. Your text stays in your browser.",
+    },
+  ],
+  [
+    "regex",
+    {
+      description:
+        "Regex Tester shows every match and group of a JavaScript regular expression as you type, previews replacements, and stops patterns that run away.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;

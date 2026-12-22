@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone } from "@devsam/ui/react/Dropzone";
 import { Colours, Select, Slider } from "@devsam/ui/react/form";
 import { Icon, icons, Spinner } from "@devsam/ui/react/ui";
+import { dragView, START_VIEW } from "@devsam/ui/lib/frame";
 import { downloadBlob, uid } from "@devsam/ui/lib/files";
 import { decodeImage, encodeImage, IMAGE_ACCEPT, resizeCanvas } from "@devsam/ui/lib/image";
 import { drawCollage, type Look, type Photo } from "../lib/draw";
-import { cellBox, dragView, layoutsFor, MAX_PHOTOS, START_VIEW, type Cell } from "../lib/layouts";
+import { cellBox, layoutsFor, MAX_PHOTOS, type Cell } from "../lib/layouts";
 
 /** Photos are shrunk as they open, so nine large ones don't run a phone out of memory. */
 const PHOTO_SIDE = 1800;
