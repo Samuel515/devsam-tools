@@ -1,0 +1,114 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import RegexTester from "../components/RegexTester";
+---
+
+<ToolLayout
+  slug="regex"
+  title="Regex Tester: Test JavaScript Regular Expressions"
+  description="Write a regular expression and see every match and group as you type. Try replacements, copy the code and check the cheat sheet. Runs in your browser."
+>
+  <ToolHero
+    title="Test a regular expression"
+    intro="See matches and groups as you type, try a replacement, and copy the result into your code."
+    chips={["Text never uploaded","JavaScript engine","Stops runaway patterns"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <RegexTester client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "It uses the JavaScript engine",
+      "paragraphs": [
+        "Regular expressions differ between languages. This page runs yours in your browser's own JavaScript engine, so the result is what your website or Node.js code will do."
+      ],
+      "list": [
+        {
+          "title": "Mostly the same elsewhere:",
+          "body": "simple patterns work in Python, PHP, Java and Go too."
+        },
+        {
+          "title": "Different elsewhere:",
+          "body": "named groups, lookbehind and Unicode classes. Check them in the language you use."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="regex"
+    howToTitle="How to test a regular expression"
+    steps={[
+      {
+        "title": "Type or paste the expression",
+        "body": "You can paste it with its slashes, such as /abc/gi."
+      },
+      {
+        "title": "Add your own text",
+        "body": "Include cases that should not match as well."
+      },
+      {
+        "title": "Check the matches",
+        "body": "Look at the groups, try a replacement, then copy the code."
+      }
+    ]}
+    features={[
+      {
+        "title": "Live matches",
+        "body": "Highlighted as you type, with neighbours in different colours."
+      },
+      {
+        "title": "Groups in detail",
+        "body": "Every numbered and named group for each match."
+      },
+      {
+        "title": "Replacement preview",
+        "body": "With $1, named groups and the whole match."
+      },
+      {
+        "title": "Clear flags",
+        "body": "Each one has a plain name, not only a letter."
+      },
+      {
+        "title": "Can't freeze your tab",
+        "body": "A pattern that runs away is stopped after two seconds."
+      },
+      {
+        "title": "Cheat sheet",
+        "body": "The parts you look up most, on the same page."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Will it work in Python or PHP?",
+        "a": "Simple patterns usually do. Lookbehind, named groups and flags can differ, so test those in the language itself."
+      },
+      {
+        "q": "Why do I only get one match?",
+        "a": "The g flag is off. Turn on Find all."
+      },
+      {
+        "q": "What is catastrophic backtracking?",
+        "a": "When a repeat sits inside another repeat, such as (a+)+, the engine may try a huge number of combinations. The page stops it and tells you."
+      },
+      {
+        "q": "Why doesn't \\w match é or ọ?",
+        "a": "In JavaScript, \\w only covers A to Z, digits and the underscore. Turn on Unicode and use \\p{L} for any letter."
+      },
+      {
+        "q": "Is my text sent anywhere?",
+        "a": "No. The expression runs on your device."
+      }
+    ]}
+  />
+</ToolLayout>

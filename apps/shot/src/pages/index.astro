@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import ShotFrame from "../components/ShotFrame";
+---
+
+<ToolLayout
+  slug="shot"
+  title="Screenshot Beautifier: Add a Frame and Background"
+  description="Put a screenshot in a browser, window or phone frame on a clean background. Set the padding, shadow and shape, then download or copy. Free and private."
+>
+  <ToolHero
+    title="Make a screenshot look good"
+    intro="Add a frame, a background and a soft shadow, then download the picture or copy it."
+    chips={["Screenshot never uploaded","No watermark","Paste, frame, copy"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <ShotFrame client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Which frame to use",
+      "paragraphs": [
+        "A frame tells people what they're looking at before they read a word."
+      ],
+      "list": [
+        {
+          "title": "Browser:",
+          "body": "for websites. Type the address you want to show."
+        },
+        {
+          "title": "Window:",
+          "body": "for desktop apps, code and settings."
+        },
+        {
+          "title": "Phone:",
+          "body": "for mobile apps and mobile sites."
+        },
+        {
+          "title": "No frame:",
+          "body": "when the screenshot already shows its own window."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="shot"
+    howToTitle="How to frame a screenshot"
+    steps={[
+      {
+        "title": "Add or paste a screenshot",
+        "body": "Press Ctrl+V or Cmd+V straight after taking it."
+      },
+      {
+        "title": "Choose the look",
+        "body": "Pick a frame, background, spacing and shadow."
+      },
+      {
+        "title": "Download or copy",
+        "body": "Save a PNG or JPG, or copy it into a chat or slide."
+      }
+    ]}
+    features={[
+      {
+        "title": "Five frames",
+        "body": "Light and dark windows and browsers, and a phone."
+      },
+      {
+        "title": "Ready backgrounds",
+        "body": "Blends, plain colours, your own colour or see-through."
+      },
+      {
+        "title": "Fits where it's going",
+        "body": "Wide, slide, square, portrait and tall shapes."
+      },
+      {
+        "title": "Your own address",
+        "body": "Show any web address in the browser bar."
+      },
+      {
+        "title": "Sharp",
+        "body": "Your screenshot isn't resized unless the result would pass 4,096 pixels."
+      },
+      {
+        "title": "Quick",
+        "body": "Paste, choose, copy. No file needed."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I hide names or numbers in the screenshot?",
+        "a": "Do that first with <a href=\"https://devsamtools.com/photo-blur/\">Photo Blur</a>, then add the result here."
+      },
+      {
+        "q": "Which phone is it?",
+        "a": "None in particular. It's a plain frame, so it suits any app."
+      },
+      {
+        "q": "How do I get a see-through background?",
+        "a": "Choose the checked square, then download the PNG. JPG can't be see-through."
+      },
+      {
+        "q": "Is my screenshot uploaded?",
+        "a": "No. It's framed in your browser and never sent anywhere."
+      },
+      {
+        "q": "Can I do several at once?",
+        "a": "Not at the moment. Your settings stay when you choose another screenshot, so a set will match."
+      }
+    ]}
+  />
+</ToolLayout>

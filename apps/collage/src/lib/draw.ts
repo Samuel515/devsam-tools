@@ -1,5 +1,6 @@
 // Draws the collage at any size, so the preview and the download match.
-import { cellBox, visible, type Cell, type View } from "./layouts";
+import { visible, type View } from "@devsam/ui/lib/frame";
+import { cellBox, type Cell } from "./layouts";
 
 export type Photo = { id: string; name: string; canvas: HTMLCanvasElement; view: View };
 export type Look = { gap: number; corners: number; colour: string };

@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import PalettePicker from "../components/PalettePicker";
+---
+
+<ToolLayout
+  slug="palette"
+  title="Colour Palette Picker: Get Colours From an Image"
+  description="Find the main colours in a photo, logo or screenshot. Pick any pixel, copy HEX, RGB or HSL codes, and export CSS or a swatch picture. Nothing is uploaded."
+>
+  <ToolHero
+    title="Get the colours from a picture"
+    intro="See the main colours of any picture, pick any spot in it, and copy the codes."
+    chips={["Picture never uploaded","HEX, RGB and HSL","CSS and Tailwind export"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <PalettePicker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "What you can do with the colours",
+      "paragraphs": [
+        "A palette taken from a picture always matches it. That makes it a quick starting point for a design."
+      ],
+      "list": [
+        {
+          "title": "A brand:",
+          "body": "get the exact codes out of a logo."
+        },
+        {
+          "title": "A website:",
+          "body": "copy the colours as CSS variables."
+        },
+        {
+          "title": "A flyer or slide:",
+          "body": "match the text and boxes to the main photo."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="palette"
+    howToTitle="How to get colours from an image"
+    steps={[
+      {
+        "title": "Add a picture",
+        "body": "A photo, logo or screenshot."
+      },
+      {
+        "title": "Choose your colours",
+        "body": "Set how many you want, and press the picture to add more."
+      },
+      {
+        "title": "Copy or export",
+        "body": "Copy one code, all of them, or save a swatch picture."
+      }
+    ]}
+    features={[
+      {
+        "title": "Main colours first",
+        "body": "Sorted by how much of the picture they cover."
+      },
+      {
+        "title": "Any pixel",
+        "body": "Press a spot, or use the arrow keys and Enter."
+      },
+      {
+        "title": "Three ways to write them",
+        "body": "HEX, RGB and HSL."
+      },
+      {
+        "title": "Readable text check",
+        "body": "Shows whether black or white text works on each colour."
+      },
+      {
+        "title": "Ready for code",
+        "body": "CSS variables, a Tailwind theme, JSON or a plain list."
+      },
+      {
+        "title": "Swatch picture",
+        "body": "A PNG with every colour and its code."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why isn't a main colour exactly in my picture?",
+        "a": "It's the average of many similar pixels. For the exact code of one spot, press that spot in the picture."
+      },
+      {
+        "q": "A small bright colour is missing. What can I do?",
+        "a": "Raise the number of main colours, or press that colour in the picture."
+      },
+      {
+        "q": "What does 4.5 to 1 mean?",
+        "a": "It's the contrast between text and its background. The WCAG accessibility rules ask for at least 4.5 to 1 for normal text."
+      },
+      {
+        "q": "Can I pick a colour outside the picture?",
+        "a": "Yes, in Chrome and Edge on a computer. Press Pick from anywhere on screen."
+      },
+      {
+        "q": "Is my picture uploaded?",
+        "a": "No. The colours are worked out in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

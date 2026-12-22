@@ -1,0 +1,16 @@
+// Serves devsamtools.com/diff-checker/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-diff",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/diff-checker",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/diff-checker", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/diff-checker/*", "zone_name": "devsamtools.com" }
+  ]
+}

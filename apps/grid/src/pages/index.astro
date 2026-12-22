@@ -1,0 +1,114 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import GridSplitter from "../components/GridSplitter";
+---
+
+<ToolLayout
+  slug="grid"
+  title="Instagram Grid Splitter: 3×3 Posts and Carousels"
+  description="Cut one picture into posts that join up on your Instagram profile, or into a swipe carousel. Made for the 3:4 grid. Free, and nothing is uploaded."
+>
+  <ToolHero
+    title="Split a picture for your Instagram grid"
+    intro="Turn one picture into 3 to 15 posts that join up on your profile, or into slides that flow into each other."
+    chips={["Picture never uploaded","No watermark","Made for the 3:4 grid"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <GridSplitter client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Why simple slicing doesn't line up",
+      "paragraphs": [
+        "A profile shows each post in an upright 3:4 box. If a post has another shape, the sides are hidden, and a picture cut into plain squares no longer meets at the edges. This page allows for the hidden strips, so the picture joins up whichever shape you choose."
+      ],
+      "list": [
+        {
+          "title": "3:4 posts:",
+          "body": "nothing is hidden. The best choice for a grid."
+        },
+        {
+          "title": "4:5 and square posts:",
+          "body": "neighbours repeat a strip, so both the profile and the single post look right."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="grid"
+    howToTitle="How to split a picture for Instagram"
+    steps={[
+      {
+        "title": "Add your picture",
+        "body": "A large, sharp one works best."
+      },
+      {
+        "title": "Choose the grid or a carousel",
+        "body": "Set the rows or slides, then drag and zoom the picture."
+      },
+      {
+        "title": "Download and post",
+        "body": "Post number 1 first. The numbers match your profile's order."
+      }
+    ]}
+    features={[
+      {
+        "title": "Posting order included",
+        "body": "Every file is numbered, so the picture builds up correctly."
+      },
+      {
+        "title": "Joins up in any shape",
+        "body": "3:4, 4:5 and square posts all line up on the profile."
+      },
+      {
+        "title": "Swipe carousels",
+        "body": "Two to ten slides that continue from one to the next."
+      },
+      {
+        "title": "Preview first",
+        "body": "See how the posts will look on your profile."
+      },
+      {
+        "title": "Full size",
+        "body": "Each post is 1,080 pixels wide."
+      },
+      {
+        "title": "Private",
+        "body": "The picture is cut on your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Which post do I share first?",
+        "a": "Number 1, which is the bottom right piece. New posts appear at the top left, so the picture is built from the end."
+      },
+      {
+        "q": "What happens when I post something new later?",
+        "a": "Every post moves along by one, and the picture breaks up. Posting three at a time keeps the rows together."
+      },
+      {
+        "q": "Does this connect to my Instagram account?",
+        "a": "No. You download the pieces and post them yourself."
+      },
+      {
+        "q": "Why does my picture look soft?",
+        "a": "A 3 × 3 grid needs a picture about 3,240 pixels wide. A smaller one has to be stretched. Use fewer rows or a larger picture."
+      },
+      {
+        "q": "Is this an Instagram product?",
+        "a": "No. This page isn't connected with Instagram or Meta."
+      }
+    ]}
+  />
+</ToolLayout>

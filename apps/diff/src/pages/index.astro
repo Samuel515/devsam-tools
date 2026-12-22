@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import DiffChecker from "../components/DiffChecker";
+---
+
+<ToolLayout
+  slug="diff"
+  title="Diff Checker: Compare Two Texts or Files Online"
+  description="Paste two texts or open two files to see every changed line and word. Side by side or one column. Free, and your text never leaves your browser."
+>
+  <ToolHero
+    title="Compare two texts"
+    intro="Paste the old and the new version to see exactly what changed, down to the word."
+    chips={["Text never uploaded","Text and code","Side by side or one column"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <DiffChecker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Reading the result",
+      "paragraphs": [
+        "Lines that match have no colour. Everything else is marked with a colour and a sign, so you don't have to tell red from green."
+      ],
+      "list": [
+        {
+          "title": "A minus sign:",
+          "body": "the line is only in the original, or this is its old version."
+        },
+        {
+          "title": "A plus sign:",
+          "body": "the line is only in the changed text, or this is its new version."
+        },
+        {
+          "title": "A stronger colour:",
+          "body": "the exact words that changed inside a line."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="diff"
+    howToTitle="How to compare two texts"
+    steps={[
+      {
+        "title": "Add the original",
+        "body": "Paste it on the left, or open a file."
+      },
+      {
+        "title": "Add the changed version",
+        "body": "The comparison appears by itself."
+      },
+      {
+        "title": "Read or save the result",
+        "body": "Fold the unchanged parts, or save a patch."
+      }
+    ]}
+    features={[
+      {
+        "title": "Word by word",
+        "body": "See the one number that changed in a long line."
+      },
+      {
+        "title": "Folds what's the same",
+        "body": "Long texts shrink to the parts that matter."
+      },
+      {
+        "title": "Ignore capitals and spaces",
+        "body": "For texts that were only reformatted."
+      },
+      {
+        "title": "Patch files",
+        "body": "Save the changes in the format Git understands."
+      },
+      {
+        "title": "Handles long files",
+        "body": "Text files up to 5 MB each."
+      },
+      {
+        "title": "Private",
+        "body": "Safe for contracts and code, because nothing is sent."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I compare Word or PDF files?",
+        "a": "Not directly. Copy the text out of each one and paste it here."
+      },
+      {
+        "q": "Is my text saved or uploaded?",
+        "a": "No. It's compared in your browser and is gone when you close the tab."
+      },
+      {
+        "q": "Why is a whole line marked when I changed two words?",
+        "a": "If the two lines have very little in common, marking single words would be confusing, so the whole line is marked."
+      },
+      {
+        "q": "What is a patch?",
+        "a": "A small text file that lists the changes. Developers can apply it with Git or the patch command."
+      },
+      {
+        "q": "Why does it say the line endings differ?",
+        "a": "Windows and other systems mark the end of a line differently. You can't see it, so it isn't counted as a change."
+      }
+    ]}
+  />
+</ToolLayout>

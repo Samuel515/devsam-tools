@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cellBox, dragView, layoutsFor, MAX_PHOTOS, START_VIEW, visible } from "../src/lib/layouts.ts";
+import { cellBox, layoutsFor, MAX_PHOTOS } from "../src/lib/layouts.ts";
 
 test("every layout has one place for each photo, fills the picture and never overlaps", () => {
   for (let n = 1; n <= MAX_PHOTOS; n++) {
@@ -18,13 +18,4 @@ test("every layout has one place for each photo, fills the picture and never ove
 test("the gap is the same inside and outside", () => {
   const [a, b] = layoutsFor(2)[0]!.map((c) => cellBox(c, 1000, 500, 20));
   assert.deepEqual([a!.x, a!.y, b!.x - (a!.x + a!.w), 1000 - (b!.x + b!.w), 500 - (a!.y + a!.h)].map(Math.round), [20, 20, 20, 20, 20]);
-});
-
-test("photos fill their cell, and dragging stops at the photo's edge", () => {
-  const photo = { width: 400, height: 200 }, cell = { w: 100, h: 100 };
-  assert.deepEqual(visible(photo, cell, START_VIEW), { x: 100, y: 0, w: 200, h: 200 });
-  assert.deepEqual(visible(photo, cell, { zoom: 2, x: 1, y: 1 }), { x: 300, y: 100, w: 100, h: 100 });
-  const v = dragView(photo, cell, START_VIEW, 25, 40);
-  assert.deepEqual(v, { zoom: 1, x: -0.5, y: 0 }); // 25 cell pixels are 50 of the photo's
-  assert.equal(dragView(photo, cell, v, 500, 0).x, -1);
 });

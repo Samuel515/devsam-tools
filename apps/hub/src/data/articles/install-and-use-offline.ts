@@ -15,7 +15,7 @@ export const article: Article = {
       heading: "What installing changes",
       paragraphs: [
         "The tools are the same ones you use in the browser. They already work on your device, without uploading your files. Installing adds two things: an icon that opens the site in its own window, and a saved copy of every tool.",
-        "The saved copy is about 16 MB to download and takes up about 51 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
+        "The saved copy is about 16 MB to download and takes up about 53 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
       ],
     },
     {

@@ -1,0 +1,16 @@
+// Serves devsamtools.com/instagram-grid-splitter/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-grid",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/instagram-grid-splitter",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/instagram-grid-splitter", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/instagram-grid-splitter/*", "zone_name": "devsamtools.com" }
+  ]
+}

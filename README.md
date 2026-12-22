@@ -44,6 +44,11 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Sticker Maker | [/sticker-maker/](https://devsamtools.com/sticker-maker/) | `apps/sticker` |
 | Meme Maker | [/meme-maker/](https://devsamtools.com/meme-maker/) | `apps/meme` |
 | Collage Maker | [/collage-maker/](https://devsamtools.com/collage-maker/) | `apps/collage` |
+| Instagram Grid Splitter | [/instagram-grid-splitter/](https://devsamtools.com/instagram-grid-splitter/) | `apps/grid` |
+| Screenshot Beautifier | [/screenshot-beautifier/](https://devsamtools.com/screenshot-beautifier/) | `apps/shot` |
+| Colour Palette Picker | [/color-palette-picker/](https://devsamtools.com/color-palette-picker/) | `apps/palette` |
+| Diff Checker | [/diff-checker/](https://devsamtools.com/diff-checker/) | `apps/diff` |
+| Regex Tester | [/regex-tester/](https://devsamtools.com/regex-tester/) | `apps/regex` |
 
 ## Stack
 
@@ -96,7 +101,7 @@ The whole site installs as one app that starts at the home page.
 | `packages/ui/src/offline.ts` | Writes `offline.json` at the end of each build: a version and the files to save. |
 | `packages/ui/src/app/client.ts` | Install button, saving, and the "new version" note. |
 
-- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 16 MB to download, and about 51 MB on the device.
+- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 16 MB to download, and about 53 MB on the device.
 - Large files that few visits need are saved on first use. They're the `LATER` pattern in `offline.ts`. AI models come from other sites and are kept by transformers.js.
 - Installed copies check every tool for a new version when they open and once an hour. Each tool has its own version, so tools can deploy in any order.
 - The service worker only runs in builds. To try it, build and run `npm run preview:site`.
