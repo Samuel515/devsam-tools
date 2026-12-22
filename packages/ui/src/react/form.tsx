@@ -63,6 +63,27 @@ export function Select<T extends string>({ label, value, onChange, options, clas
   );
 }
 
+export function Slider({ label, value, onChange, min, max, step = 1, unit = "", hint }: { label: string; value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; hint?: string }) {
+  return (
+    <label className="block min-w-0">
+      <span className="field-label">
+        {label}: {value}
+        {unit}
+      </span>
+      <input type="range" min={min} max={max} step={step} value={value} aria-label={label} aria-valuetext={`${value}${unit}`} onChange={(e) => onChange(Number(e.target.value))} />
+      {hint && <span className="mt-1 block text-xs text-subtle">{hint}</span>}
+    </label>
+  );
+}
+
+export function Check({ label, checked, onChange, disabled }: { label: ReactNode; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+  return (
+    <label className="flex items-center gap-2 text-sm font-semibold">
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} /> {label}
+    </label>
+  );
+}
+
 /** Preset colours plus any other colour. */
 export function Colours({ label, value, onChange, presets }: { label: string; value: string; onChange: (v: string) => void; presets: { value: string; name: string }[] }) {
   return (

@@ -3,7 +3,7 @@ import { Dropzone } from "@devsam/ui/react/Dropzone";
 import { Icon, icons, Segmented, Spinner } from "@devsam/ui/react/ui";
 import { baseName, downloadBlob, formatBytes, uid, zipBlobs } from "@devsam/ui/lib/files";
 import { decodeImage, IMAGE_ACCEPT, resizeCanvas } from "@devsam/ui/lib/image";
-import type { Device, In, Out } from "../lib/bg.worker";
+import { applyMask, listenToCutout, loadCutout, segment, type CutoutMessage } from "@devsam/ui/lib/cutout";
 import { looksLikeInk, removePaper } from "@devsam/ui/lib/ink";
 
 /** "photo": AI cutout of the main subject. "ink": clear the paper around and inside strokes. */
@@ -32,77 +32,8 @@ type Item = {
 const MAX_SIDE = 4096;
 const SWATCHES = ["#ffffff", "#000000", "#f3f4f6", "#fde68a", "#bfdbfe", "#fbcfe8", "#bbf7d0"];
 
-let worker: Worker | null = null;
-let seq = 0;
-/** Set after a GPU failure (or with ?cpu in the URL): use the CPU for the rest of the visit. */
-let forceCpu = typeof location !== "undefined" && new URLSearchParams(location.search).has("cpu");
-const device = (): Device | undefined => (forceCpu ? "wasm" : undefined);
-const waiting = new Map<number, { resolve: (m: Extract<Out, { type: "result" }>) => void; reject: (e: Error) => void }>();
-const listeners = new Set<(m: Out) => void>();
-/** Images in flight, kept so they can be retried after a GPU failure. */
-const retry = new Map<number, Blob>();
-
-function getWorker() {
-  if (worker) return worker;
-  worker = new Worker(new URL("../lib/bg.worker.ts", import.meta.url), { type: "module" });
-  worker.onmessage = (e: MessageEvent<Out>) => {
-    const m = e.data;
-    listeners.forEach((l) => l(m));
-    if (m.type === "result") {
-      waiting.get(m.id)?.resolve(m);
-      waiting.delete(m.id);
-      retry.delete(m.id);
-    } else if (m.type === "error" && m.gpuFailed) {
-      // Start over in a fresh worker on the CPU and retry anything in flight.
-      forceCpu = true;
-      worker?.terminate();
-      worker = null;
-      const w = getWorker();
-      w.postMessage({ type: "load", device: "wasm" } satisfies In);
-      for (const [id, job] of retry) w.postMessage({ type: "run", id, image: job, device: "wasm" } satisfies In);
-    } else if (m.type === "error" && m.id !== undefined) {
-      waiting.get(m.id)?.reject(new Error(m.message));
-      waiting.delete(m.id);
-      retry.delete(m.id);
-    }
-  };
-  // The worker's own file couldn't be downloaded, such as without internet on the first use.
-  worker.onerror = () => {
-    const message = "The AI couldn't be downloaded.";
-    worker?.terminate();
-    worker = null;
-    listeners.forEach((l) => l({ type: "error", message }));
-    waiting.forEach((w) => w.reject(new Error(message)));
-    waiting.clear();
-    retry.clear();
-  };
-  return worker;
-}
-
-function segment(image: Blob) {
-  const id = ++seq;
-  return new Promise<Extract<Out, { type: "result" }>>((resolve, reject) => {
-    waiting.set(id, { resolve, reject });
-    retry.set(id, image);
-    getWorker().postMessage({ type: "run", id, image, device: device() } satisfies In);
-  });
-}
-
 const toBlob = (c: HTMLCanvasElement, type = "image/png", q?: number) =>
   new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Export failed."))), type, q));
-
-/** Applies the mask as the alpha channel. */
-function applyMask(src: HTMLCanvasElement, mask: Uint8Array, w: number, h: number) {
-  const out = document.createElement("canvas");
-  out.width = w;
-  out.height = h;
-  const ctx = out.getContext("2d")!;
-  ctx.drawImage(src, 0, 0, w, h);
-  const img = ctx.getImageData(0, 0, w, h);
-  for (let i = 0; i < mask.length; i++) img.data[i * 4 + 3] = mask[i]!;
-  ctx.putImageData(img, 0, 0);
-  return out;
-}
 
 /** Draws the cutout on the chosen background. */
 function compose(item: Item, bg: Bg): HTMLCanvasElement {
@@ -147,7 +78,7 @@ export default function BgRemover({ defaultBg }: { defaultBg?: string }) {
   const running = useRef(false);
 
   useEffect(() => {
-    const onMsg = (m: Out) => {
+    const onMsg = (m: CutoutMessage) => {
       if (m.type === "progress") {
         setModel((s) => ({ ...s, state: "loading", pct: Math.round((m.loaded / m.total) * 100), mb: `${formatBytes(m.loaded)} of ${formatBytes(m.total)}` }));
       } else if (m.type === "ready") {
@@ -156,17 +87,14 @@ export default function BgRemover({ defaultBg }: { defaultBg?: string }) {
         setModel((s) => ({ ...s, state: "error", error: m.message }));
       }
     };
-    listeners.add(onMsg);
-    return () => {
-      listeners.delete(onMsg);
-    };
+    return listenToCutout(onMsg);
   }, []);
 
   const update = (id: string, patch: Partial<Item>) => setItems((l) => l.map((x) => (x.id === id ? { ...x, ...patch } : x)));
 
   const loadModel = () => {
     setModel((m) => (m.state === "idle" ? { ...m, state: "loading" } : m));
-    getWorker().postMessage({ type: "load", device: device() } satisfies In);
+    loadCutout();
   };
 
   const add = useCallback(

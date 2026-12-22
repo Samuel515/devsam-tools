@@ -5,6 +5,7 @@ import {
   BlobSource,
   BufferTarget,
   CanvasSink,
+  CanvasSource,
   Conversion,
   ConversionCanceledError,
   Input,
@@ -14,10 +15,12 @@ import {
   Quality,
   VideoSampleSink,
   canEncodeAudio,
+  getFirstEncodableVideoCodec,
   type ConversionOptions,
   type InputAudioTrack,
   type InputVideoTrack,
 } from "mediabunny";
+import { Stopped, type Job } from "./job.ts";
 
 export const VIDEO_ACCEPT = "video/*,.mp4,.mov,.m4v,.webm,.mkv,.3gp";
 export const VIDEO_HINT = "MP4, MOV, WebM, MKV, 3GP";
@@ -82,19 +85,7 @@ export async function openMedia(file: File, { needVideo = true } = {}): Promise<
   }
 }
 
-export type Job = {
-  /** 0 to 1. */
-  onProgress?: (done: number) => void;
-  signal?: AbortSignal;
-};
-
-/** Thrown when the visitor presses Stop. */
-export class Stopped extends Error {
-  constructor() {
-    super("Stopped.");
-    this.name = "Stopped";
-  }
-}
+export { Stopped, type Job } from "./job.ts";
 
 async function run(options: Omit<ConversionOptions, "output">, output: Output<Mp4OutputFormat | Mp3OutputFormat, BufferTarget>, job: Job, type: string): Promise<Blob> {
   const conversion = await Conversion.init({ ...options, output, showWarnings: false });
@@ -452,6 +443,54 @@ export async function toGif(m: Media, o: GifOptions): Promise<Blob> {
   }
   gif.finish();
   return new Blob([gif.bytes() as BlobPart], { type: "image/gif" });
+}
+
+/** Makes a video out of drawings. The size must be even. */
+export async function drawVideo(o: Job & { width: number; height: number; fps: number; frames: number; draw: (ctx: CanvasRenderingContext2D, seconds: number) => void }): Promise<Blob> {
+  const codec = "VideoEncoder" in window ? await getFirstEncodableVideoCodec(["avc", "vp9"], { width: o.width, height: o.height }) : null;
+  if (!codec) throw new Error("This browser can't make videos. Choose GIF or WebP instead.");
+  const canvas = document.createElement("canvas");
+  canvas.width = o.width;
+  canvas.height = o.height;
+  const ctx = canvas.getContext("2d")!;
+  const output = mp4();
+  const source = new CanvasSource(canvas, { codec, quality: new Quality({ bitrate: Math.max(1_500_000, o.width * o.height * 6) }) });
+  output.addVideoTrack(source, { frameRate: o.fps });
+  try {
+    await output.start();
+    for (let i = 0; i < o.frames; i++) {
+      if (o.signal?.aborted) throw new Stopped();
+      o.draw(ctx, i / o.fps);
+      await source.add(i / o.fps, 1 / o.fps);
+      o.onProgress?.((i + 1) / o.frames);
+    }
+    await output.finalize();
+  } catch (e) {
+    await output.cancel().catch(() => {});
+    if (e instanceof Stopped) throw e;
+    throw new Error("Something went wrong while making the video. Try a smaller size.");
+  }
+  return new Blob([output.target.buffer!], { type: "video/mp4" });
+}
+
+/** The video's frames as pictures no larger than `max`, for making an animation. */
+export async function takeFrames(m: Media, o: Job & { start: number; end: number; fps: number; max: number }): Promise<ImageData[]> {
+  if (!m.video) throw new Error("This file has no video in it.");
+  const k = Math.min(1, o.max / Math.max(m.width, m.height));
+  const w = Math.max(2, Math.round(m.width * k)), h = Math.max(2, Math.round(m.height * k));
+  const sink = new CanvasSink(m.video, { width: w, height: h, fit: "fill", poolSize: 1 });
+  const ctx = new OffscreenCanvas(w, h).getContext("2d", { willReadFrequently: true })!;
+  const first = Math.max(0, await m.video.getFirstTimestamp());
+  const times = timesEvery(o.start, o.end, 1 / o.fps, 1000);
+  const out: ImageData[] = [];
+  for await (const f of sink.canvasesAtTimestamps(times.map((t) => Math.max(first, t)))) {
+    if (o.signal?.aborted) throw new Stopped();
+    if (!f) continue;
+    ctx.drawImage(f.canvas, 0, 0, w, h);
+    out.push(ctx.getImageData(0, 0, w, h));
+    o.onProgress?.(out.length / times.length);
+  }
+  return out;
 }
 
 /** Small pictures from across the video, for a timeline. */

@@ -37,7 +37,9 @@ test("dropped files are matched to the tools that open them", () => {
   assert.ok(slugs(toolsForFile("photo", "image/png")).includes("compress"));
   assert.ok(slugs(toolsForFile("notes.md", "")).includes("md"));
   assert.equal(toolsForFile("clip.MOV", "")[0]?.slug, "vcompress");
-  assert.equal(slugs(toolsForFile("clip", "video/mp4")).length, 5);
+  assert.equal(slugs(toolsForFile("clip", "video/mp4")).length, 6);
+  assert.equal(toolsForFile("party.gif", "")[0]?.slug, "bg");
+  assert.ok(slugs(toolsForFile("party.gif", "")).includes("sticker"));
   assert.deepEqual(slugs(toolsForFile("song.mp3", "audio/mpeg")), ["atrim"]);
   assert.deepEqual(slugs(toolsForFile("recording", "audio/wav")), ["atrim"]);
   assert.deepEqual(toolsForFile("model.stl", ""), []);

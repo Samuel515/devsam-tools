@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CollageMaker from "../components/CollageMaker";
+---
+
+<ToolLayout
+  slug="collage"
+  title="Collage Maker: Combine 2 to 9 Photos, Free"
+  description="Put two to nine photos in one picture. Choose a layout, shape, spacing and background, then download it free. Your photos are never uploaded."
+>
+  <ToolHero
+    title="Make a photo collage"
+    intro="Add two to nine photos, choose a layout, and save them as one picture."
+    chips={["Photos never uploaded","No watermark","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CollageMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Choose the shape first",
+      "paragraphs": [
+        "Apps crop pictures that don't fit, so start with where you'll post it."
+      ],
+      "list": [
+        {
+          "title": "Square or portrait:",
+          "body": "for a post in a feed."
+        },
+        {
+          "title": "Tall:",
+          "body": "for a status or story that fills the phone screen."
+        },
+        {
+          "title": "Landscape or wide:",
+          "body": "for a slide, a website or a computer screen."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="collage"
+    howToTitle="How to make a collage"
+    steps={[
+      {
+        "title": "Add your photos",
+        "body": "Choose two to nine. HEIC photos from an iPhone work too."
+      },
+      {
+        "title": "Arrange them",
+        "body": "Pick a layout, then drag each photo inside its frame."
+      },
+      {
+        "title": "Download",
+        "body": "Save one JPG or PNG, 3,000 pixels on its longest side."
+      }
+    ]}
+    features={[
+      {
+        "title": "Layouts for every number",
+        "body": "Up to six ways to arrange the same photos."
+      },
+      {
+        "title": "Drag and zoom",
+        "body": "Choose exactly which part of each photo shows."
+      },
+      {
+        "title": "Easy swapping",
+        "body": "Press Swap, then the other photo."
+      },
+      {
+        "title": "Spacing and corners",
+        "body": "From edge to edge to wide gaps with round corners."
+      },
+      {
+        "title": "Any background",
+        "body": "White, black or any other colour."
+      },
+      {
+        "title": "Large result",
+        "body": "3,000 pixels on the longest side."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "How many photos can I use?",
+        "a": "Two to nine. If you add more, the extra ones are left out and the page tells you."
+      },
+      {
+        "q": "Why is part of my photo missing?",
+        "a": "Photos fill their frame, so the edges can be cut off. Drag the photo to choose what shows, or try another layout."
+      },
+      {
+        "q": "Is it good enough to print?",
+        "a": "At 3,000 pixels, a square collage prints sharply at about 25 cm (10 inches) wide."
+      },
+      {
+        "q": "Can I add text?",
+        "a": "Not here. Download the collage, then open it in <a href=\"https://devsamtools.com/meme-maker/\">Meme Maker</a>."
+      },
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. The collage is made in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

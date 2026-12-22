@@ -40,6 +40,10 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Text to Speech | [/text-to-speech/](https://devsamtools.com/text-to-speech/) | `apps/speak` |
 | Screen Recorder | [/screen-recorder/](https://devsamtools.com/screen-recorder/) | `apps/screen` |
 | Webcam and Mic Test | [/webcam-mic-test/](https://devsamtools.com/webcam-mic-test/) | `apps/camtest` |
+| Logo Animator | [/logo-animator/](https://devsamtools.com/logo-animator/) | `apps/animate` |
+| Sticker Maker | [/sticker-maker/](https://devsamtools.com/sticker-maker/) | `apps/sticker` |
+| Meme Maker | [/meme-maker/](https://devsamtools.com/meme-maker/) | `apps/meme` |
+| Collage Maker | [/collage-maker/](https://devsamtools.com/collage-maker/) | `apps/collage` |
 
 ## Stack
 
@@ -92,7 +96,7 @@ The whole site installs as one app that starts at the home page.
 | `packages/ui/src/offline.ts` | Writes `offline.json` at the end of each build: a version and the files to save. |
 | `packages/ui/src/app/client.ts` | Install button, saving, and the "new version" note. |
 
-- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 15 MB to download, and about 48 MB on the device.
+- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 16 MB to download, and about 51 MB on the device.
 - Large files that few visits need are saved on first use. They're the `LATER` pattern in `offline.ts`. AI models come from other sites and are kept by transformers.js.
 - Installed copies check every tool for a new version when they open and once an hour. Each tool has its own version, so tools can deploy in any order.
 - The service worker only runs in builds. To try it, build and run `npm run preview:site`.

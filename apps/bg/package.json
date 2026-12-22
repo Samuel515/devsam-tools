@@ -9,7 +9,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@devsam/ui": "*",
-    "@huggingface/transformers": "^4.3.2"
+    "@devsam/ui": "*"
   }
 }

@@ -1,6 +1,6 @@
 import type { Guide } from "./types";
 
-// Checked against apps/bg/src/lib/bg.worker.ts, components/BgRemover.tsx and packages/ui/src/lib/ink.ts.
+// Checked against packages/ui/src/lib/bg.worker.ts, components/BgRemover.tsx and packages/ui/src/lib/ink.ts.
 export const guide: Guide = {
   intro:
     "Background Remover cuts the subject out of a photo with an AI model that runs on your own device, and has a separate mode for lifting signatures and logos off paper. This guide explains how the model works, what happens the first time you use it, which photos work best, and how to export a clean result.",
@@ -37,6 +37,12 @@ export const guide: Guide = {
       paragraphs: [
         "AI cut-out models are built for objects, and they treat the inside of an \"o\" or the loop of a signature as part of the object, leaving paper trapped inside. For ink on paper, switch to **Signature or logo** mode. It doesn't use AI at all. It works out the colour of the paper across the whole photo and makes every pixel close to it transparent, including inside loops.",
         "If you drop a signature in Photo mode, the tool notices and offers to switch. For the best result, photograph the paper flat and evenly lit, without shadows across it. If specks of paper texture remain, raise the **Clean-up** slider. A transparent signature like this can then be placed on documents with the Sign tool in [PDF Tools](/pdf-toolkit/).",
+      ],
+    },
+    {
+      heading: "GIFs",
+      paragraphs: [
+        "Moving pictures have [their own page](/background-remover/gif/). It clears one plain colour from every frame at once, or runs the AI on each frame. The AI can need 15 seconds or more for each frame, so a long GIF takes several minutes. The page shows how much time is left, and you can use fewer frames. Save as GIF to open it anywhere, or as WebP for smoother edges.",
       ],
     },
     {

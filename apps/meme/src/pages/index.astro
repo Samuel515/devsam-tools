@@ -1,0 +1,114 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import MemeMaker from "../components/MemeMaker";
+---
+
+<ToolLayout
+  slug="meme"
+  title="Meme Maker: Caption Your Own Pictures, Free"
+  description="Add bold top and bottom text to your own picture, or a white strip with a caption. No watermark, no sign-up, and the picture is never uploaded."
+>
+  <ToolHero
+    title="Make a meme"
+    intro="Add your picture, type the text, and download it. No watermark."
+    chips={["Picture never uploaded","No watermark","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <MemeMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Two styles that always work",
+      "paragraphs": [
+        "Most memes use one of two layouts, and both are here."
+      ],
+      "list": [
+        {
+          "title": "On the picture:",
+          "body": "white capital letters with a black outline, at the top and bottom."
+        },
+        {
+          "title": "White strip above:",
+          "body": "black text over the picture, so nothing is covered."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="meme"
+    howToTitle="How to make a meme"
+    steps={[
+      {
+        "title": "Add a picture",
+        "body": "Use your own photo or screenshot."
+      },
+      {
+        "title": "Type your text",
+        "body": "It wraps and shrinks to fit by itself."
+      },
+      {
+        "title": "Download",
+        "body": "Save a JPG for sharing, or a PNG."
+      }
+    ]}
+    features={[
+      {
+        "title": "Classic lettering",
+        "body": "The heavy style people expect, on every device."
+      },
+      {
+        "title": "Text anywhere",
+        "body": "Drag each line, or add as many extra lines as you like."
+      },
+      {
+        "title": "Fits by itself",
+        "body": "Long text gets smaller instead of running off the edge."
+      },
+      {
+        "title": "Any colour",
+        "body": "With an outline that stays readable on busy pictures."
+      },
+      {
+        "title": "Full size",
+        "body": "Keeps your picture's size, up to 4,096 pixels."
+      },
+      {
+        "title": "Works with a keyboard",
+        "body": "Move and resize text without a mouse."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Where are the famous meme pictures?",
+        "a": "There aren't any here. Most of them belong to somebody, so this page only works with pictures you add."
+      },
+      {
+        "q": "Is there a watermark?",
+        "a": "No. The picture is yours, with nothing added."
+      },
+      {
+        "q": "Can I caption a GIF?",
+        "a": "Not here. <a href=\"https://devsamtools.com/sticker-maker/\">Sticker Maker</a> can put text on a GIF and save it as a small moving sticker."
+      },
+      {
+        "q": "Can I use Yoruba, Igbo or French letters?",
+        "a": "Yes. The font has most accented letters. Any it doesn't have are shown in your device's own font."
+      },
+      {
+        "q": "Is my picture uploaded?",
+        "a": "No. It stays in your browser and is gone when you close the tab."
+      }
+    ]}
+  />
+</ToolLayout>

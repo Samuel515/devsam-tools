@@ -15,7 +15,7 @@ export const article: Article = {
       heading: "What installing changes",
       paragraphs: [
         "The tools are the same ones you use in the browser. They already work on your device, without uploading your files. Installing adds two things: an icon that opens the site in its own window, and a saved copy of every tool.",
-        "The saved copy is about 15 MB to download and takes up about 48 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
+        "The saved copy is about 16 MB to download and takes up about 51 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
       ],
     },
     {
@@ -65,7 +65,7 @@ export const article: Article = {
       heading: "What needs internet the first time",
       paragraphs: ["A few large parts aren't saved during installation, because many people never use them. Use each one once while you're online, and it's kept for later:"],
       list: [
-        { title: "Background Remover", body: "The AI that finds the subject is a download of about 115 to 175 MB, depending on your device. Remove one background on Wi-Fi first, and the [Background Remover](/background-remover/) then works offline." },
+        { title: "Background Remover", body: "The AI that finds the subject is a download of about 115 to 175 MB, depending on your device. Remove one background on Wi-Fi first, and the [Background Remover](/background-remover/) then works offline. [Sticker Maker](/sticker-maker/) uses the same AI, so one download covers both." },
         { title: "AVIF images", body: "Opening or saving AVIF files needs an extra part. JPG, PNG and WebP work straight away." },
         { title: "MP3 files", body: "[Video to MP3](/video-to-mp3/), [Audio Trimmer](/audio-trimmer/) and [Voice Recorder](/voice-recorder/) each download a small MP3 encoder the first time you use it. The other video and sound tools work straight away." },
         { title: "Online voices", body: "[Text to Speech](/text-to-speech/) works offline with the voices on your device. Voices marked as online need a connection every time." },

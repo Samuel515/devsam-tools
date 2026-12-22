@@ -1,0 +1,26 @@
+---
+import { link } from "@devsam/ui/lib/link";
+import { variants } from "../lib/variants";
+
+interface Props {
+  /** Folder of the page this is on. Empty for the main page. */
+  current?: string;
+}
+const { current = "" } = Astro.props;
+const pages = [{ slug: "", label: "Remove background" }, ...variants, { slug: "gif", label: "GIF background" }];
+---
+
+<section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
+  <h2 id="variants" class="label !font-sans">Also try</h2>
+  <ul class="mt-2 -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+    {
+      pages.map((x) => (
+        <li>
+          <a href={link(x.slug ? `/${x.slug}/` : "/")} class:list={["pill", x.slug === current && "!bg-ink !text-bg"]}>
+            {x.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,0 +1,119 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import Breadcrumbs from "@devsam/ui/components/Breadcrumbs.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import BgLinks from "../components/BgLinks.astro";
+import GifRemover from "../components/GifRemover";
+---
+
+<ToolLayout
+  slug="bg"
+  title="GIF Background Remover: Make a Transparent GIF"
+  description="Remove the background from every frame of a GIF. Clear one colour instantly, or let AI cut out the subject. Free, private, and nothing is uploaded."
+>
+  <Breadcrumbs slug="bg" current="GIF background" />
+  <ToolHero
+    title="Remove the background from a GIF"
+    intro="Clear a plain colour in one step, or let the AI cut out the subject in every frame."
+    chips={["GIF never uploaded","No watermark","GIF or WebP"]}
+  />
+
+  <BgLinks current="gif" />
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <GifRemover client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "One colour, or a real scene?",
+      "paragraphs": [
+        "Look at what's behind the moving part. It decides which way works better.",
+        "GIF pixels are either fully clear or fully solid, so curved edges look slightly stepped. Save as WebP if the animation is for a website, because WebP can hold soft edges."
+      ],
+      "list": [
+        {
+          "title": "One plain colour:",
+          "body": "logos, drawings, text and green screens. It's instant, and you can press the colour in the picture to choose it."
+        },
+        {
+          "title": "A real scene:",
+          "body": "people, pets and objects filmed on a camera. The AI looks at each frame on its own, so edges can shimmer a little from frame to frame."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="bg"
+    howToTitle="How to remove a GIF's background"
+    steps={[
+      {
+        "title": "Add the GIF",
+        "body": "Animated WebP works too, in browsers that can read it."
+      },
+      {
+        "title": "Remove the background",
+        "body": "Choose the colour to clear, or use the AI for a real scene."
+      },
+      {
+        "title": "Download",
+        "body": "Check the preview, then save a GIF or WebP."
+      }
+    ]}
+    features={[
+      {
+        "title": "Every frame",
+        "body": "The whole animation is cleaned, and its timing stays the same."
+      },
+      {
+        "title": "Instant for plain colours",
+        "body": "The preview changes as you move the slider."
+      },
+      {
+        "title": "Holes too",
+        "body": "Clear the same colour inside letters and loops when you want to."
+      },
+      {
+        "title": "AI on your device",
+        "body": "It runs in your browser, so the GIF isn't sent anywhere."
+      },
+      {
+        "title": "Shows the time left",
+        "body": "The AI takes a while on long GIFs. You can stop at any time."
+      },
+      {
+        "title": "GIF or WebP",
+        "body": "GIF opens everywhere. WebP has smoother edges."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why does the AI take so long?",
+        "a": "It does the same work as for a photo, once for every frame. Without a strong graphics chip, that can be 15 seconds or more for each one, so 40 frames take about ten minutes. Use every second or third frame to finish sooner."
+      },
+      {
+        "q": "Part of my picture disappeared. Why?",
+        "a": "It's close to the colour being removed. Lower the match slider, and leave the inside option off."
+      },
+      {
+        "q": "Why is the new GIF larger than the old one?",
+        "a": "GIFs save space by storing only what changes between frames. With a clear background, each frame has to be stored whole."
+      },
+      {
+        "q": "Is there a size limit?",
+        "a": "Very large GIFs can't be opened, because every frame has to fit in memory. A 500 × 500 GIF can have up to 240 frames."
+      },
+      {
+        "q": "Can I use a video?",
+        "a": "Turn it into a GIF first with <a href=\"https://devsamtools.com/video-to-gif/\">Video to GIF</a>."
+      }
+    ]}
+  />
+</ToolLayout>
