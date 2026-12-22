@@ -174,4 +174,134 @@ export const pages: DevPage[] = [
       { q: "Why does it say Expired?", a: "The exp claim is a time in seconds. If it's earlier than now, the token has expired and servers will reject it." },
     ],
   },
+  {
+    slug: "hash-generator",
+    label: "Hash generator",
+    topic: {
+      heading: "What a hash is for",
+      paragraphs: [
+        "A hash is a short code worked out from a text or a file. The same content always gives the same code, and changing a single letter gives a completely different one. You can't turn a hash back into the content.",
+        "That makes it a quick way to check that two things are the same. If a website lists a SHA-256 for a download, work out the hash of the file you got. When they match, the file arrived whole and unchanged."
+      ],
+      list: [
+        {
+          title: "SHA-256:",
+          body: "the usual choice today, and the one most download pages list."
+        },
+        {
+          title: "MD5 and SHA-1:",
+          body: "fine for finding accidental damage. Someone can make a fake file with the same hash, so don't rely on them for safety."
+        },
+        {
+          title: "CRC32:",
+          body: "a very short code used inside ZIP files. It only catches accidents."
+        }
+      ]
+    },
+    mode: "hash",
+    title: "Hash Generator: MD5, SHA-1, SHA-256 and SHA-512 Online",
+    description: "Get the MD5, SHA-1, SHA-256, SHA-384, SHA-512 and CRC32 of any text or file, and check it against one you were given. Your files are never uploaded.",
+    h1: "Make or check a hash",
+    intro: "Type text or drop a file of any size to get all its hashes at once. Paste a hash you were given to see if they match.",
+    howTo: "How to check a downloaded file",
+    steps: [
+      {
+        title: "Choose File",
+        body: "Drop the file you downloaded. Large ones show their progress."
+      },
+      {
+        title: "Paste the hash",
+        body: "Copy it from the download page into the compare box. A whole line with the file name works too."
+      },
+      {
+        title: "See if they match",
+        body: "The kind of hash is found by its length, so you don't have to choose it."
+      }
+    ],
+    faqs: [
+      {
+        q: "Is my file uploaded?",
+        a: "No. Your browser reads it in small pieces and works out the hashes on your device."
+      },
+      {
+        q: "Is there a size limit?",
+        a: "No. The file is never loaded whole, so size only changes how long it takes."
+      },
+      {
+        q: "Can I use this to store passwords?",
+        a: "No. These hashes are made to be fast, so stolen ones can be guessed quickly. Use bcrypt, scrypt or Argon2 on your server."
+      },
+      {
+        q: "Why is my hash different from the one another tool gives?",
+        a: "Usually an extra space or line break. Many command line tools add a line break to the end of the text."
+      },
+      {
+        q: "Can a hash be turned back into the text?",
+        a: "No. Websites that seem to do it look the hash up in a list of common words."
+      }
+    ]
+  },
+  {
+    slug: "uuid-generator",
+    label: "UUID generator",
+    topic: {
+      heading: "Version 4 or version 7?",
+      paragraphs: [
+        "A UUID is a 128-bit ID that you can make anywhere without asking a central system, because two of them practically never match. Microsoft calls the same thing a GUID.",
+        "Both kinds are safe to use together, and they fit in the same database column."
+      ],
+      list: [
+        {
+          title: "Version 4:",
+          body: "122 random bits and nothing else. Use it when the ID shouldn't give anything away."
+        },
+        {
+          title: "Version 7:",
+          body: "starts with the time, so new IDs sort after old ones. Databases store these faster. Anyone who sees one can tell when it was made."
+        }
+      ]
+    },
+    mode: "uuid",
+    title: "UUID Generator: Version 4 and Version 7, One or Thousands",
+    description: "Make random UUIDs (GUIDs) or time-ordered version 7 ones, up to 10,000 at a time. Copy or save them, or paste one to see its version and time.",
+    h1: "Make UUIDs",
+    intro: "Make one UUID or 10,000, random or in time order. You can also paste one to see its version and when it was made.",
+    howTo: "How to make UUIDs",
+    steps: [
+      {
+        title: "Pick a version",
+        body: "Version 4 is random. Version 7 sorts by time."
+      },
+      {
+        title: "Say how many",
+        body: "Up to 10,000 at once, with or without hyphens, capitals, quotes or braces."
+      },
+      {
+        title: "Copy or save",
+        body: "Copy the whole list, or save it as a text file."
+      }
+    ],
+    faqs: [
+      {
+        q: "Are these really unique?",
+        a: "For any practical purpose, yes. With version 4 you'd need to make about a billion a second for 85 years before a repeat became likely."
+      },
+      {
+        q: "Is a UUID the same as a GUID?",
+        a: "Yes. GUID is Microsoft's name for it. In Microsoft tools it's often written in capitals inside braces, and you can turn both on here."
+      },
+      {
+        q: "Can I use a UUID as a password or secret link?",
+        a: "It's better not to. They're made to be unique, not secret, and version 7 shows the time. Use a <a href=\"https://devsamtools.com/password-generator/\">random password</a> instead."
+      },
+      {
+        q: "Where do the random numbers come from?",
+        a: "From your browser's secure random source, the same one used for encryption. Nothing is sent or saved."
+      },
+      {
+        q: "Do version 7 IDs made together stay in order?",
+        a: "Yes. A counter keeps every ID from one batch in order, even within the same millisecond."
+      }
+    ]
+  },
 ];

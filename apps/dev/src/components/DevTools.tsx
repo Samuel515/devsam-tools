@@ -1,5 +1,5 @@
 import { link } from "@devsam/ui/lib/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon, icons, Segmented, useCopy, useStored } from "@devsam/ui/react/ui";
 import { downloadBlob, formatBytes } from "@devsam/ui/lib/files";
 import {
@@ -16,14 +16,18 @@ import {
   urlDecode,
   urlEncode,
 } from "../lib/codec";
+import { HashTool } from "./HashTool";
+import { UuidTool } from "./UuidTool";
 
-export type Mode = "json" | "base64" | "url" | "jwt";
+export type Mode = "json" | "base64" | "url" | "jwt" | "hash" | "uuid";
 
 export const MODES: { value: Mode; label: string; href: string }[] = [
   { value: "json", label: "JSON", href: link("/") },
   { value: "base64", label: "Base64", href: link("/base64/") },
   { value: "url", label: "URL encode", href: link("/url-encode/") },
   { value: "jwt", label: "JWT", href: link("/jwt-decoder/") },
+  { value: "hash", label: "Hash", href: link("/hash-generator/") },
+  { value: "uuid", label: "UUID", href: link("/uuid-generator/") },
 ];
 
 // ---------- Shared editor panes ----------
@@ -422,9 +426,15 @@ function JwtTool() {
 // ---------- Shell ----------
 
 export default function DevTools({ mode }: { mode: Mode }) {
+  const nav = useRef<HTMLElement>(null);
+  // On phones the row is wider than the screen, so the current tab could be out of sight.
+  useEffect(() => {
+    const row = nav.current, tab = row?.querySelector<HTMLElement>("[aria-current]");
+    if (row && tab) row.scrollLeft += tab.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - tab.clientWidth) / 2;
+  }, []);
   return (
     <div>
-      <nav className="seg mb-5 flex w-full overflow-x-auto sm:inline-flex sm:w-auto" aria-label="Developer tools">
+      <nav ref={nav} className="seg mb-5 flex w-full overflow-x-auto sm:inline-flex sm:w-auto" aria-label="Developer tools">
         {MODES.map((m) => (
           <a
             key={m.value}
@@ -442,6 +452,8 @@ export default function DevTools({ mode }: { mode: Mode }) {
       {mode === "base64" && <Base64Tool />}
       {mode === "url" && <UrlTool />}
       {mode === "jwt" && <JwtTool />}
+      {mode === "hash" && <HashTool />}
+      {mode === "uuid" && <UuidTool />}
     </div>
   );
 }

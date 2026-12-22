@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CsvConverter from "../components/CsvConverter";
+---
+
+<ToolLayout
+  slug="csv"
+  title="CSV Converter: CSV, JSON and Excel in Any Direction"
+  description="Convert CSV to JSON or Excel, Excel to CSV or JSON, and JSON to a spreadsheet. Phone numbers keep their zeros. Free, and files are never uploaded."
+>
+  <ToolHero
+    title="Convert CSV, JSON and Excel"
+    intro="Paste or open one, and get either of the others. Phone numbers keep their first zero, and long numbers stay whole."
+    chips={["Files never uploaded","Keeps leading zeros","Up to 95 MB"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CsvConverter client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Which format do you need?",
+      "paragraphs": [
+        "All three hold the same rows and columns. What matters is who, or what, will open the file."
+      ],
+      "list": [
+        {
+          "title": "CSV:",
+          "body": "plain text that every spreadsheet, database and website can import. It has no formatting and only one sheet."
+        },
+        {
+          "title": "JSON:",
+          "body": "for code and APIs. Each row becomes an object with named values."
+        },
+        {
+          "title": "Excel (XLSX):",
+          "body": "for people. Columns have the right width, and numbers and dates are real ones."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="csv"
+    howToTitle="How to convert a table"
+    steps={[
+      {
+        "title": "Add your data",
+        "body": "Paste it, or open a CSV, TSV, JSON or XLSX file."
+      },
+      {
+        "title": "Check the table",
+        "body": "Choose the sheet or the separator if it guessed wrong."
+      },
+      {
+        "title": "Pick a format",
+        "body": "Download the file, or copy the text."
+      }
+    ]}
+    features={[
+      {
+        "title": "Keeps your numbers",
+        "body": "0803 stays 0803, and a 16-digit card number isn't rounded."
+      },
+      {
+        "title": "Real Excel files",
+        "body": "With a bold first row that stays in view, not a renamed CSV."
+      },
+      {
+        "title": "Finds the separator",
+        "body": "Commas, semicolons, tabs and vertical bars."
+      },
+      {
+        "title": "Nested JSON",
+        "body": "An address inside a person becomes address.city and address.street."
+      },
+      {
+        "title": "Every sheet",
+        "body": "Choose any sheet in a workbook."
+      },
+      {
+        "title": "Private",
+        "body": "Customer lists never leave your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why does Excel remove the first zero from phone numbers?",
+        "a": "When Excel opens a CSV, it reads them as numbers. Convert the CSV to Excel here instead of opening it directly, and the zeros stay."
+      },
+      {
+        "q": "Can it open old .xls files?",
+        "a": "No. Open the file in Excel, save it as .xlsx and use that."
+      },
+      {
+        "q": "What happens to formulas?",
+        "a": "You get the result each formula had when the workbook was last saved. The formula itself isn't kept."
+      },
+      {
+        "q": "Why do my accents look wrong in Excel?",
+        "a": "Excel needs a hidden mark at the start of a CSV to read them. Leave Show accents correctly in Excel ticked."
+      },
+      {
+        "q": "Is there a row limit?",
+        "a": "An Excel sheet holds 1,048,576 rows. CSV and JSON have no limit, but the file can be up to 95 MB."
+      }
+    ]}
+  />
+</ToolLayout>

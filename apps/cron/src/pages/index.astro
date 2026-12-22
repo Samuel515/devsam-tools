@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CronBuilder from "../components/CronBuilder";
+---
+
+<ToolLayout
+  slug="cron"
+  title="Cron Expression Builder: Make or Read a Cron Schedule"
+  description="Build a cron line from simple choices, or paste one to see what it means and when it runs next in any time zone. For crontab and GitHub Actions."
+>
+  <ToolHero
+    title="Build or read a cron schedule"
+    intro="Pick when a job should run and copy the line. Or paste a line to see what it means and when it runs next."
+    chips={["Plain English","Any time zone","crontab and GitHub Actions"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CronBuilder client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "The five parts of a cron line",
+      "paragraphs": [
+        "From left to right, the parts are the minute, the hour, the day of the month, the month and the day of the week. A star means every one."
+      ],
+      "list": [
+        {
+          "title": "A list, 1,15:",
+          "body": "on each of those."
+        },
+        {
+          "title": "A range, 1-5:",
+          "body": "from the first to the last. For days of the week, that's Monday to Friday."
+        },
+        {
+          "title": "A step, */10:",
+          "body": "every tenth one, counted from the start. It starts again each hour, day or month."
+        },
+        {
+          "title": "Names, MON or JAN:",
+          "body": "work for days and months in most systems."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="cron"
+    howToTitle="How to make a cron schedule"
+    steps={[
+      {
+        "title": "Choose how often",
+        "body": "Every few minutes, daily, on certain days, monthly or yearly."
+      },
+      {
+        "title": "Check the next runs",
+        "body": "Set the time zone your server uses. Many servers use UTC."
+      },
+      {
+        "title": "Copy it",
+        "body": "Take the line alone, or ready to paste for crontab or GitHub Actions."
+      }
+    ]}
+    features={[
+      {
+        "title": "Works both ways",
+        "body": "Change the choices or the line, and the other one follows."
+      },
+      {
+        "title": "Says what it means",
+        "body": "Every line is explained in a normal sentence."
+      },
+      {
+        "title": "Real run times",
+        "body": "The next eight, in any time zone, with clock changes included."
+      },
+      {
+        "title": "Warns about traps",
+        "body": "Such as uneven steps, and two day settings at once."
+      },
+      {
+        "title": "Explains mistakes",
+        "body": "Tells you which part is wrong and what's allowed."
+      },
+      {
+        "title": "Private",
+        "body": "Nothing you type is sent anywhere."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why did my job run at the wrong hour?",
+        "a": "The server is probably in another time zone. Choose the server's time zone here to see when it runs."
+      },
+      {
+        "q": "Does */7 run every 7 minutes?",
+        "a": "Almost. It starts again each hour, so it runs at 56 and then at 0, only 4 minutes later. Use a number that divides 60, such as 5, 10 or 15."
+      },
+      {
+        "q": "What happens if I set a day of the month and a day of the week?",
+        "a": "Standard cron runs when either one fits. 0 9 13 * 5 runs on the 13th and also on every Friday."
+      },
+      {
+        "q": "Can cron run something every 30 seconds?",
+        "a": "No. One minute is the shortest. People usually run a script every minute that waits 30 seconds and runs again."
+      },
+      {
+        "q": "Why does my line have six parts?",
+        "a": "It has seconds at the front, which Quartz and Spring use. Standard cron has five, so remove the first one to read the rest here."
+      }
+    ]}
+  />
+</ToolLayout>

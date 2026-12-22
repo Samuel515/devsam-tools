@@ -1,0 +1,16 @@
+// Serves devsamtools.com/cron-expression-builder/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-cron",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/cron-expression-builder",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/cron-expression-builder", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/cron-expression-builder/*", "zone_name": "devsamtools.com" }
+  ]
+}

@@ -26,7 +26,7 @@ const listings: [ToolSlug, Listing][] = [
     "image",
     {
       description:
-        "Image Converter changes images between formats like PNG, JPG, WebP, AVIF, GIF, BMP, ICO, and HEIC. It handles conversion in the browser, which is useful for quick format fixes without uploading files to a server.",
+        "Image Converter changes images between formats like PNG, JPG, WebP, AVIF, GIF, BMP, ICO, and HEIC. It also makes a full set of favicons for a website. Nothing is uploaded.",
     },
   ],
   [
@@ -68,7 +68,7 @@ const listings: [ToolSlug, Listing][] = [
     "dev",
     {
       description:
-        "Dev Formatter is a set of small developer utilities for formatting JSON, encoding and decoding Base64, encoding URLs, and decoding JWTs. It's handy for quick debugging and data checks in the browser.",
+        "Dev Formatter is a set of small tools for developers: format JSON, make and check hashes, make UUIDs, encode Base64 and URLs, and decode JWTs.",
     },
   ],
   [
@@ -314,6 +314,20 @@ const listings: [ToolSlug, Listing][] = [
     {
       description:
         "Regex Tester shows every match and group of a JavaScript regular expression as you type, previews replacements, and stops patterns that run away.",
+    },
+  ],
+  [
+    "cron",
+    {
+      description:
+        "Cron Expression Builder turns simple choices into a cron line, explains any line in plain English, and lists the next runs in your time zone.",
+    },
+  ],
+  [
+    "csv",
+    {
+      description:
+        "CSV Converter changes tables between CSV, JSON and Excel in any direction. Phone numbers keep their first zero, and files stay on your device.",
     },
   ],
 ];

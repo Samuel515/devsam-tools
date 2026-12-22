@@ -5,7 +5,7 @@ import { Icon, icons, Segmented, Spinner, useCopy } from "@devsam/ui/react/ui";
 import { useWorker } from "@devsam/ui/react/worker";
 import { downloadBlob, formatBytes } from "@devsam/ui/lib/files";
 import { fold, linesOf, type Options, type Part, type Row, type Side } from "../lib/compare";
-import { decode } from "../lib/decode";
+import { decode } from "@devsam/ui/lib/decode";
 import type { In, Out } from "../lib/diff.worker";
 
 type View = "side" | "inline";
