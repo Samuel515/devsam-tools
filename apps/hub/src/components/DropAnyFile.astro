@@ -15,7 +15,8 @@
 </div>
 
 <script>
-  import { toolsForFile, getTool } from "@devsam/ui/tools.ts";
+  import { toolsForFile } from "@devsam/ui/finder.ts";
+  import { getTool } from "@devsam/ui/tools.ts";
 
   for (const box of document.querySelectorAll<HTMLElement>("[data-any-file]")) {
     const zone = box.querySelector("label")!;

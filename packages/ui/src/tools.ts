@@ -1,5 +1,5 @@
-// Registry of every tool in the family. Header menus, footers and
-// "other tools" sections are generated from this list.
+// Registry of every tool in the family. The home page and "More … tools" are built from this list, and
+// so is /tools.json, which fills the menus and search boxes (app/menu.ts).
 
 export type ToolSlug =
   | "md"
@@ -688,27 +688,8 @@ export const toolUrl = (slug: ToolSlug) => `${origin}${toolBase(slug)}/`;
 
 export const toolsIn = (category: Category) => tools.filter((t) => t.category === category);
 
-const popularFirst: ToolSlug[] = ["bg", "image", "pdf", "compress", "resize", "pdfcompress", "qr", "words"];
-/** Homepage order: the most used tools first, then the rest as listed above. */
-export const popularOrder: ToolSlug[] = [...popularFirst, ...tools.map((t) => t.slug).filter((s) => !popularFirst.includes(s))];
-
-const byPopularity = () => popularOrder.map(getTool);
-
-/** Tools whose name, tagline, category or keywords contain the query. */
-export function searchTools(query: string): Tool[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return byPopularity();
-  return byPopularity().filter((t) =>
-    [t.name, t.short, t.tagline, t.category, ...t.keywords].some((x) => x.toLowerCase().includes(q)),
-  );
-}
-
-/** Tools that can open a file, judged by its extension, or its MIME type when there is none. */
-export function toolsForFile(name: string, mime: string): Tool[] {
-  const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime.startsWith("video/") ? ["mp4"] : mime.startsWith("audio/") ? ["mp3"] : mime === "application/pdf" ? ["pdf"] : [];
-  const fits = byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
-  // A tool with a job that starts with this type ("heic to jpg") goes first.
-  const named = (t: Tool) => t.keywords.some((w) => kinds.some((k) => w.startsWith(k + " ")));
-  return [...fits.filter(named), ...fits.filter((t) => !named(t))];
-}
+/** The tools shown under "More … tools": the same category first, then the related ones. */
+export const nearby = (slug: ToolSlug): Tool[] =>
+  [...toolsIn(getTool(slug).category), ...getTool(slug).related.map(getTool)]
+    .filter((t, i, all) => t.slug !== slug && all.indexOf(t) === i)
+    .slice(0, 6);

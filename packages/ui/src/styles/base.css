@@ -4,7 +4,12 @@
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/geist-mono";
 
-@source "..";
+/* Only places that hold class names. Otherwise words in a new guide would change every tool's styles. */
+@source "../app";
+@source "../components";
+@source "../layouts";
+@source "../lib";
+@source "../react";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

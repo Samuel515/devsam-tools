@@ -1,5 +1,5 @@
 ---
-// Search across every tool. Without JavaScript it is a link to the homepage list.
+// Search across every tool. The list comes from /tools.json. Without JavaScript it is a link to the homepage list.
 import { origin } from "../tools";
 
 interface Props {
@@ -31,21 +31,43 @@ const { id = "tool-search" } = Astro.props;
 </div>
 
 <script>
-  import { searchTools, toolUrl } from "../tools";
-  import { fillFor } from "../palette.ts";
+  import { icon, loadMenu, type MenuTool } from "../app/menu";
+  import { matches } from "../lib/search";
 
   for (const box of document.querySelectorAll<HTMLElement>("[data-search]")) {
     const input = box.querySelector("input")!;
     const list = box.querySelector("ul")!;
     let active = 0;
-    let shown: ReturnType<typeof searchTools> = [];
+    let shown: MenuTool[] = [];
+    let runs = 0;
 
     const close = () => {
+      runs++;
       list.classList.add("hidden");
       input.setAttribute("aria-expanded", "false");
     };
-    const render = () => {
-      shown = searchTools(input.value).slice(0, 8);
+    const say = (text: string) => Object.assign(document.createElement("li"), { className: "px-3 py-2.5 text-sm text-muted", textContent: text });
+    const open = () => {
+      list.classList.remove("hidden");
+      input.setAttribute("aria-expanded", "true");
+    };
+    const render = async () => {
+      const run = ++runs;
+      let tools: MenuTool[];
+      try {
+        tools = (await loadMenu()).tools;
+      } catch {
+        if (run !== runs) return;
+        shown = [];
+        const a = Object.assign(document.createElement("a"), { href: "/", className: "font-bold underline", textContent: "See every tool on the home page" });
+        const li = say("The list of tools didn't load. ");
+        li.append(a);
+        list.replaceChildren(li);
+        return open();
+      }
+      // Typed again or closed while the list was loading.
+      if (run !== runs) return;
+      shown = tools.filter((t) => matches(t, input.value)).sort((a, b) => a.rank - b.rank).slice(0, 8);
       active = 0;
       list.replaceChildren(
         ...(shown.length
@@ -54,26 +76,21 @@ const { id = "tool-search" } = Astro.props;
               li.setAttribute("role", "option");
               li.id = `${input.id}-opt-${i}`;
               const a = document.createElement("a");
-              a.href = toolUrl(t.slug);
+              a.href = t.path;
               a.className = "flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-hover";
-              const tile = document.createElement("span");
-              tile.className = "tile size-7 font-mono text-[10px] font-bold !rounded-lg !border-2 !shadow-none";
-              tile.style.background = fillFor(t.hue);
-              tile.textContent = t.glyph;
               const text = document.createElement("span");
               text.className = "min-w-0";
               text.innerHTML = `<span class="block text-sm font-bold"></span><span class="block truncate text-xs text-subtle"></span>`;
               text.children[0]!.textContent = t.name;
               text.children[1]!.textContent = t.category;
-              a.append(tile, text);
+              a.append(icon(t), text);
               li.append(a);
               return li;
             })
-          : [Object.assign(document.createElement("li"), { className: "px-3 py-2.5 text-sm text-muted", textContent: "No tool matches that yet." })]),
+          : [say("No tool matches that yet.")]),
       );
       highlight();
-      list.classList.remove("hidden");
-      input.setAttribute("aria-expanded", "true");
+      open();
     };
     const highlight = () => {
       list.querySelectorAll("a").forEach((a, i) => a.classList.toggle("bg-hover", i === active));
@@ -90,7 +107,7 @@ const { id = "tool-search" } = Astro.props;
         highlight();
       } else if (e.key === "Enter" && shown[active]) {
         e.preventDefault();
-        location.href = toolUrl(shown[active]!.slug);
+        location.href = shown[active]!.path;
       } else if (e.key === "Escape") {
         close();
         input.blur();

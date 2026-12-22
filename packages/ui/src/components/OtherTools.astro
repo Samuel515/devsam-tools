@@ -1,16 +1,14 @@
 ---
 // Six nearby tools: same category first, then the tool's related list.
 import ToolIcon from "./ToolIcon.astro";
-import { getTool, toolsIn, toolUrl, type ToolSlug } from "../tools";
+import { getTool, nearby, toolUrl, type ToolSlug } from "../tools";
 
 interface Props {
   slug: ToolSlug;
 }
 const { slug } = Astro.props;
 const tool = getTool(slug);
-const picks = [...toolsIn(tool.category), ...tool.related.map(getTool)]
-  .filter((t, i, all) => t.slug !== slug && all.findIndex((x) => x.slug === t.slug) === i)
-  .slice(0, 6);
+const picks = nearby(slug);
 const name = tool.category === "PDF" ? "PDF" : tool.category.toLowerCase();
 ---
 

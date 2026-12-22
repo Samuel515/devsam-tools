@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readdirSync, readFileSync } from "node:fs";
-import { categories, popularOrder, searchTools, tools, toolsForFile, toolsIn } from "../src/tools.ts";
+import { popularOrder, searchTools, toolsForFile } from "../src/finder.ts";
+import { categories, tools, toolsIn } from "../src/tools.ts";
 import { fills, fillFor } from "../src/palette.ts";
 import { articleLinks, guidesFor } from "../src/articles.ts";
 
