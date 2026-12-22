@@ -26,12 +26,17 @@ export type ToolSlug =
   | "certificate"
   | "letterhead"
   | "watermark"
-  | "blur";
+  | "blur"
+  | "vcompress"
+  | "vtrim"
+  | "vmp3"
+  | "vgif"
+  | "vframe";
 
-export type Category = "Image" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
+export type Category = "Image" | "Video" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
 /** Sidebar order. */
-export const categories: Category[] = ["Image", "PDF", "Work", "Text", "Developer", "Security", "Money"];
+export const categories: Category[] = ["Image", "Video", "PDF", "Work", "Text", "Developer", "Security", "Money"];
 
 export type Tool = {
   slug: ToolSlug;
@@ -380,6 +385,71 @@ export const tools: Tool[] = [
     accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
     keywords: ["blur face","pixelate","censor photo","hide number plate","redact image"],
   },
+  {
+    slug: "vcompress",
+    name: "Video Compressor",
+    short: "Compress video",
+    tagline: "Make a video small enough to send, at the size you choose.",
+    hue: 25,
+    glyph: "VC",
+    path: "video-compressor",
+    related: ["vtrim", "vgif", "compress"],
+    category: "Video",
+    accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
+    keywords: ["compress video","reduce video size","shrink video","video for whatsapp","video for email","make video smaller"],
+  },
+  {
+    slug: "vtrim",
+    name: "Video Trimmer",
+    short: "Trim video",
+    tagline: "Keep the part of a video you want, or cut a part out.",
+    hue: 220,
+    glyph: "VT",
+    path: "video-trimmer",
+    related: ["vcompress", "vmp3", "vgif"],
+    category: "Video",
+    accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
+    keywords: ["trim video","cut video","video cutter","remove part of video","shorten video"],
+  },
+  {
+    slug: "vmp3",
+    name: "Video to MP3",
+    short: "Video to MP3",
+    tagline: "Save the sound from a video as an MP3 file.",
+    hue: 165,
+    glyph: "M3",
+    path: "video-to-mp3",
+    related: ["vtrim", "vcompress", "vframe"],
+    category: "Video",
+    accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
+    keywords: ["convert mp4 to mp3","extract audio","audio from video","video to audio","convert mov to mp3"],
+  },
+  {
+    slug: "vgif",
+    name: "Video to GIF",
+    short: "Video to GIF",
+    tagline: "Turn a short part of a video into a GIF.",
+    hue: 300,
+    glyph: "GF",
+    path: "video-to-gif",
+    related: ["vtrim", "vframe", "vcompress"],
+    category: "Video",
+    accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
+    keywords: ["convert mp4 to gif","gif maker","make a gif","animated gif","video clip to gif"],
+  },
+  {
+    slug: "vframe",
+    name: "Video Frame Grabber",
+    short: "Video frames",
+    tagline: "Save a moment from a video as a full-size picture.",
+    hue: 95,
+    glyph: "FR",
+    path: "video-frame-grabber",
+    related: ["vgif", "vtrim", "image"],
+    category: "Video",
+    accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
+    keywords: ["video to image","video to jpg","screenshot from video","extract frames","video to photo"],
+  },
 ];
 
 export const getTool = (slug: ToolSlug): Tool => {
@@ -412,7 +482,7 @@ export function searchTools(query: string): Tool[] {
 /** Tools that can open a file, judged by its extension, or its MIME type when there is none. */
 export function toolsForFile(name: string, mime: string): Tool[] {
   const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime === "application/pdf" ? ["pdf"] : [];
+  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime.startsWith("video/") ? ["mp4"] : mime === "application/pdf" ? ["pdf"] : [];
   const fits = byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
   // A tool with a job that starts with this type ("heic to jpg") goes first.
   const named = (t: Tool) => t.keywords.some((w) => kinds.some((k) => w.startsWith(k + " ")));

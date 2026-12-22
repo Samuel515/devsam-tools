@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import GifMaker from "../components/GifMaker";
+---
+
+<ToolLayout
+  slug="vgif"
+  title="Video to GIF Maker, Free with No Watermark"
+  description="Turn part of an MP4, MOV or WebM video into an animated GIF. Choose the length, width and frame rate. No watermark, and nothing is uploaded."
+>
+  <ToolHero
+    title="Turn a video into a GIF"
+    intro="Pick a few seconds, choose a width, and get a GIF that plays anywhere pictures do."
+    chips={["Video never uploaded","No watermark","Up to 640 pixels or the video's width"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <GifMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Small GIFs work best",
+      "paragraphs": [
+        "GIF is an old format, and long or wide ones get very large."
+      ],
+      "list": [
+        {
+          "title": "Shorter:",
+          "body": "two or three seconds is enough for most."
+        },
+        {
+          "title": "Narrower:",
+          "body": "320 pixels is fine for chat."
+        },
+        {
+          "title": "Fewer frames:",
+          "body": "10 a second looks natural."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="vgif"
+    howToTitle="How to make a GIF from a video"
+    steps={[
+      {
+        "title": "Add a video",
+        "body": "Open it from your phone or computer."
+      },
+      {
+        "title": "Choose the part",
+        "body": "Drag the handles around a few seconds."
+      },
+      {
+        "title": "Download",
+        "body": "Check how it looks and its size, then save it."
+      }
+    ]}
+    features={[
+      {
+        "title": "Choose the exact part",
+        "body": "Drag, type a time, or mark the moment on screen."
+      },
+      {
+        "title": "Good colours",
+        "body": "Each frame gets its own best set of 256 colours."
+      },
+      {
+        "title": "The right speed",
+        "body": "Only frame rates that a GIF can play exactly are offered."
+      },
+      {
+        "title": "Real file size",
+        "body": "See it before you download, then adjust and try again."
+      },
+      {
+        "title": "Loops by itself",
+        "body": "The GIF repeats until you scroll away."
+      },
+      {
+        "title": "No watermark",
+        "body": "What you see is what you get."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "How long can the GIF be?",
+        "a": "Up to 600 frames, which is one minute at 10 frames a second. Shorter is nearly always better."
+      },
+      {
+        "q": "Why is the GIF bigger than my video?",
+        "a": "A GIF stores whole pictures, while a video mostly stores what changed. Make it shorter or narrower."
+      },
+      {
+        "q": "Does it have sound?",
+        "a": "No. The GIF format can't hold sound."
+      },
+      {
+        "q": "Can I add text?",
+        "a": "Not here."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. The GIF is made in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

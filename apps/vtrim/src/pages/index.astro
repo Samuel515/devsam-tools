@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Trimmer from "../components/Trimmer";
+---
+
+<ToolLayout
+  slug="vtrim"
+  title="Trim or Cut a Video Online, No Watermark"
+  description="Cut the start and end off a video, or remove a part from the middle. Free, with no watermark, and your video never leaves your device."
+>
+  <ToolHero
+    title="Trim or cut a video"
+    intro="Keep the part you want, or cut a part out of the middle. No watermark and no upload."
+    chips={["Video never uploaded","No watermark","Exact to a tenth of a second"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Trimmer client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Two ways to cut",
+      "paragraphs": [
+        "Drag the handles on the strip of pictures, then say what should happen to the part you chose."
+      ],
+      "list": [
+        {
+          "title": "Keep it:",
+          "body": "for cutting off a slow start or a long end."
+        },
+        {
+          "title": "Cut it out:",
+          "body": "for removing a mistake from the middle. The two sides are joined."
+        },
+        {
+          "title": "Something private?",
+          "body": "Use a Clean cut, so nothing from outside your part stays in the file."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="vtrim"
+    howToTitle="How to trim a video"
+    steps={[
+      {
+        "title": "Add a video",
+        "body": "Open it from your phone or computer."
+      },
+      {
+        "title": "Choose the part",
+        "body": "Drag the handles, or type exact times."
+      },
+      {
+        "title": "Download",
+        "body": "Watch the result, then save it as an MP4."
+      }
+    ]}
+    features={[
+      {
+        "title": "See where you're cutting",
+        "body": "A strip of pictures shows the whole video at a glance."
+      },
+      {
+        "title": "Cut from the middle",
+        "body": "Remove a section and the rest is joined for you."
+      },
+      {
+        "title": "Quick cuts",
+        "body": "Many videos can be trimmed in seconds with no loss of quality."
+      },
+      {
+        "title": "Clean cuts",
+        "body": "Or make a new file that holds only your part."
+      },
+      {
+        "title": "Works with a keyboard",
+        "body": "Move the handles with the arrow keys, or type the times."
+      },
+      {
+        "title": "Location removed",
+        "body": "Hidden tags from the original aren't copied."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does it add a watermark?",
+        "a": "No."
+      },
+      {
+        "q": "Will I lose quality?",
+        "a": "Not with a Quick cut, which copies the video as it is. A Clean cut saves it again at high quality, and the difference is hard to see."
+      },
+      {
+        "q": "Can I join two different videos?",
+        "a": "No. It works on one video at a time."
+      },
+      {
+        "q": "Can I remove several parts?",
+        "a": "Yes, one after another. Download the result, add it again and cut the next part."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. The cutting happens in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

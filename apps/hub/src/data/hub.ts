@@ -183,6 +183,41 @@ const listings: [ToolSlug, Listing][] = [
         "Photo Blur hides faces, number plates and private details in a photo with a strong blur, large pixels or a solid colour. The photo never leaves your device.",
     },
   ],
+  [
+    "vcompress",
+    {
+      description:
+        "Video Compressor makes a video small enough for WhatsApp, email or an upload form. Choose a size in MB or a quality level, and it does the rest on your device without uploading the video.",
+    },
+  ],
+  [
+    "vtrim",
+    {
+      description:
+        "Video Trimmer cuts the start and end off a video, or removes a section from the middle. Pick the part on a strip of pictures or type exact times. There's no watermark and nothing is uploaded.",
+    },
+  ],
+  [
+    "vmp3",
+    {
+      description:
+        "Video to MP3 takes the sound out of a video and saves it as an MP3. Keep all of it or only the part you need, at the quality you choose. The video stays on your device.",
+    },
+  ],
+  [
+    "vgif",
+    {
+      description:
+        "Video to GIF turns a few seconds of a video into an animated GIF. Choose the part, the width and how smooth it is, and see the real file size before you download it.",
+    },
+  ],
+  [
+    "vframe",
+    {
+      description:
+        "Video Frame Grabber saves any moment of a video as a picture at the video's full size. Step through it frame by frame, or save one picture every few seconds in a ZIP.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;
