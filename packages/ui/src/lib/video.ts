@@ -38,6 +38,8 @@ export type Media = {
   duration: number;
   video: InputVideoTrack | null;
   audio: InputAudioTrack | null;
+  /** There is sound, but in a format this browser can't read, so new files can't include it. */
+  lostSound: boolean;
   /** Upright size, after the phone's rotation is applied. 0 without video. */
   width: number;
   height: number;
@@ -60,8 +62,11 @@ export async function openMedia(file: File, { needVideo = true } = {}): Promise<
     if (!video && !audio) throw new Error("This file has no video or sound in it.");
     if (needVideo && video && !(await video.canDecode())) {
       // Usually HEVC from an iPhone on a computer without HEVC support.
-      const codec = video.codec === "hevc" ? "HEVC (H.265), which iPhones use by default," : `${video.codec ?? "an unknown format"}`;
-      throw new Error(`The video is in ${codec} and this browser can't read it. Try Safari or Edge, or set your iPhone camera to Most Compatible.`);
+      throw new Error(
+        video.codec === "hevc"
+          ? "The video is in HEVC (H.265), which iPhones use by default, and this browser can't read it. Try Safari or Edge, or set your iPhone camera to Most Compatible."
+          : "This browser can't read the picture in this video. Try another browser, such as Chrome, Edge or Safari.",
+      );
     }
     if (!needVideo && audio && !(await audio.canDecode())) throw new Error("This browser can't read the sound in this file.");
     const duration = await input.computeDuration();
@@ -69,7 +74,8 @@ export async function openMedia(file: File, { needVideo = true } = {}): Promise<
     const size = video ? sizeOf(video) : { width: 0, height: 0 };
     const rate = video ? (await video.computePacketStats(120)).averagePacketRate : 0;
     const fps = Number.isFinite(rate) && rate > 1 ? Math.min(120, rate) : 30;
-    return { file, input, duration, video, audio: audio && (await audio.canDecode()) ? audio : null, ...size, fps, bitrate: (file.size * 8) / duration };
+    const hears = !!audio && (await audio.canDecode());
+    return { file, input, duration, video, audio: hears ? audio : null, lostSound: !!audio && !hears, ...size, fps, bitrate: (file.size * 8) / duration };
   } catch (e) {
     input.dispose();
     throw e instanceof Error && !/^[A-Z][a-z]+Error$/.test(e.name) ? e : new Error("This file couldn't be opened. It may be damaged, or in a format this browser can't read.");
@@ -263,8 +269,9 @@ export async function cut(m: Media, o: CutOptions): Promise<Blob> {
   const start = Math.max(0, Math.min(o.start, o.end));
   const end = Math.min(m.duration, Math.max(o.start, o.end));
   if (end - start < 0.05) throw new Error("Choose a part that's longer than that.");
-  const audio = m.audio ? { codec: await audioCodec() } : { discard: true };
   const fast = !!o.fast && canCopy(m);
+  // A quick cut leaves AAC sound alone, even in a browser that couldn't make AAC itself.
+  const audio = m.audio ? { codec: fast && m.audio.codec === "aac" ? ("aac" as const) : await audioCodec() } : { discard: true };
   if (o.mode === "keep")
     return run(
       {
@@ -417,7 +424,7 @@ export const MAX_GIF_FRAMES = 600;
 
 export type GifOptions = Job & { start: number; end: number; fps: number; width: number };
 
-export const gifFrames = (o: { start: number; end: number; fps: number }) => Math.max(1, Math.ceil((o.end - o.start) * o.fps));
+export const gifFrames = (o: { start: number; end: number; fps: number }) => Math.max(1, Math.ceil((o.end - o.start) * o.fps - 1e-6));
 
 export async function toGif(m: Media, o: GifOptions): Promise<Blob> {
   if (!m.video) throw new Error("This file has no video in it.");

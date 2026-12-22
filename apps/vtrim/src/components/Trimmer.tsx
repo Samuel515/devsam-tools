@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Segmented } from "@devsam/ui/react/ui";
-import { JobButton, Player, RangePicker, ResultCard, useBlobUrl, useJob, useVideo, VideoDrop, VideoInfo, type Range } from "@devsam/ui/react/video";
+import { JobButton, Player, RangePicker, ResultCard, SoundNotice, useBlobUrl, useJob, useVideo, VideoDrop, VideoInfo, type Range } from "@devsam/ui/react/video";
 import { baseName, downloadBlob, formatBytes } from "@devsam/ui/lib/files";
 import { canCopy, cut, formatTime } from "@devsam/ui/lib/video";
 
@@ -41,6 +41,7 @@ export default function Trimmer() {
   return (
     <div className="space-y-5">
       <VideoInfo media={media} onClose={video.close} disabled={job.busy} />
+      <SoundNotice media={media} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0">
           <Player media={media} url={video.url} time={time} onTime={setTime} videoRef={player} />

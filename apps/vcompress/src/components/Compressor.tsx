@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Segmented } from "@devsam/ui/react/ui";
 import { Field, Select } from "@devsam/ui/react/form";
-import { JobButton, Player, ResultCard, useBlobUrl, useJob, useVideo, VideoDrop, VideoInfo } from "@devsam/ui/react/video";
-import { baseName, downloadBlob, formatBytes, pctChange } from "@devsam/ui/lib/files";
+import { JobButton, Player, ResultCard, SoundNotice, useBlobUrl, useJob, useVideo, VideoDrop, VideoInfo } from "@devsam/ui/react/video";
+import { baseName, downloadBlob, pctChange } from "@devsam/ui/lib/files";
 import { compress, RESOLUTIONS, type Compressed, type QualityLevel } from "@devsam/ui/lib/video";
 
 const MB = 1_000_000;
+/** Limits are given in MB of a million bytes, so every size here is too. */
+const inMB = (bytes: number) => (bytes < MB ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${(bytes / MB).toFixed(1)} MB`);
 /** Limits people run into, in MB. Checked in December 2026. */
 const SIZES = [
   { mb: 10, label: "10 MB" },
@@ -59,7 +61,8 @@ export default function Compressor() {
 
   return (
     <div className="space-y-5">
-      <VideoInfo media={media} onClose={video.close} disabled={job.busy} />
+      <VideoInfo media={media} onClose={video.close} disabled={job.busy} size={inMB} />
+      <SoundNotice media={media} />
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0">
           <Player media={media} url={video.url} time={time} onTime={setTime} videoRef={player} />
@@ -73,7 +76,7 @@ export default function Compressor() {
             {goal === "size" ? (
               <>
                 {sizes.length > 0 && <Select label="Largest size" value={size} onChange={setSize} options={[...sizes.map((s) => ({ value: String(s.mb), label: s.label })), { value: "other", label: "Another size" }]} />}
-                {size === "other" && <Field label="Size in MB" value={other} onChange={setOther} inputMode="decimal" hint={`Your video is ${mb.toFixed(1)} MB.`} />}
+                {size === "other" && <Field label="Size in MB" value={other} onChange={setOther} inputMode="decimal" hint={`Your video is ${inMB(media.file.size)}.`} />}
               </>
             ) : (
               <div>
@@ -102,7 +105,7 @@ export default function Compressor() {
       {r &&
         (r.smaller ? (
           <ResultCard
-            title={r.fits ? `Done: ${formatBytes(media.file.size)} is now ${formatBytes(r.blob.size)} (${pctChange(media.file.size, r.blob.size)}%)` : `This is as small as it gets: ${formatBytes(r.blob.size)}`}
+            title={r.fits ? `Done: ${inMB(media.file.size)} is now ${inMB(r.blob.size)} (${pctChange(media.file.size, r.blob.size)}%)` : `This is as small as it gets: ${inMB(r.blob.size)}`}
             label="Download video"
             onDownload={() => downloadBlob(r.blob, `${baseName(media.file.name)}-small.mp4`)}
           >

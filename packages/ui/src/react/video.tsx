@@ -69,8 +69,8 @@ export function VideoDrop({ video, makes }: { video: VideoFile; makes: "video" |
 }
 
 /** File name, length and size, with a way to pick another video. */
-export function VideoInfo({ media, onClose, disabled }: { media: Media; onClose: () => void; disabled?: boolean }) {
-  const facts = [formatTime(media.duration, 0), media.width ? `${media.width} × ${media.height}` : "", formatBytes(media.file.size)].filter(Boolean);
+export function VideoInfo({ media, onClose, disabled, size = formatBytes }: { media: Media; onClose: () => void; disabled?: boolean; size?: (bytes: number) => string }) {
+  const facts = [formatTime(media.duration, 0), media.width ? `${media.width} × ${media.height}` : "", size(media.file.size)].filter(Boolean);
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="min-w-0">
@@ -81,6 +81,16 @@ export function VideoInfo({ media, onClose, disabled }: { media: Media; onClose:
         Another video
       </button>
     </div>
+  );
+}
+
+/** Said before the work starts, so nobody finds out from a silent result. */
+export function SoundNotice({ media }: { media: Media }) {
+  if (!media.lostSound) return null;
+  return (
+    <p className="card p-3 text-sm font-semibold" role="alert">
+      This browser can't read the sound in this video, so the new video will be silent. Another browser may be able to.
+    </p>
   );
 }
 

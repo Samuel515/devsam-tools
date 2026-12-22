@@ -1,7 +1,7 @@
 // Run with: npm test -w packages/ui. The parts that need a browser's video decoder aren't covered here.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bitrateFor, fitShortSide, formatTime, gifFrames, parseTime, shiftAfterRemoving, shortSideFor, timesEvery } from "../src/lib/video.ts";
+import { bitrateFor, fitShortSide, formatTime, GIF_RATES, gifFrames, MAX_GIF_FRAMES, parseTime, shiftAfterRemoving, shortSideFor, timesEvery } from "../src/lib/video.ts";
 
 test("times read back the way they're shown", () => {
   assert.equal(formatTime(5.3), "0:05.3");
@@ -49,4 +49,8 @@ test("evenly spaced times stop before the end and at the limit", () => {
   assert.deepEqual(timesEvery(0, 1, 0.25, 10), [0, 0.25, 0.5, 0.75]);
   assert.equal(timesEvery(0, 100, 0.1, 50).length, 50);
   assert.equal(timesEvery(1, 3, 0.1, 600).length, gifFrames({ start: 1, end: 3, fps: 10 }));
+});
+
+test("the longest GIF allowed is allowed wherever it starts", () => {
+  for (const fps of GIF_RATES) for (let start = 0; start < 100; start += 0.1) assert.equal(gifFrames({ start, end: start + MAX_GIF_FRAMES / fps, fps }), MAX_GIF_FRAMES, `${fps} from ${start}`);
 });
