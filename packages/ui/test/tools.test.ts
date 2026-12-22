@@ -38,7 +38,9 @@ test("dropped files are matched to the tools that open them", () => {
   assert.ok(slugs(toolsForFile("notes.md", "")).includes("md"));
   assert.equal(toolsForFile("clip.MOV", "")[0]?.slug, "vcompress");
   assert.equal(slugs(toolsForFile("clip", "video/mp4")).length, 5);
-  assert.deepEqual(toolsForFile("song.mp3", "audio/mpeg"), []);
+  assert.deepEqual(slugs(toolsForFile("song.mp3", "audio/mpeg")), ["atrim"]);
+  assert.deepEqual(slugs(toolsForFile("recording", "audio/wav")), ["atrim"]);
+  assert.deepEqual(toolsForFile("model.stl", ""), []);
 });
 
 test("each hue maps to the nearest palette fill", () => {

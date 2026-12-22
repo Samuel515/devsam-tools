@@ -268,8 +268,9 @@ input[type="color"] {
   border: 2.5px solid var(--ink); background: var(--bg-elev); cursor: pointer;
 }
 
-/* Two sliders on one track, for choosing a part of a video. Only the handles take clicks. */
-.range-pair { position: relative; height: 3.5rem; }
+/* Two sliders on one track, for choosing a part of a video or sound. Only the handles take clicks. */
+.range-pair { --tall: 3.5rem; position: relative; height: var(--tall); }
+.range-pair-sound { --tall: 6.5rem; }
 .range-pair input[type="range"] {
   position: absolute;
   inset: 0;
@@ -284,7 +285,7 @@ input[type="color"] {
   appearance: none;
   pointer-events: auto;
   width: 1.25rem;
-  height: 4rem;
+  height: calc(var(--tall) + 0.5rem);
   border: 2.5px solid var(--ink);
   border-radius: 0.5rem;
   background: var(--yellow);
@@ -294,7 +295,7 @@ input[type="color"] {
   box-sizing: border-box;
   pointer-events: auto;
   width: 1.25rem;
-  height: 4rem;
+  height: calc(var(--tall) + 0.5rem);
   border: 2.5px solid var(--ink);
   border-radius: 0.5rem;
   background: var(--yellow);

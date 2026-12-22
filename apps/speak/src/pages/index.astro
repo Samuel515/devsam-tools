@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Reader from "../components/Reader";
+---
+
+<ToolLayout
+  slug="speak"
+  title="Text to Speech: Read Text Aloud Free"
+  description="Paste text and have it read aloud. Choose the voice and speed, and start from any sentence. Works in your browser with your device's own voices."
+>
+  <ToolHero
+    title="Have text read aloud"
+    intro="Paste your notes or a draft, choose a voice and listen."
+    chips={["Uses your device's voices","Start from any sentence","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Reader client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Good uses for it",
+      "paragraphs": [
+        "Hearing text is different from reading it."
+      ],
+      "list": [
+        {
+          "title": "Checking your writing:",
+          "body": "missing words and clumsy sentences are easy to hear."
+        },
+        {
+          "title": "Studying:",
+          "body": "listen to your notes while you walk or cook."
+        },
+        {
+          "title": "Resting your eyes:",
+          "body": "let the page read a long article to you."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="speak"
+    howToTitle="How to have text read aloud"
+    steps={[
+      {
+        "title": "Add your text",
+        "body": "Paste it, type it or open a TXT file."
+      },
+      {
+        "title": "Choose a voice",
+        "body": "And how fast it should read."
+      },
+      {
+        "title": "Press Read aloud",
+        "body": "The sentence being read is highlighted."
+      }
+    ]}
+    features={[
+      {
+        "title": "Follow along",
+        "body": "The current sentence is highlighted as it's read."
+      },
+      {
+        "title": "Jump around",
+        "body": "Press any sentence to read from there."
+      },
+      {
+        "title": "Nine speeds",
+        "body": "From 0.6 to 2 times the normal speed."
+      },
+      {
+        "title": "Many languages",
+        "body": "Uses every voice your browser and device have."
+      },
+      {
+        "title": "Online voices are marked",
+        "body": "You can see which voices send text away, and none is chosen for you."
+      },
+      {
+        "title": "Remembers your text",
+        "body": "Your text, voice and speed are still there next time, on this device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I download the speech as an MP3?",
+        "a": "No. Browsers can play their built-in voices, but they don't let a page save them."
+      },
+      {
+        "q": "Why do the voices sound robotic?",
+        "a": "They come from your device. Many devices let you download better ones in their settings for speech or accessibility."
+      },
+      {
+        "q": "Is my text sent anywhere?",
+        "a": "Not with voices on your device. Voices marked as online send the text to the company that runs them."
+      },
+      {
+        "q": "Why is a language missing?",
+        "a": "Your device has no voice for it. Add one in its language or speech settings, then reload the page."
+      },
+      {
+        "q": "Can it read a PDF or a web page?",
+        "a": "Copy the text and paste it here."
+      }
+    ]}
+  />
+</ToolLayout>

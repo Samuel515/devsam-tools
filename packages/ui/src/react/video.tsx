@@ -181,10 +181,11 @@ export function TimeField({ label, value, max, digits = 1, onChange }: { label: 
 const SHOTS = 10;
 const GAP = 0.1;
 
+type RangeProps = { value: Range; onChange: (r: Range) => void; time: number; onSeek: (t: number) => void; removing?: boolean; longest?: number };
+
 /** Two handles over a strip of pictures, with boxes to type exact times. */
-export function RangePicker({ media, value, onChange, time, onSeek, removing, longest = Infinity }: { media: Media; value: Range; onChange: (r: Range) => void; time: number; onSeek: (t: number) => void; removing?: boolean; longest?: number }) {
+export function RangePicker({ media, ...rest }: RangeProps & { media: Media }) {
   const [shots, setShots] = useState<string[]>([]);
-  const max = media.duration;
   useEffect(() => {
     let gone = false;
     const made: string[] = [];
@@ -203,7 +204,17 @@ export function RangePicker({ media, value, onChange, time, onSeek, removing, lo
       made.forEach((s) => URL.revokeObjectURL(s));
     };
   }, [media]);
+  return (
+    <RangeSlider max={media.duration} moment="on screen" {...rest}>
+      {shots.map((s) => (
+        <img key={s} src={s} alt="" className="h-full min-w-0 flex-1 object-cover" />
+      ))}
+    </RangeSlider>
+  );
+}
 
+/** Two handles on one track. The children are drawn behind them. */
+export function RangeSlider({ max, value, onChange, time, onSeek, removing, longest = Infinity, digits = 1, moment, className = "", children }: RangeProps & { max: number; className?: string; digits?: 1 | 2; /** Where "Start here" takes the time from, e.g. "on screen". */ moment: string; children: ReactNode }) {
   const setStart = (t: number) => {
     const start = Math.max(0, Math.min(t, max - GAP));
     const end = Math.min(max, start + longest, Math.max(value.end, start + GAP));
@@ -218,14 +229,13 @@ export function RangePicker({ media, value, onChange, time, onSeek, removing, lo
   };
   const pct = (t: number) => `${(t / max) * 100}%`;
   const dim = "absolute inset-y-0 bg-[#111]/65";
+  const step = 1 / 10 ** digits;
   return (
     <div className="space-y-4">
       <div className="px-2.5 py-1">
-        <div className="range-pair">
+        <div className={`range-pair ${className}`}>
           <div className="absolute inset-0 flex overflow-hidden rounded-lg border-2 border-ink bg-sunken" aria-hidden="true">
-            {shots.map((s) => (
-              <img key={s} src={s} alt="" className="h-full min-w-0 flex-1 object-cover" />
-            ))}
+            {children}
             {removing ? (
               <div className={dim} style={{ left: pct(value.start), width: pct(value.end - value.start) }} />
             ) : (
@@ -236,13 +246,13 @@ export function RangePicker({ media, value, onChange, time, onSeek, removing, lo
             )}
             <div className="absolute inset-y-0 w-0.5 bg-white outline outline-[#111]" style={{ left: pct(Math.min(time, max)) }} />
           </div>
-          <input type="range" min={0} max={max} step={0.1} value={value.start} aria-label="Start" aria-valuetext={formatTime(value.start)} onChange={(e) => setStart(Number(e.target.value))} style={{ zIndex: value.start > max / 2 ? 2 : 1 }} />
-          <input type="range" min={0} max={max} step={0.1} value={value.end} aria-label="End" aria-valuetext={formatTime(value.end)} onChange={(e) => setEnd(Number(e.target.value))} style={{ zIndex: 1 }} />
+          <input type="range" min={0} max={max} step={step} value={value.start} aria-label="Start" aria-valuetext={formatTime(value.start)} onChange={(e) => setStart(Number(e.target.value))} style={{ zIndex: value.start > max / 2 ? 2 : 1 }} />
+          <input type="range" min={0} max={max} step={step} value={value.end} aria-label="End" aria-valuetext={formatTime(value.end)} onChange={(e) => setEnd(Number(e.target.value))} style={{ zIndex: 1 }} />
         </div>
       </div>
       <div className="flex gap-3">
-        <TimeField label="Start" value={value.start} max={max} onChange={setStart} />
-        <TimeField label="End" value={value.end} max={max} onChange={setEnd} />
+        <TimeField label="Start" value={value.start} max={max} digits={digits} onChange={setStart} />
+        <TimeField label="End" value={value.end} max={max} digits={digits} onChange={setEnd} />
       </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-sm" onClick={() => setStart(time)}>
@@ -251,7 +261,7 @@ export function RangePicker({ media, value, onChange, time, onSeek, removing, lo
         <button type="button" className="btn btn-sm" onClick={() => setEnd(time)}>
           End here
         </button>
-        <span className="self-center text-xs text-subtle">uses the moment on screen, {formatTime(time)}</span>
+        <span className="self-center text-xs text-subtle">uses the moment {moment}, {formatTime(time, digits)}</span>
       </div>
     </div>
   );

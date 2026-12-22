@@ -338,14 +338,14 @@ export async function cut(m: Media, o: CutOptions): Promise<Blob> {
 
 let mp3Ready: Promise<void> | null = null;
 /** Most browsers can't make MP3s, so a small encoder is fetched the first time it's needed. */
-const loadMp3 = () =>
+export const loadMp3 = () =>
   (mp3Ready ??= (async () => {
     if (await canEncodeAudio("mp3")) return;
     const { registerMp3Encoder } = await import("@mediabunny/mp3-encoder");
     registerMp3Encoder();
-  })().catch((e) => {
+  })().catch(() => {
     mp3Ready = null;
-    throw e;
+    throw new Error("The MP3 maker couldn't be downloaded. Check your connection and try again.");
   }));
 
 export const MP3_BITRATES = [128, 192, 256, 320] as const;
@@ -354,11 +354,7 @@ export type Mp3Options = Job & { kbps: number; start?: number; end?: number };
 
 export async function toMp3(m: Media, o: Mp3Options): Promise<Blob> {
   if (!m.audio) throw new Error("This video has no sound.");
-  try {
-    await loadMp3();
-  } catch {
-    throw new Error("The MP3 maker couldn't be downloaded. Check your connection and try again.");
-  }
+  await loadMp3();
   const trim = o.start !== undefined || o.end !== undefined ? { start: o.start, end: o.end } : undefined;
   return run(
     { input: m.input, tracks: "primary", trim, video: { discard: true }, audio: { codec: "mp3", quality: new Quality({ bitrate: o.kbps * 1000 }), forceTranscode: true }, tags: {} },
@@ -467,22 +463,4 @@ export async function* filmstrip(m: Media, count: number, height: number): Async
   for await (const w of sink.canvasesAtTimestamps(times)) if (w) yield URL.createObjectURL(await toBlob(w.canvas, "image/jpeg"));
 }
 
-// ---- Times ----
-
-/** 65.3 -> "1:05.3" */
-export function formatTime(seconds: number, digits: 0 | 1 | 2 = 1) {
-  const unit = 10 ** digits;
-  const all = Math.round(Math.max(0, seconds) * unit);
-  const whole = Math.floor(all / unit);
-  const h = Math.floor(whole / 3600);
-  const min = Math.floor(whole / 60) % 60;
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${h ? `${h}:${two(min)}` : min}:${two(whole % 60)}${digits ? `.${String(all % unit).padStart(digits, "0")}` : ""}`;
-}
-
-/** "1:05.3", "65.3" or "1:02:03" in seconds, or null when it isn't a time. */
-export function parseTime(text: string): number | null {
-  const parts = text.trim().replace(",", ".").split(":");
-  if (parts.length > 3 || !parts.every((p, i) => (i === parts.length - 1 ? /^\d+(\.\d*)?$|^\.\d+$/ : /^\d+$/).test(p))) return null;
-  return parts.reduce((sum, p) => sum * 60 + Number(p), 0);
-}
+export { formatTime, parseTime } from "./time.ts";
