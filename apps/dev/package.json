@@ -6,9 +6,11 @@
     "dev": "astro dev",
     "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test \"test/*.test.ts\""
   },
   "dependencies": {
-    "@devsam/ui": "*"
+    "@devsam/ui": "*",
+    "hash-wasm": "^4.13.0"
   }
 }

@@ -1,6 +1,6 @@
 import type { Guide } from "./types";
 
-// Checked against apps/image/src/components/ImageConverter.tsx and packages/ui/src/lib/image.ts.
+// Checked against apps/image/src/components, apps/image/src/lib/favicon.ts and packages/ui/src/lib/image.ts.
 export const guide: Guide = {
   intro:
     "Image Converter changes images between the common formats in your browser. This guide explains which format to pick, what happens in the most common conversions, and how to fix the usual problems.",
@@ -24,7 +24,7 @@ export const guide: Guide = {
         { title: "WebP to PNG or JPG", body: "Images saved from websites are often WebP, which some older editors and print services won't open. Choose PNG if the image has transparency or text, or JPG if it's a photo and you want a smaller file." },
         { title: "PNG to JPG", body: "This is the quickest way to shrink a large screenshot or photo for email. Transparent areas become the background colour you pick, white by default, so check the preview if your image has a transparent background." },
         { title: "JPG or PNG to WebP or AVIF", body: "Use this before putting images on a website. Smaller images make pages load faster, especially on mobile data." },
-        { title: "PNG to ICO", body: "Start from a square image of at least 256 × 256 pixels for the sharpest icon. Keep the 16, 32 and 48 sizes selected for favicons, and add 256 for Windows desktop icons." },
+        { title: "PNG to ICO", body: "Start from a square image of at least 256 × 256 pixels, and add the 256 size for Windows desktop icons. For a website, use the favicon generator described below." },
       ],
     },
     {
@@ -37,11 +37,17 @@ export const guide: Guide = {
       ],
     },
     {
+      heading: "Icons for a website",
+      paragraphs: [
+        "The [Favicon Generator](/image-converter/favicon-generator/) makes every icon a website needs from one logo. Add the logo, check it in the browser tab and on the phone screens, and download the ZIP. Put the files in your website's main folder and paste the tags between `<head>` and `</head>` on every page.",
+        "At 16 pixels, words disappear. Use only the symbol from your logo, or one letter. An SVG stays sharp at every size, and the ZIP then includes an SVG icon too. If you still see the old icon afterwards, your browser has saved it: open the site in a private window to check.",
+      ],
+    },
+    {
       heading: "Getting the best quality",
       list: [
         { title: "Leave quality at 90% unless you have a reason to change it", body: "For almost all photos, 90% is impossible to tell apart from the original. Going to 100% makes files much larger for no visible gain." },
         { title: "Don't convert a JPG to PNG to \"improve\" it", body: "PNG is lossless from that point on, but it can't bring back detail the JPG already lost. Convert to PNG when you need to edit an image several times without adding new artefacts, not to repair it." },
-        { title: "Avoid repeated lossy conversions", body: "Every time an image is saved as JPG, WebP or AVIF, a little detail is lost. If you need several formats, convert each one from the original file." },
         { title: "Animated GIFs keep only the first frame", body: "Converting one to a still format such as PNG or JPG gives you the opening frame, not the animation." },
       ],
     },
@@ -51,7 +57,6 @@ export const guide: Guide = {
         { title: "The converted JPG has a white (or black) box around the logo", body: "The original had a transparent background, and JPG can't store transparency. Convert to PNG or WebP instead, or set the background colour to match where the image will be used." },
         { title: "A website still rejects the file", body: "Some upload forms check the file extension, not just the content. Make sure the downloaded file ends in .jpg or .png. Many forms also have a size limit, so use the [Image Compressor](/image-compressor/) to reduce the file afterwards." },
         { title: "A very large image is slow or fails to convert", body: "Conversion happens on your device, so very large photos depend on your browser's available memory. Close other tabs, or make the image smaller first with the [Image Resizer](/image-resizer/)." },
-        { title: "Some HEIC files won't open", body: "A few HEIC files use features that browser decoders don't support. Re-exporting the photo from the Photos app as JPG, or setting the iPhone camera to \"Most Compatible\", avoids the problem in future." },
       ],
     },
     {

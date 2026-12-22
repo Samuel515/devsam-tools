@@ -45,7 +45,9 @@ export type ToolSlug =
   | "shot"
   | "palette"
   | "diff"
-  | "regex";
+  | "regex"
+  | "cron"
+  | "csv";
 
 export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
@@ -98,7 +100,7 @@ export const tools: Tool[] = [
     related: ["compress", "resize", "bg"],
     category: "Image",
     accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
-    keywords: ["heic to jpg","webp to png","png to jpg","jpg to png","avif","convert image","favicon","ico"],
+    keywords: ["heic to jpg","webp to png","png to jpg","jpg to png","avif","convert image","favicon generator","apple touch icon","ico"],
   },
   {
     slug: "pdf2img",
@@ -169,14 +171,14 @@ export const tools: Tool[] = [
     slug: "dev",
     name: "Dev Formatter",
     short: "Dev formatter",
-    tagline: "Format JSON, encode Base64 and URLs, and decode JWTs.",
+    tagline: "Format JSON, make hashes and UUIDs, encode Base64 and URLs, and decode JWTs.",
     hue: 85,
     glyph: "{}",
     path: "dev-formatter",
     related: ["minify", "obfuscate", "md"],
     category: "Developer",
     accepts: ["json"],
-    keywords: ["json formatter","base64","url encode","jwt decoder"],
+    keywords: ["json formatter", "base64", "url encode", "jwt decoder", "hash generator", "md5", "sha256", "sha512", "checksum", "uuid generator", "guid", "uuid v7"],
   },
   {
     slug: "minify",
@@ -613,7 +615,7 @@ export const tools: Tool[] = [
     short: "Colour palette",
     tagline: "Get the main colours of a picture as HEX and RGB codes.",
     hue: 310,
-    glyph: "CP",
+    glyph: "PL",
     path: "color-palette-picker",
     related: ["shot", "image", "qr"],
     category: "Image",
@@ -645,6 +647,32 @@ export const tools: Tool[] = [
     category: "Developer",
     accepts: [],
     keywords: ["regular expression","regexp","pattern tester","javascript regex","regex replace"],
+  },
+  {
+    slug: "cron",
+    name: "Cron Expression Builder",
+    short: "Cron builder",
+    tagline: "Build a cron line, or see what one means and when it runs next.",
+    hue: 180,
+    glyph: "CR",
+    path: "cron-expression-builder",
+    related: ["dev", "regex", "diff"],
+    category: "Developer",
+    accepts: [],
+    keywords: ["cron", "crontab", "cron generator", "cron schedule", "github actions schedule", "cron to english"],
+  },
+  {
+    slug: "csv",
+    name: "CSV Converter",
+    short: "CSV converter",
+    tagline: "Convert between CSV, JSON and Excel files in any direction.",
+    hue: 130,
+    glyph: "CS",
+    path: "csv-converter",
+    related: ["dev", "statement", "diff"],
+    category: "Developer",
+    accepts: ["csv", "tsv", "json", "jsonl", "ndjson", "xlsx", "xlsm"],
+    keywords: ["csv to json", "json to csv", "csv to excel", "excel to csv", "xlsx to csv", "json to excel", "excel to json", "tsv", "spreadsheet"],
   },
 ];
 
