@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Mp3Maker from "../components/Mp3Maker";
+---
+
+<ToolLayout
+  slug="vmp3"
+  title="Video to MP3: Extract Audio, No Upload"
+  description="Save the sound from an MP4, MOV or WebM video as an MP3. Keep all of it or only a part. Free, and the video stays on your device."
+>
+  <ToolHero
+    title="Turn a video into an MP3"
+    intro="Save the sound from a video, all of it or only the part you need."
+    chips={["Video never uploaded","Up to 320 kbps","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Mp3Maker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Pick the right quality",
+      "paragraphs": [
+        "A higher number makes a bigger file. It can't add detail that the video doesn't have."
+      ],
+      "list": [
+        {
+          "title": "Speech:",
+          "body": "128 kbps is enough for lectures, sermons and interviews."
+        },
+        {
+          "title": "Music:",
+          "body": "192 kbps sounds good and stays small."
+        },
+        {
+          "title": "Editing later:",
+          "body": "320 kbps loses the least."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="vmp3"
+    howToTitle="How to convert a video to MP3"
+    steps={[
+      {
+        "title": "Add a video",
+        "body": "MP4, MOV, WebM, MKV or 3GP."
+      },
+      {
+        "title": "Choose the quality",
+        "body": "And a part of the video, if you don't need all of it."
+      },
+      {
+        "title": "Download",
+        "body": "Listen first, then save the MP3."
+      }
+    ]}
+    features={[
+      {
+        "title": "Fast",
+        "body": "The picture is skipped, so only the sound has to be worked on."
+      },
+      {
+        "title": "Save a part",
+        "body": "Drag two handles or type the times."
+      },
+      {
+        "title": "Four quality levels",
+        "body": "From 128 kbps for speech to 320 kbps."
+      },
+      {
+        "title": "Size shown first",
+        "body": "See about how big the MP3 will be before you make it."
+      },
+      {
+        "title": "Works when the picture doesn't",
+        "body": "It can save the sound from some videos your browser can't play."
+      },
+      {
+        "title": "Listen before saving",
+        "body": "Play the MP3 on the page."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I paste a YouTube link?",
+        "a": "No. It works with video files you already have."
+      },
+      {
+        "q": "Why is there no sound?",
+        "a": "Some videos are saved without it. Play the original with the volume up to check."
+      },
+      {
+        "q": "Can I make a ringtone?",
+        "a": "Yes. Save a part of about 30 seconds. iPhones need a different format for ringtones, so the MP3 works best on Android."
+      },
+      {
+        "q": "Does it work offline?",
+        "a": "Yes, after you've made one MP3 with a connection. The first time, it downloads a small encoder."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. It stays on your device."
+      }
+    ]}
+  />
+</ToolLayout>

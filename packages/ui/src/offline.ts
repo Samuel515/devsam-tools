@@ -9,7 +9,7 @@ import type { AstroIntegration } from "astro";
 export const BUILD_MARK = "__BUILD__";
 
 /** Large files that few visits need. They're saved the first time they're used, not when the app is installed. */
-const LATER = /^(avif_|c2pa_|bg\.worker)/;
+const LATER = /^(avif_|c2pa_|bg\.worker|mediabunny-mp3-encoder)/;
 /** Copied into the build but never loaded from there. See scripts/check-assets.mjs. */
 const NEVER = /^ort-wasm/;
 

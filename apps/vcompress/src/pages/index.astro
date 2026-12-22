@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Compressor from "../components/Compressor";
+---
+
+<ToolLayout
+  slug="vcompress"
+  title="Compress Video to 10, 25 or 100 MB, Free"
+  description="Make a video small enough for WhatsApp, Gmail or an upload form. Choose the size in MB. It runs in your browser, so nothing is uploaded. No watermark."
+>
+  <ToolHero
+    title="Compress a video"
+    intro="Choose the size you need, and get an MP4 that fits. Your video stays on your device."
+    chips={["Video never uploaded","Hits a size in MB","No watermark"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Compressor client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Small enough to send, clear enough to watch",
+      "paragraphs": [
+        "Every video has a limited amount of data to spend. This tool spends it where it shows, and tries again if the first result is too big."
+      ],
+      "list": [
+        {
+          "title": "For a size limit:",
+          "body": "choose A file size and type the limit you were given."
+        },
+        {
+          "title": "For your own storage:",
+          "body": "choose A quality and leave it on Balanced."
+        },
+        {
+          "title": "For long videos:",
+          "body": "trim first. A shorter video looks better at the same size."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="vcompress"
+    howToTitle="How to compress a video"
+    steps={[
+      {
+        "title": "Add a video",
+        "body": "MP4, MOV, WebM, MKV or 3GP."
+      },
+      {
+        "title": "Choose a size",
+        "body": "Pick a common limit, or type your own in MB."
+      },
+      {
+        "title": "Download",
+        "body": "Play the result, then save it as an MP4."
+      }
+    ]}
+    features={[
+      {
+        "title": "Aims for a real size",
+        "body": "If a try comes out too big, it makes a smaller one by itself."
+      },
+      {
+        "title": "Common limits built in",
+        "body": "Gmail, Discord and WhatsApp sizes are ready to pick."
+      },
+      {
+        "title": "Or choose a quality",
+        "body": "Three levels, for when you have no limit to meet."
+      },
+      {
+        "title": "Plays almost anywhere",
+        "body": "You get an H.264 MP4, which phones, computers and TVs open."
+      },
+      {
+        "title": "Location removed",
+        "body": "Hidden tags from the original aren't copied."
+      },
+      {
+        "title": "See before you save",
+        "body": "Play the new video next to its size, before and after."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Will it lose quality?",
+        "a": "Yes, some. The new video holds less data. On a phone screen a moderate cut is hard to notice, and a very small size is easy to notice."
+      },
+      {
+        "q": "Is there a size limit?",
+        "a": "Not a fixed one. Your device has to hold the finished video in memory, so very long videos can fail on older phones."
+      },
+      {
+        "q": "Why does it take a while?",
+        "a": "Every frame is made again on your own device. Newer phones and computers are much faster."
+      },
+      {
+        "q": "Can I compress several videos at once?",
+        "a": "No, one at a time."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. It never leaves your device."
+      }
+    ]}
+  />
+</ToolLayout>

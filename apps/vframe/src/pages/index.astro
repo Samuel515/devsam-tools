@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Grabber from "../components/Grabber";
+---
+
+<ToolLayout
+  slug="vframe"
+  title="Save a Frame from a Video as JPG or PNG"
+  description="Pause a video at any moment and save that frame as a full-size JPG or PNG, or save one every few seconds. Free, and nothing is uploaded."
+>
+  <ToolHero
+    title="Save a picture from a video"
+    intro="Step to the exact frame and save it at the video's full size, with no buttons in the way."
+    chips={["Video never uploaded","Full size","JPG or PNG"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Grabber client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Sharper than a screenshot",
+      "paragraphs": [
+        "A screenshot is only as big as your screen. This saves the frame from the video file itself."
+      ],
+      "list": [
+        {
+          "title": "One moment:",
+          "body": "pause, step frame by frame, and save."
+        },
+        {
+          "title": "Many moments:",
+          "body": "save a picture every few seconds, in one ZIP."
+        },
+        {
+          "title": "Blurred?",
+          "body": "Step one frame either way. The next one is often sharp."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="vframe"
+    howToTitle="How to get a picture from a video"
+    steps={[
+      {
+        "title": "Add a video",
+        "body": "Open it from your phone or computer."
+      },
+      {
+        "title": "Find the moment",
+        "body": "Play, pause, then step one frame at a time."
+      },
+      {
+        "title": "Save it",
+        "body": "Download a JPG or PNG at full size."
+      }
+    ]}
+    features={[
+      {
+        "title": "Frame by frame",
+        "body": "Step backwards and forwards to find the sharp one."
+      },
+      {
+        "title": "Full size",
+        "body": "A 4K video gives a 4K picture, even on a small screen."
+      },
+      {
+        "title": "JPG or PNG",
+        "body": "Small files, or every pixel kept."
+      },
+      {
+        "title": "Save many at once",
+        "body": "Up to 200 pictures, evenly spaced, in a ZIP."
+      },
+      {
+        "title": "Named by time",
+        "body": "Each file name says which moment it came from."
+      },
+      {
+        "title": "Upright stays upright",
+        "body": "Videos filmed upright give upright pictures."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why is my picture smaller than a normal photo?",
+        "a": "Video frames hold fewer pixels than photos. A 1080p frame is about 2 megapixels."
+      },
+      {
+        "q": "Why is the frame blurred?",
+        "a": "Something was moving. Step to a frame where the movement stops."
+      },
+      {
+        "q": "Can it save every single frame?",
+        "a": "Up to 200 pictures at a time. Type a short gap, such as 0.04 seconds, on a short clip."
+      },
+      {
+        "q": "Can I use a video link?",
+        "a": "No. It works with video files on your device."
+      },
+      {
+        "q": "Is my video uploaded?",
+        "a": "No. It stays in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

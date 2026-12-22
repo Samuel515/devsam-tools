@@ -36,6 +36,8 @@ test("dropped files are matched to the tools that open them", () => {
   for (const s of ["pdf", "pdfcompress", "pdf2img"]) assert.ok(pdf.includes(s), s);
   assert.ok(slugs(toolsForFile("photo", "image/png")).includes("compress"));
   assert.ok(slugs(toolsForFile("notes.md", "")).includes("md"));
+  assert.equal(toolsForFile("clip.MOV", "")[0]?.slug, "vcompress");
+  assert.equal(slugs(toolsForFile("clip", "video/mp4")).length, 5);
   assert.deepEqual(toolsForFile("song.mp3", "audio/mpeg"), []);
 });
 

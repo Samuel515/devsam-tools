@@ -7,7 +7,7 @@ export const article: Article = {
   description:
     "Install devsam tools as an app on Android, iPhone, Windows or Mac, and use every tool without internet. Includes what needs a connection the first time.",
   published: "2026-12-21",
-  updated: "2026-12-21",
+  updated: "2026-12-22",
   intro:
     "You can install devsam tools like an app on your phone or computer. It gets its own icon and window, and it saves every tool on your device, so you can merge a PDF, convert a photo or make a receipt without internet. There's no app store and no account. This guide shows how to install it on each device, what still needs a connection, and how to remove it.",
   sections: [
@@ -15,7 +15,7 @@ export const article: Article = {
       heading: "What installing changes",
       paragraphs: [
         "The tools are the same ones you use in the browser. They already work on your device, without uploading your files. Installing adds two things: an icon that opens the site in its own window, and a saved copy of every tool.",
-        "The saved copy is about 14 MB to download and takes up about 41 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
+        "The saved copy is about 15 MB to download and takes up about 45 MB on your device. In an ordinary browser tab, only the pages you open are saved, so a tool you've never opened won't load without a connection.",
       ],
     },
     {
@@ -67,6 +67,7 @@ export const article: Article = {
       list: [
         { title: "Background Remover", body: "The AI that finds the subject is a download of about 115 to 175 MB, depending on your device. Remove one background on Wi-Fi first, and the [Background Remover](/background-remover/) then works offline." },
         { title: "AVIF images", body: "Opening or saving AVIF files needs an extra part. JPG, PNG and WebP work straight away." },
+        { title: "Video to MP3", body: "[Video to MP3](/video-to-mp3/) downloads its MP3 encoder, a small file, the first time you make one. The other video tools work straight away." },
         { title: "Content credentials", body: "The [Photo Inspector](/photo-inspector/) downloads its content credentials reader when it's first needed." },
       ],
       after: [
