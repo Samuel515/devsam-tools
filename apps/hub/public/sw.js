@@ -35,7 +35,7 @@ addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   if (e.request.mode === "navigate") openPage(e, url.pathname);
   else if (url.pathname.includes("/_astro/")) e.respondWith(openFile(e, url.pathname));
-  else if (/^\/(app-[\w-]+\.png|manifest\.webmanifest|favicon\.\w+)$/.test(url.pathname)) e.respondWith(openExtra(e.request, url.pathname));
+  else if (/^\/(app-[\w-]+\.png|manifest\.webmanifest|tools\.json|favicon\.\w+)$/.test(url.pathname)) e.respondWith(openExtra(e.request, url.pathname));
 });
 
 function openPage(e, path) {
