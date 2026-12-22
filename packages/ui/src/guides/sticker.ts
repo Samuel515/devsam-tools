@@ -49,7 +49,7 @@ export const guide: Guide = {
       heading: "Better moving stickers",
       paragraphs: ["Five hundred kilobytes isn't much for a moving picture. To get the most from it:"],
       list: [
-        { title: "Keep it short.", body: "Two or three seconds is enough for a laugh, a wave or a dance move." },
+        { title: "Keep it short.", body: "Two or three seconds is enough for a laugh, a wave or a dance move. **Use the first** sets the length." },
         { title: "Choose a steady shot.", body: "When the whole background moves, every pixel has to be stored again. A person moving in front of a still wall takes far less." },
         { title: "Remove the background.", body: "Clear areas take almost no space. For a real scene, run the GIF through [GIF Background Remover](/background-remover/gif/) first, then open the result here." },
         { title: "Start on the best moment.", body: "WhatsApp stops a sticker on its first frame after it has played, so that frame should make sense alone." },

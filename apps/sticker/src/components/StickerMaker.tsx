@@ -46,6 +46,7 @@ export default function StickerMaker() {
   const [cutting, setCutting] = useState(false);
   const [look, setLook] = useState<Look>(START);
   const [font, setFont] = useState(0);
+  const [seconds, setSeconds] = useState(LONGEST / 1000);
   const ai = useCutoutDownload();
   const job = useJob<Made>();
   const url = useBlobUrl(job.result?.blob);
@@ -57,6 +58,7 @@ export default function StickerMaker() {
     opened.current++;
     const edge = edgeColour(s.frames[0]!);
     setSource(s);
+    setSeconds(LONGEST / 1000);
     setVideo(null);
     setCut(null);
     setCutting(false);
@@ -86,6 +88,8 @@ export default function StickerMaker() {
   };
 
   const moving = (source?.frames.length ?? 0) > 1;
+  const full = (source?.times.reduce((a, b) => a + b, 0) ?? 0) / 1000;
+  const times = useMemo(() => firstPart(source?.times ?? [], seconds * 1000), [source, seconds]);
 
   const cutOut = async () => {
     if (!source) return;
@@ -111,26 +115,34 @@ export default function StickerMaker() {
     }
   };
 
-  // The pictures with their background dealt with, ready to draw.
+  // The pictures with their background dealt with. Each is worked out when it's first needed, so sliders stay quick on long GIFs.
   const ready = useMemo(() => {
     if (!source) return null;
-    let frames = source.frames;
-    if (background === "ai" && cut) frames = [cut];
-    if (background === "colour") {
-      const rgb = fromHex(colour);
-      frames = frames.map((f) => {
-        const copy = new ImageData(new Uint8ClampedArray(f.data), f.width, f.height);
-        clearColour(copy, rgb, reach, inside);
-        return copy;
-      });
-    }
-    return { pictures: frames.map((f) => onCanvas(f)), part: background === "keep" && look.shape !== "free" ? { x: 0, y: 0, w: frames[0]!.width, h: frames[0]!.height } : solidPart(frames) };
+    const list = background === "ai" && cut ? [cut] : source.frames;
+    const rgb = fromHex(colour);
+    const cleared = (i: number) => {
+      const f = list[i]!;
+      if (background !== "colour") return f;
+      const copy = new ImageData(new Uint8ClampedArray(f.data), f.width, f.height);
+      clearColour(copy, rgb, reach, inside);
+      return copy;
+    };
+    const done = new Map<number, HTMLCanvasElement>();
+    const picture = (i: number) => {
+      i = Math.min(i, list.length - 1);
+      let c = done.get(i);
+      if (!c) done.set(i, (c = onCanvas(cleared(i))));
+      return c;
+    };
+    const some = Array.from({ length: Math.min(8, list.length) }, (_, i, count = Math.min(8, list.length)) => Math.round((i * (list.length - 1)) / Math.max(1, count - 1)));
+    const whole = { x: 0, y: 0, w: list[0]!.width, h: list[0]!.height };
+    return { picture, part: background === "keep" && look.shape !== "free" ? whole : solidPart(some.map(cleared)) };
   }, [source, background, cut, colour, reach, inside, look.shape]);
 
   const paint = useMemo(() => (source ? painter() : null), [source]);
   const draw = useCallback(
     (ctx: CanvasRenderingContext2D, i: number) => {
-      if (ready && paint) paint(ctx, ready.pictures[Math.min(i, ready.pictures.length - 1)]!, ready.part, look);
+      if (ready && paint) paint(ctx, ready.picture(i), ready.part, look);
     },
     // `font` changes when the lettering has loaded, which redraws the text.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -201,7 +213,7 @@ export default function StickerMaker() {
             nudge(...by[e.key]!);
           }}
         >
-          <AnimPlayer width={SIDE} height={SIDE} times={source.times} draw={draw} label="Your sticker" className="cursor-move" />
+          <AnimPlayer width={SIDE} height={SIDE} times={times} draw={draw} label="Your sticker" className="cursor-move" />
           <p className="mt-2 text-xs text-subtle">Drag the picture to move it.</p>
         </div>
         <fieldset disabled={job.busy || cutting} className="min-w-0 space-y-4">
@@ -252,6 +264,7 @@ export default function StickerMaker() {
               <Colours label="Text colour" value={look.colour} onChange={(c) => set({ colour: c })} presets={presets} />
             </>
           )}
+          {moving && full > 1 && <Slider label="Use the first" unit=" s" min={0.5} max={Math.ceil(full * 2) / 2} step={0.5} value={Math.min(seconds, Math.ceil(full * 2) / 2)} onChange={setSeconds} />}
           {(look.x || look.y || look.zoom !== 1) ? (
             <button type="button" className="btn btn-sm" onClick={() => set({ x: 0, y: 0, zoom: 1 })}>Reset position</button>
           ) : null}
@@ -259,7 +272,7 @@ export default function StickerMaker() {
       </div>
       {error && <p className="text-sm font-semibold text-danger" role="alert">{error}</p>}
       <div className="flex flex-wrap items-start gap-3">
-        <JobButton job={job} disabled={cutting} onStart={() => void job.start(async (j) => { await loadMemeFont(look.text); return makeSticker(draw, source.times, j); })}>
+        <JobButton job={job} disabled={cutting} onStart={() => void job.start(async (j) => { await loadMemeFont(look.text); return makeSticker(draw, times, j); })}>
           Make sticker
         </JobButton>
         {!moving && !job.busy && (
@@ -271,7 +284,7 @@ export default function StickerMaker() {
       {job.result && (
         <ResultCard title={`Your sticker is ready (${formatBytes(job.result.blob.size)}, ${SIDE} × ${SIDE})`} label="Download sticker" onDownload={() => downloadBlob(job.result!.blob, `${name}-sticker.webp`)}>
           {url && <img src={url} alt="The finished sticker" className="checker size-48 rounded-xl border-2 border-ink" />}
-          {job.result.frames < job.result.of && <p className="text-sm">To stay under WhatsApp's 500 KB limit, it uses {job.result.frames} of {job.result.of} frames. For smoother movement, use a shorter part.</p>}
+          {job.result.frames < job.result.of && <p className="text-sm">To stay under WhatsApp's 500 KB limit, it uses {job.result.frames} of {job.result.of} frames. For smoother movement, make it shorter.</p>}
         </ResultCard>
       )}
     </div>

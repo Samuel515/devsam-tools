@@ -18,6 +18,8 @@ type Props = {
 export function AnimPlayer({ width, height, times, draw, label, className = "", onPick, children }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef(0);
+  /** The frame on screen. While playing, `frame` is already the next one. */
+  const shown = useRef(0);
   const latest = useRef(draw);
   latest.current = draw;
   const [playing, setPlaying] = useState(true);
@@ -33,7 +35,8 @@ export function AnimPlayer({ width, height, times, draw, label, className = "", 
     if (!ctx) return;
     const show = () => {
       ctx.clearRect(0, 0, width, height);
-      latest.current(ctx, Math.min(frame.current, times.length - 1));
+      shown.current = Math.min(frame.current, times.length - 1);
+      latest.current(ctx, shown.current);
     };
     if (!moves || !playing) {
       const id = requestAnimationFrame(show);
@@ -55,7 +58,7 @@ export function AnimPlayer({ width, height, times, draw, label, className = "", 
 
   const pick = (e: PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    onPick?.(Math.floor(((e.clientX - r.left) / r.width) * width), Math.floor(((e.clientY - r.top) / r.height) * height), Math.min(frame.current, times.length - 1));
+    onPick?.(Math.floor(((e.clientX - r.left) / r.width) * width), Math.floor(((e.clientY - r.top) / r.height) * height), Math.min(shown.current, times.length - 1));
   };
   return (
     <div className="space-y-3">

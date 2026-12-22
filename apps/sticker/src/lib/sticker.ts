@@ -58,7 +58,8 @@ export function painter() {
     else l.roundRect(edge, edge, room, room, look.shape === "rounded" ? 56 : 0);
     l.clip();
     l.imageSmoothingQuality = "high";
-    l.drawImage(picture, part.x, part.y, part.w, part.h, SIDE / 2 + look.x * room - (part.w * k) / 2, SIDE / 2 + look.y * room - (part.h * k) / 2, part.w * k, part.h * k);
+    // The whole picture is drawn, with `part` in the middle, so nothing that moves out of it is cut off.
+    l.drawImage(picture, SIDE / 2 + look.x * room - (part.x + part.w / 2) * k, SIDE / 2 + look.y * room - (part.y + part.h / 2) * k, picture.width * k, picture.height * k);
     l.restore();
     if (look.border) {
       const s = shade.getContext("2d")!;
@@ -95,19 +96,27 @@ export async function makeSticker(draw: (ctx: CanvasRenderingContext2D, frame: n
     }
     throw new Error("This picture has too much detail for a sticker. Zoom out, or remove the background.");
   }
-  let tried = 0;
-  for (const every of [1, 2, 3, 4]) {
+  // A few frames from across the animation show how large each quality comes out.
+  const picks = [0.05, 0.25, 0.45, 0.65, 0.85].map((p) => Math.floor(p * times.length));
+  const sizes = new Map<number, number>();
+  const sizeAt = async (quality: number) => {
+    let size = sizes.get(quality);
+    if (size === undefined) {
+      size = 0;
+      for (const f of picks) {
+        if (job.signal.aborted) throw new Stopped();
+        show(f);
+        size += ((await webp(c, quality)).size + 24) / picks.length;
+      }
+      sizes.set(quality, size);
+    }
+    return size;
+  };
+  for (const every of [1, 2, 3, 4, 6, 8]) {
     const kept = thin(times, every);
     if (every > 1 && kept.length < 2) break;
     for (const quality of every === 1 ? QUALITIES.slice(0, 4) : QUALITIES.slice(3)) {
-      // A few frames from across the animation show whether this quality has any chance.
-      let sample = 0;
-      const picks = [0.1, 0.35, 0.6, 0.85].map((p) => kept[Math.floor(p * kept.length)]!.frame);
-      for (const f of picks) {
-        show(f);
-        sample += (await webp(c, quality)).size + 24;
-      }
-      if ((sample / picks.length) * kept.length > MOVING_LIMIT * 1.1) continue;
+      if ((await sizeAt(quality)) * kept.length > MOVING_LIMIT * 1.03) continue;
       const stills: { bytes: Uint8Array; ms: number }[] = [];
       let total = 100;
       for (const k of kept) {
@@ -120,11 +129,10 @@ export async function makeSticker(draw: (ctx: CanvasRenderingContext2D, frame: n
         job.onProgress(stills.length / kept.length);
         if (stills.length % 4 === 0) await new Promise((r) => setTimeout(r));
       }
-      tried++;
       if (stills.length < kept.length) continue;
       const blob = new Blob([joinWebp(stills, SIDE, SIDE) as BlobPart], { type: "image/webp" });
       if (blob.size <= MOVING_LIMIT) return { blob, quality, frames: kept.length, of: times.length };
     }
   }
-  throw new Error(`This is too much for one sticker${tried ? "" : " by a long way"}. Choose a shorter part, or remove the background.`);
+  throw new Error("This has too much detail for one sticker. Make it shorter, or remove the background.");
 }
