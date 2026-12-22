@@ -54,7 +54,8 @@ function load(requested?: Device) {
           loaded += f.loaded;
           total += f.total;
         });
-        post({ type: "progress", loaded, total });
+        // Small settings files come first. Without this, the bar would show 100% before the real download starts.
+        if (total > 1e6) post({ type: "progress", loaded, total });
       }
     };
     device = requested ?? ((await gpuIsCapable()) ? "webgpu" : "wasm");

@@ -1,5 +1,6 @@
 ---
-import BgPage, { variants } from "../components/BgPage.astro";
+import BgPage from "../components/BgPage.astro";
+import { variants } from "../lib/variants";
 
 export function getStaticPaths() {
   return variants.map((v) => ({ params: { variant: v.slug }, props: { variant: v } }));

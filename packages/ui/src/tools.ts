@@ -36,7 +36,11 @@ export type ToolSlug =
   | "voice"
   | "speak"
   | "screen"
-  | "camtest";
+  | "camtest"
+  | "animate"
+  | "sticker"
+  | "meme"
+  | "collage";
 
 export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
@@ -206,7 +210,7 @@ export const tools: Tool[] = [
     related: ["resize", "image", "compress"],
     category: "Image",
     accepts: ["jpg","jpeg","jfif","png","webp","avif","heic","heif","gif","bmp","tif","tiff","ico","svg"],
-    keywords: ["remove background","transparent background","cut out","background remover","signature"],
+    keywords: ["gif background remover", "transparent gif", "remove background","transparent background","cut out","background remover","signature"],
   },
   {
     slug: "resize",
@@ -519,6 +523,58 @@ export const tools: Tool[] = [
     category: "Video",
     accepts: [],
     keywords: ["webcam test","camera test","mic test","microphone test","speaker test","test before zoom"],
+  },
+  {
+    slug: "animate",
+    name: "Logo Animator",
+    short: "Logo animator",
+    tagline: "Make a logo pop, slide or spin, and save it as a GIF or video.",
+    hue: 200,
+    glyph: "LA",
+    path: "logo-animator",
+    related: ["bg", "vgif", "sticker"],
+    category: "Image",
+    accepts: ["png","svg","webp","jpg","jpeg"],
+    keywords: ["animate logo","logo gif","animated logo","logo intro","logo to video"],
+  },
+  {
+    slug: "sticker",
+    name: "Sticker Maker",
+    short: "Sticker maker",
+    tagline: "Turn a photo, GIF or short video into a chat sticker.",
+    hue: 150,
+    glyph: "SK",
+    path: "sticker-maker",
+    related: ["bg", "meme", "vgif"],
+    category: "Image",
+    accepts: ["jpg","jpeg","png","webp","heic","heif","gif","mp4","mov","webm"],
+    keywords: ["whatsapp sticker","animated sticker","photo to sticker","gif to sticker","video to sticker","webp sticker"],
+  },
+  {
+    slug: "meme",
+    name: "Meme Maker",
+    short: "Meme maker",
+    tagline: "Add bold captions to your own picture.",
+    hue: 95,
+    glyph: "MM",
+    path: "meme-maker",
+    related: ["sticker", "collage", "blur"],
+    category: "Image",
+    accepts: ["jpg","jpeg","png","webp","heic","heif","avif"],
+    keywords: ["meme generator","caption photo","add text to photo","top text bottom text"],
+  },
+  {
+    slug: "collage",
+    name: "Collage Maker",
+    short: "Collage maker",
+    tagline: "Put two to nine photos in one picture.",
+    hue: 20,
+    glyph: "CO",
+    path: "collage-maker",
+    related: ["resize", "watermark", "meme"],
+    category: "Image",
+    accepts: ["jpg","jpeg","png","webp","heic","heif","avif"],
+    keywords: ["photo collage","combine photos","photo grid","merge pictures","side by side"],
   },
 ];
 

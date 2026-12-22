@@ -1,69 +1,13 @@
 ---
-import { link } from "@devsam/ui/lib/link";
 import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
 import ToolHero from "@devsam/ui/components/ToolHero.astro";
 import AdSlot from "@devsam/ui/components/AdSlot.astro";
 import Explainer from "@devsam/ui/components/Explainer.astro";
 import Breadcrumbs from "@devsam/ui/components/Breadcrumbs.astro";
 import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import type { variants } from "../lib/variants";
+import BgLinks from "./BgLinks.astro";
 import BgRemover from "./BgRemover";
-
-export const variants = [
-  {
-    slug: "white-background",
-    label: "Make background white",
-    title: "Make Photo Background White Online Free — AI | devsam",
-    description: "Replace any photo background with clean white in seconds, for product photos, IDs and profile pictures. Free, private, no uploads.",
-    h1: "Make a photo background white",
-    intro: "Perfect for product listings, passport-style photos and profile pictures. The AI finds the subject and puts it on pure white.",
-    bg: "#ffffff",
-    topic: {
-      "heading": "When you need a white background",
-      "paragraphs": [
-        "Online marketplaces, ID applications and professional profiles often require a plain white background. Product photos on white look cleaner, and many document photos are rejected if the background is busy or coloured.",
-        "This page replaces the background with pure white automatically. For passport and ID photos, crop the result to the right size afterwards with the <a href=\"https://devsamtools.com/image-resizer/passport-photo/\">Image Resizer</a>.",
-        "The cut-out keeps your photo's size and framing, up to 4,096 pixels on the longest side, so leave some space around the subject when you take the picture. Edges the AI is unsure about, such as hair and fur, are blended softly into the white rather than cut with a hard line, which avoids a grey outline. Both the PNG and JPG downloads come out on white, and Download all saves every photo as a PNG in one ZIP file."
-      ],
-      "list": [
-        {
-          "title": "Product photos:",
-          "body": "shoot on any surface, then put the item on white for listings."
-        },
-        {
-          "title": "ID and profile photos:",
-          "body": "replace a messy room or outdoor scene with a clean white backdrop."
-        }
-      ]
-    },
-  },
-  {
-    slug: "transparent-background",
-    label: "Transparent background",
-    title: "Make Image Background Transparent Online Free | devsam",
-    description: "Remove the background from any image and download a transparent PNG. AI-powered, free, and your photos never leave your device.",
-    h1: "Make an image background transparent",
-    intro: "Get a clean transparent PNG of any person, product or object, ready for designs, slides and stickers.",
-    bg: undefined,
-    topic: {
-      "heading": "What a transparent background is for",
-      "paragraphs": [
-        "A transparent PNG has no background at all, so the subject sits directly on whatever is behind it: a slide, a poster, a website or a sticker.",
-        "Download as PNG to keep the transparency. JPG doesn't support transparency, so a JPG download is placed on white instead.",
-        "Where the AI isn't sure, around hair, fur or motion blur, the edge is made partly transparent rather than cut sharply, so the subject blends onto whatever you place it on. To check the edges before downloading, preview the cut-out on the black or white swatch, then switch back to transparent. On devices with a capable graphics chip a more detailed model is used, which gives the cleanest edges."
-      ],
-      "list": [
-        {
-          "title": "Designs and slides:",
-          "body": "drop people or products onto any background."
-        },
-        {
-          "title": "Stickers and logos:",
-          "body": "cut out a shape and use it anywhere."
-        }
-      ]
-    },
-  },
-] as const;
 
 interface Props {
   variant?: (typeof variants)[number];
@@ -84,21 +28,7 @@ const { variant: v } = Astro.props;
     chips={["Photos never uploaded", "Free and unlimited", "Full resolution"]}
   />
 
-  <section class="no-print mx-auto max-w-6xl px-4 pb-6 sm:px-6" aria-labelledby="variants">
-    <h2 id="variants" class="label !font-sans">Also try</h2>
-    <ul class="mt-2 -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-      <li><a href={link("/")} class:list={["pill", !v && "!bg-ink !text-bg"]}>Remove background</a></li>
-      {
-        variants.map((x) => (
-          <li>
-            <a href={link(`/${x.slug}/`)} class:list={["pill", x.slug === v?.slug && "!bg-ink !text-bg"]}>
-              {x.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <BgLinks current={v?.slug} />
   <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="panel p-3 sm:p-5">
       <BgRemover client:load defaultBg={v?.bg} />

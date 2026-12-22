@@ -1,0 +1,114 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import StickerMaker from "../components/StickerMaker";
+---
+
+<ToolLayout
+  slug="sticker"
+  title="Sticker Maker for WhatsApp-Size Stickers, Free"
+  description="Turn a photo, GIF or short video into a 512 × 512 sticker with a white border and text. Kept under WhatsApp's size limits. Free, and nothing is uploaded."
+>
+  <ToolHero
+    title="Make a chat sticker"
+    intro="Start with a photo, GIF or short video. Remove the background, add a border and text, and save a sticker file."
+    chips={["Files never uploaded","Still or moving","Fits WhatsApp's limits"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <StickerMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Which file to download",
+      "paragraphs": [
+        "For a photo, you can save the sticker in two ways. A GIF or video always gives a moving WebP."
+      ],
+      "list": [
+        {
+          "title": "PNG:",
+          "body": "looks like a photo to your phone, so WhatsApp's own sticker maker can open it."
+        },
+        {
+          "title": "WebP:",
+          "body": "the real sticker format, for sticker apps that build packs."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="sticker"
+    howToTitle="How to make a sticker"
+    steps={[
+      {
+        "title": "Add a photo, GIF or video",
+        "body": "For a video, choose the part you want."
+      },
+      {
+        "title": "Make it yours",
+        "body": "Remove the background, then set the shape, border and text."
+      },
+      {
+        "title": "Download",
+        "body": "Save the PNG for WhatsApp's sticker maker, or the WebP for a sticker app."
+      }
+    ]}
+    features={[
+      {
+        "title": "The right size every time",
+        "body": "Always 512 × 512 pixels, under 100 KB for a still sticker and 500 KB for a moving one."
+      },
+      {
+        "title": "AI cut-out for photos",
+        "body": "Finds the person, pet or object and removes the rest."
+      },
+      {
+        "title": "White border",
+        "body": "The 8-pixel outline WhatsApp suggests, so it shows on dark chats."
+      },
+      {
+        "title": "Moving stickers",
+        "body": "From a GIF or up to 10 seconds of video."
+      },
+      {
+        "title": "Bold text",
+        "body": "With an outline, so it can be read on any chat background."
+      },
+      {
+        "title": "Private",
+        "body": "Your pictures stay on your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does it add the sticker to WhatsApp for me?",
+        "a": "No. Websites can't add stickers to WhatsApp. You download the file, then use WhatsApp's sticker maker or a sticker app. The guide below explains both."
+      },
+      {
+        "q": "Why is the picture less sharp after saving?",
+        "a": "WhatsApp's limits are small, so the quality is lowered until the file fits. Moving stickers with the background removed keep more quality."
+      },
+      {
+        "q": "How long can a moving sticker be?",
+        "a": "Ten seconds at most. Two or three seconds usually look better, because more of the 500 KB goes to each frame."
+      },
+      {
+        "q": "Can I remove the background from a GIF?",
+        "a": "If it's one plain colour, yes, right here. For a real scene, use <a href=\"https://devsamtools.com/background-remover/gif/\">GIF Background Remover</a> first."
+      },
+      {
+        "q": "Are my photos uploaded?",
+        "a": "No. Even the AI runs on your own device."
+      }
+    ]}
+  />
+</ToolLayout>

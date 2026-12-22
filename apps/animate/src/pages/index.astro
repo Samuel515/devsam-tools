@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import LogoAnimator from "../components/LogoAnimator";
+---
+
+<ToolLayout
+  slug="animate"
+  title="Logo Animator: Make a Logo GIF or Video, Free"
+  description="Make your logo pop, slide, bounce or spin, then save it as a GIF, WebP or MP4. Works in your browser, so the logo is never uploaded. No watermark."
+>
+  <ToolHero
+    title="Animate your logo"
+    intro="Add a logo, choose how it moves, and save it as a GIF, WebP or short video."
+    chips={["Logo never uploaded","No watermark","GIF, WebP or MP4"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <LogoAnimator client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Pick the right file for the job",
+      "paragraphs": [
+        "The same movement can be saved three ways. Which one you need depends on where it's going."
+      ],
+      "list": [
+        {
+          "title": "GIF:",
+          "body": "for emails, slides and chats. Opens almost everywhere."
+        },
+        {
+          "title": "WebP:",
+          "body": "for websites. Smooth edges with a see-through background."
+        },
+        {
+          "title": "MP4:",
+          "body": "for social posts and video editors. Always has a solid background."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="animate"
+    howToTitle="How to animate a logo"
+    steps={[
+      {
+        "title": "Add your logo",
+        "body": "A PNG or SVG with a clear background works best."
+      },
+      {
+        "title": "Choose the movement",
+        "body": "Try each one in the live preview, and set how long it takes."
+      },
+      {
+        "title": "Save it",
+        "body": "Pick GIF, WebP or MP4, then download."
+      }
+    ]}
+    features={[
+      {
+        "title": "Ten movements",
+        "body": "Pop, fade, slide, drop, roll, spin, wipe, pulse, swing or keep turning."
+      },
+      {
+        "title": "In, and out again",
+        "body": "The logo can leave the same way it came."
+      },
+      {
+        "title": "Three shapes",
+        "body": "Square, wide for video, or tall for phone screens."
+      },
+      {
+        "title": "See-through background",
+        "body": "For GIF and WebP, so it sits on any colour."
+      },
+      {
+        "title": "Loops without a jump",
+        "body": "Pulse, swing and turning end exactly where they start."
+      },
+      {
+        "title": "What you see is what you save",
+        "body": "The preview and the file use the same movement."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I remove a white box around my logo?",
+        "a": "Yes, in <a href=\"https://devsamtools.com/background-remover/\">Background Remover</a>. Choose Signature or logo, download the PNG, then add it here."
+      },
+      {
+        "q": "Why do the edges of my GIF look rough?",
+        "a": "A GIF pixel is either clear or solid, with nothing between. Choose a background colour that matches where you'll use it, or save as WebP."
+      },
+      {
+        "q": "Can I add sound?",
+        "a": "No. Save an MP4 here and add sound in a video editor."
+      },
+      {
+        "q": "Will the GIF work in an email?",
+        "a": "Most email apps play GIFs, but some show only the first frame. For effects that arrive, that frame is empty, so test it first."
+      },
+      {
+        "q": "Is my logo uploaded?",
+        "a": "No. It's opened and animated in your browser."
+      }
+    ]}
+  />
+</ToolLayout>

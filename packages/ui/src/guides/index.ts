@@ -1,6 +1,10 @@
 // Long guides shown on each tool's main page.
 import type { ToolSlug } from "../tools";
 import type { Guide } from "./types";
+import { guide as animate } from "./animate";
+import { guide as collage } from "./collage";
+import { guide as meme } from "./meme";
+import { guide as sticker } from "./sticker";
 import { guide as atrim } from "./atrim";
 import { guide as bg } from "./bg";
 import { guide as blur } from "./blur";
@@ -36,4 +40,4 @@ import { guide as vtrim } from "./vtrim";
 import { guide as watermark } from "./watermark";
 import { guide as words } from "./words";
 
-export const guides: Partial<Record<ToolSlug, Guide>> = { atrim, bg, blur, camtest, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, screen, signature, speak, vcompress, vframe, vgif, vmp3, voice, vtrim, watermark, words };
+export const guides: Partial<Record<ToolSlug, Guide>> = { animate, atrim, collage, meme, sticker, bg, blur, camtest, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, screen, signature, speak, vcompress, vframe, vgif, vmp3, voice, vtrim, watermark, words };

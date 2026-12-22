@@ -253,6 +253,34 @@ const listings: [ToolSlug, Listing][] = [
         "Webcam and Mic Test checks your camera, microphone and speakers before a call. See yourself, watch the sound level, and play back a five-second clip that never leaves the page.",
     },
   ],
+  [
+    "animate",
+    {
+      description:
+        "Logo Animator makes a still logo pop, slide, bounce or spin. Save it as a GIF, a WebP with a see-through background, or a short video. The logo stays on your device.",
+    },
+  ],
+  [
+    "sticker",
+    {
+      description:
+        "Sticker Maker turns a photo, GIF or short video into a chat sticker with a white border and text. It keeps the file at the size and limits WhatsApp publishes. Nothing is uploaded.",
+    },
+  ],
+  [
+    "meme",
+    {
+      description:
+        "Meme Maker adds bold captions to your own picture, on top of it or in a white strip above. The text fits itself, and there's no watermark.",
+    },
+  ],
+  [
+    "collage",
+    {
+      description:
+        "Collage Maker puts two to nine photos in one picture. Choose a layout and shape, drag each photo into place, and download a large JPG or PNG.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;
