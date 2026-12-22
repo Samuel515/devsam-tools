@@ -35,6 +35,11 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Video to MP3 | [/video-to-mp3/](https://devsamtools.com/video-to-mp3/) | `apps/vmp3` |
 | Video to GIF | [/video-to-gif/](https://devsamtools.com/video-to-gif/) | `apps/vgif` |
 | Video Frame Grabber | [/video-frame-grabber/](https://devsamtools.com/video-frame-grabber/) | `apps/vframe` |
+| Audio Trimmer | [/audio-trimmer/](https://devsamtools.com/audio-trimmer/) | `apps/atrim` |
+| Voice Recorder | [/voice-recorder/](https://devsamtools.com/voice-recorder/) | `apps/voice` |
+| Text to Speech | [/text-to-speech/](https://devsamtools.com/text-to-speech/) | `apps/speak` |
+| Screen Recorder | [/screen-recorder/](https://devsamtools.com/screen-recorder/) | `apps/screen` |
+| Webcam and Mic Test | [/webcam-mic-test/](https://devsamtools.com/webcam-mic-test/) | `apps/camtest` |
 
 ## Stack
 
@@ -43,7 +48,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 - WebAssembly codecs (mozjpeg, libwebp, libavif) in a Web Worker
 - pdf.js, pdf-lib and qpdf (WebAssembly) for PDFs
 - Carlito, Lato, Fira Sans and Gentium (OFL) embedded in the PDFs that the CV, receipt, card, certificate and letterhead tools create
-- Mediabunny (MPL-2.0) with the browser's own WebCodecs for video, and its LAME-based encoder for MP3
+- Mediabunny (MPL-2.0) with the browser's own WebCodecs for video, sound and screen recording, and its LAME-based encoder for MP3
 - exifr and c2pa-web for photo metadata and Content Credentials
 - transformers.js for background removal: BiRefNet (MIT) on WebGPU, U-2-Net (Apache-2.0) on CPU
 
@@ -87,7 +92,7 @@ The whole site installs as one app that starts at the home page.
 | `packages/ui/src/offline.ts` | Writes `offline.json` at the end of each build: a version and the files to save. |
 | `packages/ui/src/app/client.ts` | Install button, saving, and the "new version" note. |
 
-- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 15 MB to download, and about 45 MB on the device.
+- Browser tabs keep only what a visitor opened. Installed copies save every tool: about 15 MB to download, and about 48 MB on the device.
 - Large files that few visits need are saved on first use. They're the `LATER` pattern in `offline.ts`. AI models come from other sites and are kept by transformers.js.
 - Installed copies check every tool for a new version when they open and once an hour. Each tool has its own version, so tools can deploy in any order.
 - The service worker only runs in builds. To try it, build and run `npm run preview:site`.

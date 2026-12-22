@@ -218,6 +218,41 @@ const listings: [ToolSlug, Listing][] = [
         "Video Frame Grabber saves any moment of a video as a picture at the video's full size. Step through it frame by frame, or save one picture every few seconds in a ZIP.",
     },
   ],
+  [
+    "atrim",
+    {
+      description:
+        "Audio Trimmer cuts a song or recording to the part you want, or takes a part out of the middle. Add a fade, then save it as MP3, M4A, WAV or an iPhone ringtone. The file stays on your device.",
+    },
+  ],
+  [
+    "voice",
+    {
+      description:
+        "Voice Recorder records your microphone in the browser, with pause and a live sound wave. Trim the result and save it as an MP3. Nothing you say is uploaded.",
+    },
+  ],
+  [
+    "speak",
+    {
+      description:
+        "Text to Speech reads your notes, articles or drafts aloud with the voices on your device. Follow the highlighted sentence, change the speed, or press any sentence to start from there.",
+    },
+  ],
+  [
+    "screen",
+    {
+      description:
+        "Screen Recorder records your whole screen, one window or a tab, with computer sound and your microphone where the browser allows it. No install, no watermark, and the video stays on your device.",
+    },
+  ],
+  [
+    "camtest",
+    {
+      description:
+        "Webcam and Mic Test checks your camera, microphone and speakers before a call. See yourself, watch the sound level, and play back a five-second clip that never leaves the page.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;

@@ -31,7 +31,7 @@ export const guide: Guide = {
       heading: "Saving only a part",
       paragraphs: [
         "Tick **Only save a part of it** and a strip of pictures appears with two handles. Drag them around the part you want, or type the times. You can also play the video, pause it, and press **Start here** or **End here**.",
-        "This is handy for one answer from a long interview, one song from a concert, or a ringtone. For a ringtone, choose about 30 seconds and start on a strong beat, so it doesn't fade in from silence.",
+        "This is handy for one answer from a long interview, one song from a concert, or a ringtone. For a ringtone, choose about 30 seconds and start on a strong beat, so it doesn't fade in from silence. [Audio Trimmer](/audio-trimmer/) can add fades and save the iPhone ringtone format.",
       ],
     },
     {

@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Recorder from "../components/Recorder";
+---
+
+<ToolLayout
+  slug="voice"
+  title="Voice Recorder: Record to MP3 Online"
+  description="Record your voice in the browser, pause when you need to, trim it and save it as an MP3 or WAV. Free, with no app, and the recording stays on your device."
+>
+  <ToolHero
+    title="Record your voice"
+    intro="Record from your microphone, trim the ends and save an MP3."
+    chips={["Recording never uploaded","Saves as MP3","No time limit set"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Recorder client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Get a clearer recording",
+      "paragraphs": [
+        "A quiet room and a close microphone do more than any setting."
+      ],
+      "list": [
+        {
+          "title": "Distance:",
+          "body": "keep the microphone about a hand's width from your mouth, a little to the side."
+        },
+        {
+          "title": "Speech:",
+          "body": "leave Reduce background noise on."
+        },
+        {
+          "title": "Music:",
+          "body": "turn it off, because it can treat instruments as noise."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="voice"
+    howToTitle="How to record your voice"
+    steps={[
+      {
+        "title": "Press Start recording",
+        "body": "Allow the microphone when your browser asks."
+      },
+      {
+        "title": "Talk",
+        "body": "Pause and carry on whenever you like."
+      },
+      {
+        "title": "Trim and save",
+        "body": "Press Stop, cut the ends off and download."
+      }
+    ]}
+    features={[
+      {
+        "title": "Live sound wave",
+        "body": "See that the microphone is hearing you."
+      },
+      {
+        "title": "Pause and carry on",
+        "body": "Skip interruptions without starting again."
+      },
+      {
+        "title": "Trim before saving",
+        "body": "Remove the silence at each end, or a mistake in the middle."
+      },
+      {
+        "title": "MP3, M4A or WAV",
+        "body": "Small files to send, or WAV for editing."
+      },
+      {
+        "title": "Choose the microphone",
+        "body": "Pick a headset or USB microphone if you have more than one."
+      },
+      {
+        "title": "Hard to lose by accident",
+        "body": "The page asks before it closes or deletes a recording you haven't downloaded."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "How long can I record?",
+        "a": "There's no set limit. Long recordings depend on your device's memory, so make a short test before something important."
+      },
+      {
+        "q": "Can I record with the screen off?",
+        "a": "No. Phones usually stop the microphone when the screen locks. The page keeps the screen on where the phone allows it."
+      },
+      {
+        "q": "Can it record a phone call?",
+        "a": "No. Phones don't let websites hear calls."
+      },
+      {
+        "q": "Where is the recording kept?",
+        "a": "In the open tab, until you download it. Closing the tab deletes it."
+      },
+      {
+        "q": "Is my voice uploaded?",
+        "a": "No. It's recorded and saved on your device."
+      }
+    ]}
+  />
+</ToolLayout>

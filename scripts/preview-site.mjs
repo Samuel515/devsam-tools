@@ -28,6 +28,14 @@ const types = {
   ".onnx": "application/octet-stream",
 };
 
+/** What each app allows, from its _headers file, so a blocked camera or microphone shows up here and not first on the live site. */
+const policy = (dir) => {
+  const file = join(dir, "_headers");
+  return existsSync(file) ? readFileSync(file, "utf8").match(/Permissions-Policy: (.+)/)?.[1]?.trim() : undefined;
+};
+const policies = new Map(apps.map((a) => [a.path, policy(join(out, a.path))]));
+const hubPolicy = policy(out);
+
 const find = (url) => {
   const p = join(out, normalize(decodeURIComponent(url.split("?")[0])));
   if (!p.startsWith(out)) return null;
@@ -48,6 +56,7 @@ createServer((req, res) => {
   let body = readFileSync(file);
   const type = types[extname(file)] ?? "application/octet-stream";
   if (type.startsWith("text/html")) body = body.toString().replaceAll("https://devsamtools.com/", "/");
-  res.writeHead(status, { "content-type": type });
+  const allowed = policies.get(req.url.split("/")[1]) ?? hubPolicy;
+  res.writeHead(status, { "content-type": type, ...(allowed ? { "permissions-policy": allowed } : {}) });
   res.end(body);
 }).listen(port, () => console.log(`Preview at http://localhost:${port}/`));

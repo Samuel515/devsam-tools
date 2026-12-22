@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import ScreenRecorder from "../components/ScreenRecorder";
+---
+
+<ToolLayout
+  slug="screen"
+  title="Screen Recorder: Free, No Install or Watermark"
+  description="Record your whole screen, one window or a tab, with computer sound and your microphone. No install, no watermark and no time limit set. Nothing is uploaded."
+>
+  <ToolHero
+    title="Record your screen"
+    intro="Record a screen, window or tab from your browser, with sound if you want it."
+    chips={["Video never uploaded","No watermark","No install"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <ScreenRecorder client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "What to share",
+      "paragraphs": [
+        "After you press Start recording, your browser asks what to share."
+      ],
+      "list": [
+        {
+          "title": "A tab:",
+          "body": "best for a web page or an online video. Nothing else shows."
+        },
+        {
+          "title": "A window:",
+          "body": "best for one app."
+        },
+        {
+          "title": "The whole screen:",
+          "body": "best when you move between apps. Notifications show too, so turn them off first."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="screen"
+    howToTitle="How to record your screen"
+    steps={[
+      {
+        "title": "Choose the sound",
+        "body": "Computer sound, your microphone, both or neither."
+      },
+      {
+        "title": "Press Start recording",
+        "body": "Then pick a screen, window or tab."
+      },
+      {
+        "title": "Stop and download",
+        "body": "Watch it on the page, then save the video."
+      }
+    ]}
+    features={[
+      {
+        "title": "Computer sound and voice",
+        "body": "Both are mixed into one video, in browsers that allow it."
+      },
+      {
+        "title": "Pause and carry on",
+        "body": "Leave out the parts nobody needs to see."
+      },
+      {
+        "title": "Three picture sizes",
+        "body": "From small files to 4K, for a large screen."
+      },
+      {
+        "title": "Copes with resizing",
+        "body": "Change a window's size while recording and the picture keeps its shape."
+      },
+      {
+        "title": "Keeps going when minimised",
+        "body": "Move to other apps while it records."
+      },
+      {
+        "title": "No watermark",
+        "body": "The video is yours, with nothing added."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I record my phone's screen?",
+        "a": "Not on Android, because its browsers don't allow it. Use the screen recorder built into your phone. The page tells you if your browser can't do it."
+      },
+      {
+        "q": "Why is there no computer sound?",
+        "a": "Only Chrome, Edge and similar browsers can record it, and you have to switch it on in the window where you choose what to share. On a Mac or Linux, they may offer it only for tabs."
+      },
+      {
+        "q": "How long can I record?",
+        "a": "There's no set limit. It depends on the free space and memory on your computer, so test before a long session."
+      },
+      {
+        "q": "What format is the video?",
+        "a": "MP4 in most browsers. If yours can't make MP4, you get a WebM file."
+      },
+      {
+        "q": "Is my recording uploaded?",
+        "a": "No. It's made on your device and stays there."
+      }
+    ]}
+  />
+</ToolLayout>

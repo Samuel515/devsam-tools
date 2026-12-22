@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import DeviceTest from "../components/DeviceTest";
+---
+
+<ToolLayout
+  slug="camtest"
+  title="Webcam and Mic Test: Check Before a Call"
+  description="Check your camera, microphone and speakers in one place before a call. See yourself, watch the sound level and play back a clip. Nothing is uploaded."
+>
+  <ToolHero
+    title="Test your webcam and microphone"
+    intro="See your camera, check that your microphone hears you, and play a test sound."
+    chips={["Nothing uploaded","Works on phones too","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <DeviceTest client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Ready for a call in a minute",
+      "paragraphs": [
+        "Check the three things that go wrong most often."
+      ],
+      "list": [
+        {
+          "title": "Camera:",
+          "body": "is it the right one, and is the lens uncovered?"
+        },
+        {
+          "title": "Microphone:",
+          "body": "does the bar move when you talk?"
+        },
+        {
+          "title": "Speakers:",
+          "body": "can you hear the notes, on the correct side?"
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="camtest"
+    howToTitle="How to test your webcam and microphone"
+    steps={[
+      {
+        "title": "Press Test camera",
+        "body": "Allow it, and you should see yourself."
+      },
+      {
+        "title": "Press Test microphone",
+        "body": "Talk, and watch the bar move."
+      },
+      {
+        "title": "Play the test sound",
+        "body": "Check both speakers or headphones."
+      }
+    ]}
+    features={[
+      {
+        "title": "Real numbers",
+        "body": "See the camera's size and frames a second."
+      },
+      {
+        "title": "Black picture warning",
+        "body": "Spots a covered lens or a closed shutter."
+      },
+      {
+        "title": "Hear yourself",
+        "body": "Record five seconds and play them back."
+      },
+      {
+        "title": "Left and right",
+        "body": "Test each speaker on its own."
+      },
+      {
+        "title": "Switch devices",
+        "body": "Choose between several cameras and microphones."
+      },
+      {
+        "title": "Clear error messages",
+        "body": "Find out if a device is blocked, missing or in use."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Is anyone able to see me?",
+        "a": "No. The picture goes from your camera to your own screen and isn't sent anywhere."
+      },
+      {
+        "q": "Is the test clip saved?",
+        "a": "No. It's kept in the open page and is gone when you record another or leave."
+      },
+      {
+        "q": "It works here but not in my call. Why?",
+        "a": "The call app may be using another device, or may not have permission. Check its own audio and video settings."
+      },
+      {
+        "q": "Why is my camera blocked?",
+        "a": "You or your browser said no earlier. Press the icon beside the web address and allow it, then try again."
+      },
+      {
+        "q": "Why does the picture look reversed?",
+        "a": "It's shown like a mirror, which feels natural. Untick the box to see what others see."
+      }
+    ]}
+  />
+</ToolLayout>

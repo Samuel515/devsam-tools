@@ -1,0 +1,16 @@
+// Serves devsamtools.com/webcam-mic-test/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-camtest",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/webcam-mic-test",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/webcam-mic-test", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/webcam-mic-test/*", "zone_name": "devsamtools.com" }
+  ]
+}

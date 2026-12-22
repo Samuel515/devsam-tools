@@ -1,8 +1,10 @@
 // Long guides shown on each tool's main page.
 import type { ToolSlug } from "../tools";
 import type { Guide } from "./types";
+import { guide as atrim } from "./atrim";
 import { guide as bg } from "./bg";
 import { guide as blur } from "./blur";
+import { guide as camtest } from "./camtest";
 import { guide as card } from "./card";
 import { guide as certificate } from "./certificate";
 import { guide as compress } from "./compress";
@@ -22,13 +24,16 @@ import { guide as qr } from "./qr";
 import { guide as qrscan } from "./qrscan";
 import { guide as receipt } from "./receipt";
 import { guide as resize } from "./resize";
+import { guide as screen } from "./screen";
 import { guide as signature } from "./signature";
+import { guide as speak } from "./speak";
 import { guide as vcompress } from "./vcompress";
 import { guide as vframe } from "./vframe";
 import { guide as vgif } from "./vgif";
 import { guide as vmp3 } from "./vmp3";
+import { guide as voice } from "./voice";
 import { guide as vtrim } from "./vtrim";
 import { guide as watermark } from "./watermark";
 import { guide as words } from "./words";
 
-export const guides: Partial<Record<ToolSlug, Guide>> = { bg, blur, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, signature, vcompress, vframe, vgif, vmp3, vtrim, watermark, words };
+export const guides: Partial<Record<ToolSlug, Guide>> = { atrim, bg, blur, camtest, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, screen, signature, speak, vcompress, vframe, vgif, vmp3, voice, vtrim, watermark, words };

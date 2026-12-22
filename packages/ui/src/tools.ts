@@ -31,12 +31,17 @@ export type ToolSlug =
   | "vtrim"
   | "vmp3"
   | "vgif"
-  | "vframe";
+  | "vframe"
+  | "atrim"
+  | "voice"
+  | "speak"
+  | "screen"
+  | "camtest";
 
-export type Category = "Image" | "Video" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
+export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
 
 /** Sidebar order. */
-export const categories: Category[] = ["Image", "Video", "PDF", "Work", "Text", "Developer", "Security", "Money"];
+export const categories: Category[] = ["Image", "Video", "Audio", "PDF", "Work", "Text", "Developer", "Security", "Money"];
 
 export type Tool = {
   slug: ToolSlug;
@@ -450,6 +455,71 @@ export const tools: Tool[] = [
     accepts: ["mp4","mov","m4v","webm","mkv","3gp"],
     keywords: ["video to image","video to jpg","screenshot from video","extract frames","video to photo"],
   },
+  {
+    slug: "atrim",
+    name: "Audio Trimmer",
+    short: "Trim audio",
+    tagline: "Cut a song or recording, add fades, or make a ringtone.",
+    hue: 55,
+    glyph: "AT",
+    path: "audio-trimmer",
+    related: ["voice", "vmp3", "vtrim"],
+    category: "Audio",
+    accepts: ["mp3","m4a","wav","ogg","oga","opus","flac","aac","m4r"],
+    keywords: ["cut mp3","mp3 cutter","audio cutter","trim audio","ringtone maker","m4r","fade out","convert wav to mp3","convert m4a to mp3"],
+  },
+  {
+    slug: "voice",
+    name: "Voice Recorder",
+    short: "Voice recorder",
+    tagline: "Record your microphone, trim it and save it as an MP3.",
+    hue: 345,
+    glyph: "VR",
+    path: "voice-recorder",
+    related: ["atrim", "camtest", "screen"],
+    category: "Audio",
+    accepts: [],
+    keywords: ["record voice","audio recorder","sound recorder","record mp3","microphone recorder","voice note"],
+  },
+  {
+    slug: "speak",
+    name: "Text to Speech",
+    short: "Text to speech",
+    tagline: "Have notes, articles or a draft read aloud to you.",
+    hue: 225,
+    glyph: "TS",
+    path: "text-to-speech",
+    related: ["words", "md", "voice"],
+    category: "Audio",
+    accepts: ["txt"],
+    keywords: ["read aloud","text reader","tts","read text out loud","listen to text"],
+  },
+  {
+    slug: "screen",
+    name: "Screen Recorder",
+    short: "Record screen",
+    tagline: "Record your screen with sound, straight from the browser.",
+    hue: 160,
+    glyph: "SR",
+    path: "screen-recorder",
+    related: ["vtrim", "vcompress", "camtest"],
+    category: "Video",
+    accepts: [],
+    keywords: ["screen capture","record screen","screen recording","record computer screen","record tab","tutorial video"],
+  },
+  {
+    slug: "camtest",
+    name: "Webcam and Mic Test",
+    short: "Webcam and mic test",
+    tagline: "Check your camera, microphone and speakers before a call.",
+    hue: 295,
+    glyph: "WT",
+    path: "webcam-mic-test",
+    related: ["voice", "screen", "qrscan"],
+    category: "Video",
+    accepts: [],
+    keywords: ["webcam test","camera test","mic test","microphone test","speaker test","test before zoom"],
+  },
 ];
 
 export const getTool = (slug: ToolSlug): Tool => {
@@ -482,7 +552,7 @@ export function searchTools(query: string): Tool[] {
 /** Tools that can open a file, judged by its extension, or its MIME type when there is none. */
 export function toolsForFile(name: string, mime: string): Tool[] {
   const ext = name.includes(".") ? name.split(".").pop()!.toLowerCase() : "";
-  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime.startsWith("video/") ? ["mp4"] : mime === "application/pdf" ? ["pdf"] : [];
+  const kinds = ext ? [ext] : mime.startsWith("image/") ? ["png"] : mime.startsWith("video/") ? ["mp4"] : mime.startsWith("audio/") ? ["mp3"] : mime === "application/pdf" ? ["pdf"] : [];
   const fits = byPopularity().filter((t) => kinds.some((k) => t.accepts.includes(k)));
   // A tool with a job that starts with this type ("heic to jpg") goes first.
   const named = (t: Tool) => t.keywords.some((w) => kinds.some((k) => w.startsWith(k + " ")));

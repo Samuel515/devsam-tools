@@ -1,0 +1,114 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import AudioTrimmer from "../components/AudioTrimmer";
+---
+
+<ToolLayout
+  slug="atrim"
+  title="Audio Trimmer: Cut MP3s and Make Ringtones"
+  description="Cut a song or recording to the part you want, add a fade, and save it as MP3, M4A, WAV or an iPhone ringtone. Free, and nothing is uploaded."
+>
+  <ToolHero
+    title="Trim an audio file"
+    intro="Keep the part you want or cut a part out, then save it as an MP3 or a ringtone."
+    chips={["Audio never uploaded","Fades and ringtones","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <AudioTrimmer client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Two ways to cut",
+      "paragraphs": [
+        "Choose a part with the two handles, then say what to do with it."
+      ],
+      "list": [
+        {
+          "title": "Keep it:",
+          "body": "saves only that part. Use it for ringtones, quotes and samples."
+        },
+        {
+          "title": "Cut it out:",
+          "body": "removes that part and joins the two ends. Use it for a cough, a long pause or an advert."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="atrim"
+    howToTitle="How to trim an audio file"
+    steps={[
+      {
+        "title": "Add a file",
+        "body": "MP3, M4A, WAV, OGG, Opus, FLAC or AAC."
+      },
+      {
+        "title": "Choose the part",
+        "body": "Drag the handles, or type exact times."
+      },
+      {
+        "title": "Save it",
+        "body": "Pick a format and a fade, then download."
+      }
+    ]}
+    features={[
+      {
+        "title": "See the sound",
+        "body": "Quiet gaps and loud parts show in the wave."
+      },
+      {
+        "title": "Exact times",
+        "body": "Type them to a hundredth of a second."
+      },
+      {
+        "title": "Hear it first",
+        "body": "Play only the part, or the join after a cut."
+      },
+      {
+        "title": "Fade in and out",
+        "body": "From half a second to ten seconds."
+      },
+      {
+        "title": "Ringtones",
+        "body": "M4R files for iPhone, and MP3 for Android."
+      },
+      {
+        "title": "Change format too",
+        "body": "Turn a WAV, M4A or FLAC into an MP3."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why can't I choose M4A or iPhone ringtone?",
+        "a": "Your browser can't make AAC sound, which both of them need. Firefox and older iPhones can't. Use Chrome, Edge or a recent Safari, or save an MP3."
+      },
+      {
+        "q": "Can I join two files?",
+        "a": "No. This tool works on one file at a time."
+      },
+      {
+        "q": "Can I trim a video's sound?",
+        "a": "Save the sound with Video to MP3 first, then open that file here."
+      },
+      {
+        "q": "Does trimming lower the quality?",
+        "a": "Slightly, for MP3 and M4A, because the sound is encoded again. At 192 kbps or more it's hard to hear. WAV loses nothing more."
+      },
+      {
+        "q": "Is my file uploaded?",
+        "a": "No. It stays on your device."
+      }
+    ]}
+  />
+</ToolLayout>
