@@ -54,7 +54,7 @@ const listings: [ToolSlug, Listing][] = [
     "qr",
     {
       description:
-        "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use. It also makes EAN, UPC and Code 128 barcodes for product labels.",
+        "QR Code Generator creates QR codes for links, Wi-Fi details, WhatsApp messages, contacts, and more. You can style the code and download it for print or digital use. It also makes barcodes for product labels and WhatsApp chat links.",
     },
   ],
   [
@@ -363,6 +363,34 @@ const listings: [ToolSlug, Listing][] = [
     {
       description:
         "Study Timer runs 25-minute study sessions with short and long breaks. The lengths and the sound are up to you, and it counts what you finish each day.",
+    },
+  ],
+  [
+    "flash",
+    {
+      description:
+        "Flashcard Maker keeps decks of question and answer cards on your device. Cards you miss come back sooner, and any deck can be printed or saved as a file.",
+    },
+  ],
+  [
+    "wheel",
+    {
+      description:
+        "Spin the Wheel picks a name or a choice at random for raffles, giveaways and decisions. Every slice has the same chance, and winners can be taken off.",
+    },
+  ],
+  [
+    "countdown",
+    {
+      description:
+        "Event Countdown counts down to a wedding, an exam or a launch. Share it with a link that holds all the details, so there's no account and nothing to upload.",
+    },
+  ],
+  [
+    "zones",
+    {
+      description:
+        "Time Zone Planner lines up the hours in several cities, suggests the best meeting times and saves the one you pick to a calendar file.",
     },
   ],
 ];

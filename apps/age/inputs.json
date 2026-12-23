@@ -1,6 +1,6 @@
 {
   "//": "Made by `npm run inputs`. Don't edit.",
-  "listed": "760d029777a6",
+  "listed": "81aefe8636b5",
   "files": {
     "packages/ui/src/app/client.ts": "3dcb65779711",
     "packages/ui/src/app/menu.ts": "8110036a3ef2",

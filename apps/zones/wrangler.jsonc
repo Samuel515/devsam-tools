@@ -1,0 +1,16 @@
+// Serves devsamtools.com/time-zone-planner/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-zones",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/time-zone-planner",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/time-zone-planner", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/time-zone-planner/*", "zone_name": "devsamtools.com" }
+  ]
+}

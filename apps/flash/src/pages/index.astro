@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Flashcards from "../components/Flashcards";
+---
+
+<ToolLayout
+  slug="flash"
+  title="Flashcard Maker: Study, Print and Import Cards"
+  description="Make flashcards for free, study them so missed cards come back sooner, and print them as a PDF. Import from Anki, Quizlet or Excel. No account needed."
+>
+  <ToolHero
+    title="Make flashcards and study them"
+    intro="Write a question on one side and the answer on the other. The cards you miss come back more often."
+    chips={["Missed cards come back","Printable PDF","No account"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <Flashcards client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Cards that work better",
+      "paragraphs": [
+        "Looking for the answer in your head teaches you more than reading it again. A few habits help:"
+      ],
+      "list": [
+        {
+          "title": "One fact on each card.",
+          "body": "Three short cards are easier to learn than one long one."
+        },
+        {
+          "title": "Use your own words.",
+          "body": "Writing the card is already part of learning it."
+        },
+        {
+          "title": "Say the answer first.",
+          "body": "Decide before you turn the card, or it's easy to think you knew it."
+        },
+        {
+          "title": "A little every day.",
+          "body": "Ten minutes a day beats two hours on Sunday."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="flash"
+    howToTitle="How to make flashcards"
+    steps={[
+      {
+        "title": "Create a deck",
+        "body": "Give it a name, such as the subject or the chapter."
+      },
+      {
+        "title": "Add your cards",
+        "body": "Type them one at a time, or paste a whole list."
+      },
+      {
+        "title": "Study",
+        "body": "Turn each card and say if you knew it. Come back when the next ones are due."
+      }
+    ]}
+    features={[
+      {
+        "title": "Spaced out for you",
+        "body": "Known cards return after 1, 3, 7, 16 and then 35 days."
+      },
+      {
+        "title": "Missed cards return",
+        "body": "They come back after a few others, until you know them."
+      },
+      {
+        "title": "Paste a list",
+        "body": "From notes, Excel, Anki or Quizlet, up to 2,000 cards in a deck."
+      },
+      {
+        "title": "Print them",
+        "body": "Eight cards on a page, with answers behind the questions."
+      },
+      {
+        "title": "Either side first",
+        "body": "Ask with the answer side, which is useful for languages."
+      },
+      {
+        "title": "Private",
+        "body": "Decks stay in your browser. There's no account."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Where are my cards saved?",
+        "a": "In this browser, on this device. They aren't sent anywhere, so they also don't appear on your other devices. Use a backup file to move them."
+      },
+      {
+        "q": "Can I bring in cards from Quizlet or Anki?",
+        "a": "Yes, as text. Export or copy the set with a tab or comma between the two sides, then paste it under Add many cards at once. Pictures and sound don't come along."
+      },
+      {
+        "q": "How do I print cards with the answers on the back?",
+        "a": "Choose Both sides, download the PDF, and print on both sides of the paper with the long-edge option."
+      },
+      {
+        "q": "How does it decide when a card comes back?",
+        "a": "Each time you know a card on the day it's due, the wait gets longer, up to 35 days. If you miss it, it starts again."
+      },
+      {
+        "q": "Can I put pictures on a card?",
+        "a": "No, only text. Up to 1,000 characters fit on each side."
+      }
+    ]}
+  />
+</ToolLayout>

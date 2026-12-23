@@ -10,7 +10,7 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | PDF to Image | [/pdf-to-image/](https://devsamtools.com/pdf-to-image/) | `apps/pdf2img` |
 | Image Compressor | [/image-compressor/](https://devsamtools.com/image-compressor/) | `apps/compress` |
 | PDF Tools (edit, sign, merge, split, protect…) | [/pdf-toolkit/](https://devsamtools.com/pdf-toolkit/) | `apps/pdf` |
-| QR Code Generator (and barcodes) | [/qr-code-generator/](https://devsamtools.com/qr-code-generator/) | `apps/qr` |
+| QR Code Generator (and barcodes, WhatsApp links) | [/qr-code-generator/](https://devsamtools.com/qr-code-generator/) | `apps/qr` |
 | QR Code Scanner | [/qr-code-scanner/](https://devsamtools.com/qr-code-scanner/) | `apps/qrscan` |
 | Dev Formatter | [/dev-formatter/](https://devsamtools.com/dev-formatter/) | `apps/dev` |
 | Code Minifier | [/code-minifier/](https://devsamtools.com/code-minifier/) | `apps/minify` |
@@ -56,6 +56,10 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Age Calculator | [/age-calculator/](https://devsamtools.com/age-calculator/) | `apps/age` |
 | Typing Speed Test | [/typing-speed-test/](https://devsamtools.com/typing-speed-test/) | `apps/typing` |
 | Study Timer | [/study-timer/](https://devsamtools.com/study-timer/) | `apps/timer` |
+| Flashcard Maker | [/flashcard-maker/](https://devsamtools.com/flashcard-maker/) | `apps/flash` |
+| Spin the Wheel | [/spin-the-wheel/](https://devsamtools.com/spin-the-wheel/) | `apps/wheel` |
+| Event Countdown | [/event-countdown/](https://devsamtools.com/event-countdown/) | `apps/countdown` |
+| Time Zone Planner | [/time-zone-planner/](https://devsamtools.com/time-zone-planner/) | `apps/zones` |
 
 ## Stack
 

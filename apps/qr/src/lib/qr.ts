@@ -54,8 +54,9 @@ export function payload(kind: Kind, f: Fields): string {
       return `SMSTO:${f.phone}:${f.message ?? ""}`;
     }
     case "whatsapp": {
-      const digits = (f.phone ?? "").replace(/[^\d]/g, "");
-      if (!digits) return "";
+      const digits = (f.phone ?? "").replace(/[^\d]/g, "").replace(/^00/, "");
+      // No country code starts with 0, so this is a local number, which WhatsApp can't open.
+      if (!digits || digits[0] === "0") return "";
       return `https://wa.me/${digits}${f.message ? `?text=${encodeURIComponent(f.message)}` : ""}`;
     }
   }

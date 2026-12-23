@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import ZonePlanner from "../components/ZonePlanner";
+---
+
+<ToolLayout
+  slug="zones"
+  title="Time Zone Planner: Find a Meeting Time That Works"
+  description="Compare the hours in several cities side by side, see the best meeting times, and copy them or save a calendar file. Handles summer time by itself."
+>
+  <ToolHero
+    title="Find a meeting time across time zones"
+    intro="Add the cities, and see everyone's hours next to each other. The best times for the day are picked out for you."
+    chips={["Up to 12 places","Knows summer time","Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <ZonePlanner client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "When nobody's hours match",
+      "paragraphs": [
+        "Some cities have no working hours in common. Lagos and Tokyo are 8 hours apart, so one side will meet early or late. A few ways to keep it fair:"
+      ],
+      "list": [
+        {
+          "title": "Take turns.",
+          "body": "Move a weekly call, so it isn't always the same person who stays up."
+        },
+        {
+          "title": "Keep it short.",
+          "body": "Fifteen minutes at the edge of the day is easier than an hour."
+        },
+        {
+          "title": "Record it",
+          "body": "for the people who would have to get up at night."
+        },
+        {
+          "title": "Write first.",
+          "body": "Many meetings can be a message that people answer in their own morning."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="zones"
+    howToTitle="How to plan across time zones"
+    steps={[
+      {
+        "title": "Add the places",
+        "body": "Search for a city or country. The first one is your own."
+      },
+      {
+        "title": "Pick a time",
+        "body": "Press one of the best times, or any hour in the chart."
+      },
+      {
+        "title": "Share it",
+        "body": "Copy the time for each city, or save a calendar file."
+      }
+    ]}
+    features={[
+      {
+        "title": "Best times first",
+        "body": "Up to three starts that suit the most people."
+      },
+      {
+        "title": "Colours for the day",
+        "body": "Working hours, early or late, and night."
+      },
+      {
+        "title": "Half hours too",
+        "body": "India, Nepal and other places are shown exactly."
+      },
+      {
+        "title": "Clock changes",
+        "body": "A warning when clocks are about to move."
+      },
+      {
+        "title": "Your working hours",
+        "body": "Set when work starts and ends."
+      },
+      {
+        "title": "Private",
+        "body": "Your cities are saved only in your browser."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does it know about summer time?",
+        "a": "Yes. Every time is worked out for the date you choose, not for today."
+      },
+      {
+        "q": "Why can't I find my town?",
+        "a": "The list has the larger cities. Choose one that shares your clock, or type the country."
+      },
+      {
+        "q": "What is the difference between GMT and UTC?",
+        "a": "For planning a meeting, none. London uses GMT in winter but is an hour ahead of it in summer, so choose London or UTC with care."
+      },
+      {
+        "q": "Will the calendar file be right for everyone?",
+        "a": "Yes. The file holds one exact moment, and each calendar shows it in its owner's time."
+      },
+      {
+        "q": "Does it leave out weekends and holidays?",
+        "a": "No. The day is shown next to each time, so check that it isn't a day off for someone."
+      }
+    ]}
+  />
+</ToolLayout>
