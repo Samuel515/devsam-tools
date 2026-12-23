@@ -1,0 +1,16 @@
+// Serves devsamtools.com/spin-the-wheel/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-wheel",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/spin-the-wheel",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/spin-the-wheel", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/spin-the-wheel/*", "zone_name": "devsamtools.com" }
+  ]
+}

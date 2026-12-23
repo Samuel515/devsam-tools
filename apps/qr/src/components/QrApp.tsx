@@ -136,6 +136,9 @@ export default function QrApp({ defaultKind = "url" }: { defaultKind?: Kind }) {
               <Field label="WhatsApp number" hint="Include the country code, e.g. +234 801 234 5678">
                 <input className="input" type="tel" value={fields.phone ?? ""} onChange={set("phone")} />
               </Field>
+              {/^\D*0(?!0)/.test(fields.phone ?? "") && (
+                <p className="text-sm font-semibold text-danger" role="status">Start with the country code. For a Nigerian number, 0801… becomes +234 801….</p>
+              )}
               <Field label="Pre-filled message (optional)">
                 <textarea className="textarea min-h-24" value={fields.message ?? ""} onChange={set("message")} />
               </Field>

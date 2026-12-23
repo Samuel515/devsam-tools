@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import SpinWheel from "../components/SpinWheel";
+---
+
+<ToolLayout
+  slug="wheel"
+  title="Spin the Wheel: Random Name and Choice Picker"
+  description="Add names or choices and spin the wheel to pick one at random. Fair for raffles, giveaways and classrooms, takes winners off, and works offline."
+>
+  <ToolHero
+    title="Spin the wheel to pick a winner"
+    intro="Type names, prizes or choices, one on each line, and spin. Every slice has the same chance."
+    chips={["Fair random pick","Up to 1,000 names","Names stay with you"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <SpinWheel client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Running a fair draw",
+      "paragraphs": [
+        "The wheel is fair by itself. What people argue about is what happens around it, so decide these first:"
+      ],
+      "list": [
+        {
+          "title": "Who is in.",
+          "body": "Close the entries and show the list before you spin."
+        },
+        {
+          "title": "How many chances.",
+          "body": "Say if one person can have more than one entry."
+        },
+        {
+          "title": "Can someone win twice?",
+          "body": "If not, take each winner off the wheel."
+        },
+        {
+          "title": "No second spins.",
+          "body": "Agree on what happens if the winner isn't there."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="wheel"
+    howToTitle="How to pick a random name"
+    steps={[
+      {
+        "title": "Add the entries",
+        "body": "Type or paste them, one on each line."
+      },
+      {
+        "title": "Spin",
+        "body": "The wheel turns for five seconds and stops on the winner."
+      },
+      {
+        "title": "Go again",
+        "body": "Leave the winner on, or take them off for the next prize."
+      }
+    ]}
+    features={[
+      {
+        "title": "Fair by design",
+        "body": "Picked with your browser's secure random numbers."
+      },
+      {
+        "title": "Take winners off",
+        "body": "By hand, or by itself after each spin."
+      },
+      {
+        "title": "Keeps the list",
+        "body": "See every winner in order and copy the list."
+      },
+      {
+        "title": "Numbers too",
+        "body": "Fill the wheel from 1 to any number up to 1,000."
+      },
+      {
+        "title": "More chances",
+        "body": "Write a name twice and it gets two slices."
+      },
+      {
+        "title": "Private",
+        "body": "Names are saved only in your browser."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Is the wheel really random?",
+        "a": "Yes. The winner is picked with the same kind of random numbers that browsers use for security. The wheel then turns to that slice."
+      },
+      {
+        "q": "Can I choose who wins?",
+        "a": "No. There's no setting for that, hidden or not."
+      },
+      {
+        "q": "How many names can I add?",
+        "a": "Up to 1,000. With more than about 150, the slices are too thin for names, but the winner is still shown in large letters."
+      },
+      {
+        "q": "Can I give someone a better chance?",
+        "a": "Yes. Write their name on more than one line, and each line gets its own slice."
+      },
+      {
+        "q": "Is my list saved?",
+        "a": "Yes, in this browser, with the winners. Press Clear to remove the names, and Clear list to remove the winners."
+      }
+    ]}
+  />
+</ToolLayout>

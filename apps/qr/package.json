@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@devsam/ui": "*",
+    "libphonenumber-js": "^1.13.17",
     "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {

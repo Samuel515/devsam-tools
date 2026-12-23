@@ -52,7 +52,11 @@ export type ToolSlug =
   | "interest"
   | "age"
   | "typing"
-  | "timer";
+  | "timer"
+  | "flash"
+  | "wheel"
+  | "countdown"
+  | "zones";
 
 export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money" | "Everyday";
 
@@ -157,7 +161,7 @@ export const tools: Tool[] = [
     related: ["qrscan", "password", "resize"],
     category: "Text",
     accepts: [],
-    keywords: ["qr code","qr generator","wifi qr","barcode generator","ean-13","upc","code 128"],
+    keywords: ["qr code","qr generator","wifi qr","barcode generator","ean-13","upc","code 128","whatsapp link","wa.me link","click to chat"],
   },
   {
     slug: "qrscan",
@@ -743,6 +747,58 @@ export const tools: Tool[] = [
     category: "Everyday",
     accepts: [],
     keywords: ["pomodoro", "pomodoro timer", "focus timer", "25 minute timer", "break timer", "countdown"],
+  },
+  {
+    slug: "flash",
+    name: "Flashcard Maker",
+    short: "Flashcards",
+    tagline: "Make question and answer cards, and see the ones you miss more often.",
+    hue: 295,
+    glyph: "Q/A",
+    path: "flashcard-maker",
+    related: ["timer", "typing", "csv"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["flash cards", "study cards", "revision cards", "quiz", "spaced repetition", "printable flashcards", "memorise"],
+  },
+  {
+    slug: "wheel",
+    name: "Spin the Wheel",
+    short: "Spin the wheel",
+    tagline: "Add names or choices, spin, and let chance pick a fair winner.",
+    hue: 350,
+    glyph: "SPIN",
+    path: "spin-the-wheel",
+    related: ["countdown", "flash", "timer"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["wheel of names", "random name picker", "raffle", "giveaway", "prize wheel", "random picker", "decision wheel", "spinner"],
+  },
+  {
+    slug: "countdown",
+    name: "Event Countdown",
+    short: "Countdown",
+    tagline: "Count down to a date and share it with a link.",
+    hue: 95,
+    glyph: "DAY",
+    path: "event-countdown",
+    related: ["zones", "timer", "age"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["countdown timer", "days until", "wedding countdown", "birthday countdown", "new year countdown", "exam countdown", "launch"],
+  },
+  {
+    slug: "zones",
+    name: "Time Zone Planner",
+    short: "Time zones",
+    tagline: "Find a meeting time that suits people in different cities.",
+    hue: 165,
+    glyph: "GMT",
+    path: "time-zone-planner",
+    related: ["countdown", "timer", "cron"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["time zone converter", "meeting planner", "world clock", "time difference", "time in another country", "schedule across time zones"],
   },
 ];
 

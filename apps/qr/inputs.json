@@ -1,6 +1,6 @@
 {
   "//": "Made by `npm run inputs`. Don't edit.",
-  "listed": "ebc77a4c0cd2",
+  "listed": "26aee8509527",
   "files": {
     "packages/ui/src/app/client.ts": "3dcb65779711",
     "packages/ui/src/app/menu.ts": "8110036a3ef2",
@@ -29,6 +29,7 @@
     "packages/ui/src/guides/index.ts": "e3b0c44298fc",
     "packages/ui/src/guides/qr.ts": "266ab7814547",
     "packages/ui/src/guides/types.ts": "75afb22c60b2",
+    "packages/ui/src/guides/whatsapp.ts": "0d2f867c4b25",
     "packages/ui/src/layouts/ToolLayout.astro": "a4d53aa83c3f",
     "packages/ui/src/lib/accordion.ts": "4db2e7f61512",
     "packages/ui/src/lib/celebrate.ts": "f75236205851",
@@ -57,6 +58,7 @@
     "@types/react-dom": "19.3.0 3e2f55e34471",
     "astro": "7.4.13 6f5a8bc714f1",
     "fflate": "0.8.4 c41aaa322586",
+    "libphonenumber-js": "1.13.17 69e524b25184",
     "qrcode-generator": "2.0.4 a023d5cf9453",
     "react": "19.3.1 f4529719455f",
     "react-dom": "19.3.1 697a1e6e9373",

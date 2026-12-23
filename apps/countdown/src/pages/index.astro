@@ -1,0 +1,126 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import CountdownApp from "../components/CountdownApp";
+---
+
+<ToolLayout
+  slug="countdown"
+  title="Event Countdown: Make One and Share the Link"
+  description="Count down the days, hours and minutes to a wedding, exam, birthday or launch. Pick a colour, share it with a link and save it to your calendar."
+>
+  {/* A shared link shows only the countdown. This runs before anything is drawn, so the rest doesn't flash. */}
+  <script is:inline>
+    document.documentElement.toggleAttribute("data-shared", /^#(?:.*&)?d=/.test(location.hash));
+  </script>
+  <style is:global>
+    [data-shared] [data-maker] { display: none; }
+    [data-shared] #tool { min-height: 70vh; padding-top: 2rem; }
+  </style>
+  <div data-maker>
+  <ToolHero
+    title="Make a countdown to share"
+    intro="Enter the event and the date, choose a colour, and send the link. Anyone who opens it sees the days, hours, minutes and seconds."
+    chips={["No account","Correct in every time zone","Works for any date"]}
+  />
+  </div>
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <CountdownApp client:load />
+    </div>
+  </section>
+
+  <div data-maker>
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "One moment, or everyone's own clock?",
+      "paragraphs": [
+        "A countdown can mean two things for people in different countries. Choose with Whose time is that?"
+      ],
+      "list": [
+        {
+          "title": "A match, a launch or an online class",
+          "body": "starts at one moment. Choose the time zone of the event, and everyone reaches zero together."
+        },
+        {
+          "title": "New Year or a birthday",
+          "body": "starts at midnight wherever you are. Choose each person's own time."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="countdown"
+    howToTitle="How to make a countdown"
+    steps={[
+      {
+        "title": "Name the event",
+        "body": "Add the date and the time."
+      },
+      {
+        "title": "Make it yours",
+        "body": "Choose a colour, and a message for when it's time."
+      },
+      {
+        "title": "Share the link",
+        "body": "Copy it into a chat, an email or an invitation."
+      }
+    ]}
+    features={[
+      {
+        "title": "Nothing to install",
+        "body": "The link opens in any modern browser."
+      },
+      {
+        "title": "Right everywhere",
+        "body": "Guests also see the time in their own zone."
+      },
+      {
+        "title": "Your message",
+        "body": "Show your own words when the countdown ends."
+      },
+      {
+        "title": "Save the date",
+        "body": "A calendar file for Google, Outlook or Apple."
+      },
+      {
+        "title": "Full screen",
+        "body": "For a projector or a TV on the day."
+      },
+      {
+        "title": "Private",
+        "body": "The details are in the link, not on a server."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can I change a countdown after I've shared it?",
+        "a": "Not the one people already have. The details are part of the link, so make the change and send the new link."
+      },
+      {
+        "q": "Does the link stop working one day?",
+        "a": "It has no end date. After the event it shows your message and how many days ago it was."
+      },
+      {
+        "q": "Who can see my event?",
+        "a": "Anyone who has the link. The name and date are written in it, so leave out anything private."
+      },
+      {
+        "q": "Why does the chat preview say Event Countdown and not my title?",
+        "a": "Chat apps read the page without your details, because those are never sent to the website. People see your title when they open the link."
+      },
+      {
+        "q": "Can I put it on my own website?",
+        "a": "You can link to it. There's no version to place inside another page."
+      }
+    ]}
+  />
+  </div>
+</ToolLayout>

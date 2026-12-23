@@ -1,0 +1,127 @@
+---
+import { link } from "@devsam/ui/lib/link";
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import Breadcrumbs from "@devsam/ui/components/Breadcrumbs.astro";
+import { guide } from "@devsam/ui/guides/whatsapp.ts";
+import WhatsAppLink from "../components/WhatsAppLink";
+---
+
+<ToolLayout
+  slug="qr"
+  title="WhatsApp Link Generator: Chat Link with a Message"
+  description="Turn your phone number into a WhatsApp chat link with a ready-typed message. Checks the number, adds the country code, and makes a QR code and a button."
+>
+  <Breadcrumbs slug="qr" current="WhatsApp link" />
+  <ToolHero
+    title="Create a WhatsApp chat link"
+    intro="Customers press the link and a chat with you opens, without saving your number first. Add a message and it's already typed in."
+    chips={["Checks your number", "QR code included", "Free, no sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <WhatsAppLink client:load />
+    </div>
+    <p class="mt-4 text-sm">Want colours or a logo in the code? Use the <a class="font-semibold underline underline-offset-4" href={link("/whatsapp-qr-code/")}>WhatsApp QR code page</a>. This site isn't connected with WhatsApp.</p>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection topic={{
+    "heading": "Where to put your link",
+    "paragraphs": [
+      "The fewer steps it takes to reach you, the more people will write."
+    ],
+    "list": [
+      {
+        "title": "Social media profiles:",
+        "body": "many apps allow one link, and this one opens a chat with you."
+      },
+      {
+        "title": "Adverts and posts:",
+        "body": "use a different message for each one, and you can tell where a customer came from."
+      },
+      {
+        "title": "Email signature:",
+        "body": "people can write to you from their phone or computer."
+      },
+      {
+        "title": "Shop window or packaging:",
+        "body": "print the QR code, at least 2 cm wide."
+      }
+    ]
+  }} />
+
+  <Explainer
+    slug="qr"
+    guide={guide}
+    guideTitle="WhatsApp link guide"
+    howToTitle="How to make a WhatsApp link"
+    steps={[
+      {
+        "title": "Enter your number",
+        "body": "Choose the country and type it the way you normally do."
+      },
+      {
+        "title": "Add a message",
+        "body": "It's typed in for the customer, who only has to press send."
+      },
+      {
+        "title": "Copy the link",
+        "body": "Or download the QR code, or the button for your website."
+      }
+    ]}
+    features={[
+      {
+        "title": "Fixes the number",
+        "body": "The first 0 goes and the country code is added, by each country's own rules."
+      },
+      {
+        "title": "Catches mistakes",
+        "body": "You're told when a digit is missing or there's one too many."
+      },
+      {
+        "title": "Ready-typed message",
+        "body": "With new lines, emoji and any language."
+      },
+      {
+        "title": "QR code included",
+        "body": "PNG for screens and SVG for printing."
+      },
+      {
+        "title": "Website button",
+        "body": "Copy a few lines of HTML and paste them in."
+      },
+      {
+        "title": "Private",
+        "body": "Your number isn't sent to us or saved."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Do people need to save my number first?",
+        "a": "No. The link opens a chat with your number straight away."
+      },
+      {
+        "q": "Does it work with WhatsApp Business?",
+        "a": "Yes. The link works for any number with an active WhatsApp account."
+      },
+      {
+        "q": "Why does WhatsApp say the number isn't valid?",
+        "a": "The number may not have a WhatsApp account, or a digit is wrong. Press Test it before you share the link."
+      },
+      {
+        "q": "Can I see how many people used the link?",
+        "a": "Not here. The link goes straight to WhatsApp, so nobody counts the visits."
+      },
+      {
+        "q": "Can I link to a group?",
+        "a": "Not with a number. In WhatsApp, open the group's info and copy its invite link."
+      }
+    ]}
+  />
+</ToolLayout>
