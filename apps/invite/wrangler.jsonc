@@ -1,0 +1,16 @@
+// Serves devsamtools.com/invitation-maker/. Deploy settings: README.md
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "devsam-invite",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "base_path": "/invitation-maker",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "devsamtools.com/invitation-maker", "zone_name": "devsamtools.com" },
+    { "pattern": "devsamtools.com/invitation-maker/*", "zone_name": "devsamtools.com" }
+  ]
+}

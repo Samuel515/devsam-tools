@@ -56,7 +56,12 @@ export type ToolSlug =
   | "flash"
   | "wheel"
   | "countdown"
-  | "zones";
+  | "zones"
+  | "gpa"
+  | "cite"
+  | "handwriting"
+  | "invite"
+  | "keyboard";
 
 export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money" | "Everyday";
 
@@ -799,6 +804,71 @@ export const tools: Tool[] = [
     category: "Everyday",
     accepts: [],
     keywords: ["time zone converter", "meeting planner", "world clock", "time difference", "time in another country", "schedule across time zones"],
+  },
+  {
+    slug: "gpa",
+    name: "GPA Calculator",
+    short: "GPA calculator",
+    tagline: "Work out your GPA and CGPA on the Nigerian 5.0 or US 4.0 scale.",
+    hue: 130,
+    glyph: "5.0",
+    path: "gpa-calculator",
+    related: ["age", "timer", "flash"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["cgpa calculator", "gpa calculator nigeria", "5.0 scale", "4.0 scale", "class of degree", "grade point average"],
+  },
+  {
+    slug: "cite",
+    name: "Citation Generator",
+    short: "Citations",
+    tagline: "Write references in APA, MLA or Harvard style.",
+    hue: 265,
+    glyph: "(99)",
+    path: "citation-generator",
+    related: ["words", "flash", "handwriting"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["apa citation generator", "mla citation", "harvard referencing", "reference generator", "bibliography maker", "works cited"],
+  },
+  {
+    slug: "handwriting",
+    name: "Text to Handwriting",
+    short: "Handwriting",
+    tagline: "Turn typed text into handwritten pages on lined or plain paper.",
+    hue: 240,
+    glyph: "Aa",
+    path: "text-to-handwriting",
+    related: ["cite", "signature", "words"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["text to handwriting converter", "handwriting generator", "typed text to handwriting", "handwritten notes", "handwriting font pdf"],
+  },
+  {
+    slug: "invite",
+    name: "Invitation Maker",
+    short: "Invitations",
+    tagline: "Design an invitation for a wedding, a birthday or any event.",
+    hue: 15,
+    glyph: "RSVP",
+    path: "invitation-maker",
+    related: ["countdown", "card", "collage"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["invitation card maker", "wedding invitation", "birthday invitation", "party invitation", "whatsapp invitation", "invitation template"],
+  },
+  {
+    slug: "keyboard",
+    name: "Keyboard Tester",
+    short: "Keyboard test",
+    tagline: "Press each key to check that it works.",
+    hue: 200,
+    glyph: "KEY",
+    path: "keyboard-tester",
+    related: ["typing", "camtest", "password"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["keyboard test", "key test online", "check keyboard keys", "laptop keyboard test", "ghosting test", "stuck key"],
   },
 ];
 

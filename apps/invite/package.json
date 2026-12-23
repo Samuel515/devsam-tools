@@ -1,0 +1,23 @@
+{
+  "name": "@devsam/invite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@devsam/ui": "*",
+    "@fontsource/great-vibes": "^5.0.0",
+    "@fontsource/dancing-script": "^5.0.0",
+    "@fontsource/pinyon-script": "^5.0.0",
+    "@fontsource/eb-garamond": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/baloo-2": "^5.0.0",
+    "pdf-lib": "^1.17.1"
+  }
+}

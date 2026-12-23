@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import GpaCalculator from "../components/GpaCalculator";
+---
+
+<ToolLayout
+  slug="gpa"
+  title="GPA Calculator: CGPA on the 5.0 and 4.0 Scales"
+  description="Work out your GPA and CGPA on the Nigerian 5.0 or US 4.0 scale. See your class of degree and the average you need for a target. Free, no sign-up."
+>
+  <ToolHero
+    title="Calculate your GPA and CGPA"
+    intro="Enter the units and the grade for each course. Your GPA, your CGPA and your class of degree appear as you type."
+    chips={["Nigerian 5.0 and US 4.0","Class of degree","Saved in your browser"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <GpaCalculator client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Units matter as much as grades",
+      "paragraphs": [
+        "A 4-unit course moves your average four times as much as a 1-unit course. That helps you decide where to spend your time:"
+      ],
+      "list": [
+        {
+          "title": "Protect the big courses.",
+          "body": "An A in a 4-unit course adds 20 points on the 5.0 scale. In a 1-unit course it adds 5."
+        },
+        {
+          "title": "Don't ignore an F.",
+          "body": "It adds no points, but its units still count and pull the average down."
+        },
+        {
+          "title": "Start early.",
+          "body": "Every semester adds units, so each new result moves your CGPA a little less than the last one."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="gpa"
+    howToTitle="How to work out your GPA"
+    steps={[
+      {
+        "title": "Choose the scale",
+        "body": "Nigeria 5.0 or US 4.0. Change the points if your school uses others."
+      },
+      {
+        "title": "Enter your courses",
+        "body": "Add the units and the grade for each one. The name is optional."
+      },
+      {
+        "title": "Add more semesters",
+        "body": "Or enter the CGPA and units you already have."
+      }
+    ]}
+    features={[
+      {
+        "title": "Weighted properly",
+        "body": "Every grade counts by its units, and so does every semester."
+      },
+      {
+        "title": "Class of degree",
+        "body": "From First Class to Pass on the 5.0 scale."
+      },
+      {
+        "title": "Reach a target",
+        "body": "See the average you need in the units you have left."
+      },
+      {
+        "title": "Carry on from before",
+        "body": "Start with your present CGPA instead of old courses."
+      },
+      {
+        "title": "Your school's points",
+        "body": "Change the value of any grade."
+      },
+      {
+        "title": "Private",
+        "body": "Your grades stay in your browser."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "What is the difference between GPA and CGPA?",
+        "a": "GPA is for one semester. CGPA covers every semester so far. It's worked out from all your units together, not by averaging the GPAs."
+      },
+      {
+        "q": "Does an F count?",
+        "a": "Yes. It gives no points, but its units are included. If you repeat the course, your school's rules decide whether the old F stays."
+      },
+      {
+        "q": "What CGPA is a First Class?",
+        "a": "On the Nigerian 5.0 scale it's 4.50 or more. Second Class Upper starts at 3.50, Second Class Lower at 2.40 and Third Class at 1.50."
+      },
+      {
+        "q": "My school gives other points. Can I still use this?",
+        "a": "Yes. Open Grade points and type the numbers from your handbook."
+      },
+      {
+        "q": "Why is no class shown on the US scale?",
+        "a": "US colleges set their own honours, such as cum laude, and the cut-offs differ from school to school."
+      }
+    ]}
+  />
+</ToolLayout>

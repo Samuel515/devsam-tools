@@ -1,0 +1,24 @@
+{
+  "name": "@devsam/handwriting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node ../../scripts/check-assets.mjs dist",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@devsam/ui": "*",
+    "@fontsource/caveat": "^5.0.0",
+    "@fontsource/mali": "^5.0.0",
+    "@fontsource/patrick-hand": "^5.0.0",
+    "@fontsource/homemade-apple": "^5.0.0",
+    "@fontsource/reenie-beanie": "^5.0.0",
+    "@fontsource/nothing-you-could-do": "^5.0.0",
+    "@fontsource/shadows-into-light": "^5.0.0",
+    "@fontsource/cedarville-cursive": "^5.0.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
