@@ -1,33 +1,11 @@
 ---
-// Every tool, grouped by category.
-import { categories, toolsIn, toolUrl, type ToolSlug } from "../tools";
-import { fillFor } from "../palette.ts";
-
-interface Props {
-  current?: ToolSlug;
-}
-const { current } = Astro.props;
+// Every tool, grouped by category. The script in app/menu.ts fills it in as the visitor scrolls near.
+import { origin } from "../tools";
 ---
 
 <section class="no-print mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="all-tools">
   <h2 id="all-tools" class="text-2xl sm:text-3xl">All free tools</h2>
-  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      categories.map((c) => (
-        <div>
-          <p class="label mb-2">{c}</p>
-          <ul class="flex flex-wrap gap-2">
-            {toolsIn(c).map((t) => (
-              <li>
-                <a href={toolUrl(t.slug)} class="pill" title={t.tagline} aria-current={t.slug === current ? "page" : undefined}>
-                  <span class="size-2.5 rounded-full border-[1.5px] border-ink" style={`background:${fillFor(t.hue)}`} aria-hidden="true" />
-                  {t.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+  <div id="all-tools-list" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <p><a href={`${origin}/`} class="btn">See every tool on the home page</a></p>
   </div>
 </section>

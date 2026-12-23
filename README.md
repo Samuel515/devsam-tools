@@ -67,9 +67,11 @@ Browser-only utilities. Files are processed locally and never uploaded.
 apps/<tool>/          Astro site + wrangler.jsonc
 packages/ui/src/
   tools.ts            tool registry (names, hues, related tools)
+  finder.ts           order, search and file matching, for the home page
   config.ts           shared settings
   layouts/            ToolLayout (head, meta, JSON-LD, header/footer)
   components/         shared page sections
+  app/                offline use, and the menus and search box (filled from /tools.json)
   react/              Dropzone, dialogs, small controls
   guides/             long guides for the main pages
   lib/                image codecs, PDF rendering, file helpers
@@ -86,11 +88,12 @@ npm install
 npm run dev -w apps/md
 npm run build -w apps/md
 npm run build            # all apps
+npm run inputs           # after changing packages/ or installing packages: see Deploy
 npm run seo              # titles, descriptions, H1s, canonicals, sitemaps
 npm run lighthouse       # needs Edge
 ```
 
-New tool: add it to `packages/ui/src/tools.ts`, run `node scripts/new-app.mjs <slug>`, `npm install`, then `npm run og` and `npm run icons`.
+New tool: add it to `packages/ui/src/tools.ts`, run `node scripts/new-app.mjs <slug>`, `npm install`, then `npm run og`, `npm run icons` and `npm run inputs`.
 
 ## Installable app and offline use
 
@@ -117,7 +120,18 @@ Each app is a separate Cloudflare Worker built from the repo root:
 | Root directory | *(empty)* |
 | Build | `npm run build -w apps/<tool>` |
 | Deploy | `npx wrangler deploy --config apps/<tool>/wrangler.jsonc` |
-| Watch paths | `apps/<tool>/*`, `packages/*`, `package-lock.json` |
+| Watch paths, tools | `apps/<tool>/*` |
+| Watch paths, `apps/hub` | `apps/hub/*`, `packages/*`, `package-lock.json` |
+
+### Which tools rebuild
+
+A tool rebuilds when something in its own folder changes. Shared code lives outside that folder, so `npm run inputs` writes `apps/<tool>/inputs.json`: hashes of the shared files and npm packages the tool is built from. Run it after changing `packages/` or installing packages, and commit the result. It prints which tools will rebuild and why. The tests and the home page's build fail if one is out of date.
+
+To keep rebuilds few:
+
+- Menus, search and the "All free tools" list come from `/tools.json`, which the home page's app publishes. Keep it that way: anything built into every page that lists all tools rebuilds them all. Pages built long ago read that file too, so add fields to it but don't rename or remove any.
+- Styles, code and options for a few tools go in their own file, not in `base.css`, `tools.ts` or `offline.ts`, which every tool uses.
+- When a new tool needs a package that's already installed, copy the version range from the other `package.json`. A newer one also updates every tool that shares it.
 
 Everything deploys to the Cloudflare account that holds devsamtools.com (wrangler profile `devsamtools`). The Worker name must match `name` in the app's `wrangler.jsonc`, which also defines its routes: `devsamtools.com/<path>/` for a tool. `apps/hub` takes the bare domain and serves everything else: home page, guides, legal pages, `ads.txt` and `/sitemap.xml`, which lists each tool's own sitemap. The old addresses (`devsamc.xyz/tools/…` and `<tool>.devsamc.xyz`) are redirected by the portfolio's Worker. Builds run `scripts/check-assets.mjs` to stay under the 25 MiB per-asset limit.
 

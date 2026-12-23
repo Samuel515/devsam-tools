@@ -1,7 +1,8 @@
 ---
 // Every tool on one grid. The sidebar (a dropdown on phones) filters it in place; without JavaScript every card still shows.
 import ToolIcon from "@devsam/ui/components/ToolIcon.astro";
-import { categories, getTool, popularOrder, toolsIn } from "@devsam/ui/tools.ts";
+import { popularOrder } from "@devsam/ui/finder.ts";
+import { categories, getTool, toolsIn } from "@devsam/ui/tools.ts";
 import { hubTools } from "../data/hub";
 
 const cards = popularOrder.map((s) => ({ ...getTool(s), description: hubTools.find((h) => h.slug === s)!.description }));

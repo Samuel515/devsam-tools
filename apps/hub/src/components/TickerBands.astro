@@ -1,6 +1,7 @@
 ---
 // Two tilted, scrolling bands under the hero. Decoration only.
-import { getTool, popularOrder } from "@devsam/ui/tools.ts";
+import { popularOrder } from "@devsam/ui/finder.ts";
+import { getTool } from "@devsam/ui/tools.ts";
 
 const jobs = popularOrder.map((s) => getTool(s).keywords[0]!.toUpperCase());
 const promises = ["NO UPLOADS", "NO SIGN-UP", "FREE", "OPEN SOURCE", "WORKS OFFLINE"];
