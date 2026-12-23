@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import LoanCalculator from "../components/LoanCalculator";
+---
+
+<ToolLayout
+  slug="loan"
+  title="Loan Calculator: Monthly Payment and Full Schedule"
+  description="Work out a loan's monthly payment, total interest and full repayment schedule. Compares flat and reducing-balance rates, and shows what paying extra saves."
+>
+  <ToolHero
+    title="Loan calculator with a full repayment schedule"
+    intro="Enter the amount, the rate and the length. You'll see the monthly payment, what the loan really costs and every repayment."
+    chips={["Flat or reducing balance","Extra payments","Nothing is sent"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <LoanCalculator client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Four numbers to ask a lender for",
+      "paragraphs": [
+        "An offer is hard to judge from the monthly payment alone. Ask for these in writing."
+      ],
+      "list": [
+        {
+          "title": "The total to pay back:",
+          "body": "everything you'll pay from the first month to the last."
+        },
+        {
+          "title": "The kind of rate:",
+          "body": "flat or reducing balance, and per month or per year."
+        },
+        {
+          "title": "The fees:",
+          "body": "processing, insurance and anything taken out before you get the money."
+        },
+        {
+          "title": "The cost of paying early:",
+          "body": "some lenders charge for it, and with a flat rate it may save nothing."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="loan"
+    howToTitle="How to work out a loan"
+    steps={[
+      {
+        "title": "Enter the loan",
+        "body": "The amount, the interest rate and the number of months or years."
+      },
+      {
+        "title": "Choose the kind of rate",
+        "body": "Reducing balance for most banks, or flat rate for many quick loans."
+      },
+      {
+        "title": "Read the cost",
+        "body": "Check the total interest as well as the monthly payment, and download the schedule."
+      }
+    ]}
+    features={[
+      {
+        "title": "Shows a flat rate's real cost",
+        "body": "See which normal loan rate costs the same."
+      },
+      {
+        "title": "Every payment listed",
+        "body": "What goes off the loan, what is interest and what you still owe."
+      },
+      {
+        "title": "Extra payments",
+        "body": "See the interest you save and how much sooner you finish."
+      },
+      {
+        "title": "Adds up exactly",
+        "body": "Rounded to the kobo or cent, like a real payment."
+      },
+      {
+        "title": "Your currency",
+        "body": "Naira, dollars, pounds, euros, cedis, shillings, rand and more."
+      },
+      {
+        "title": "Private",
+        "body": "The numbers stay on your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "What's the difference between a flat rate and a reducing balance?",
+        "a": "A flat rate charges interest on the full amount every month. A reducing balance charges it only on what you still owe, so the same rate costs much less."
+      },
+      {
+        "q": "How do I turn a yearly rate into a monthly one?",
+        "a": "Divide it by 12. A loan at 24% a year charges 2% a month. You can also enter the yearly rate and choose per year."
+      },
+      {
+        "q": "Does paying extra each month help?",
+        "a": "With a reducing balance, yes. It lowers what you owe, so later interest is smaller and the loan ends sooner. Ask first if there's a fee for paying early."
+      },
+      {
+        "q": "Can I use it for a mortgage or a car loan?",
+        "a": "Yes, if the payments are the same every month. It goes up to 50 years. Insurance and taxes that are collected with a mortgage aren't included."
+      },
+      {
+        "q": "Why is my bank's payment a little different?",
+        "a": "Banks may count the exact days in a month, round differently or add fees. Ask for the full schedule if the difference is more than small change."
+      }
+    ]}
+  />
+</ToolLayout>

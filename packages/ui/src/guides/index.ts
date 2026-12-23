@@ -8,6 +8,11 @@ import { guide as sticker } from "./sticker";
 import { guide as grid } from "./grid";
 import { guide as shot } from "./shot";
 import { guide as palette } from "./palette";
+import { guide as loan } from "./loan";
+import { guide as interest } from "./interest";
+import { guide as age } from "./age";
+import { guide as typing } from "./typing";
+import { guide as timer } from "./timer";
 import { guide as cron } from "./cron";
 import { guide as csv } from "./csv";
 import { guide as diff } from "./diff";
@@ -47,4 +52,4 @@ import { guide as vtrim } from "./vtrim";
 import { guide as watermark } from "./watermark";
 import { guide as words } from "./words";
 
-export const guides: Partial<Record<ToolSlug, Guide>> = { cron, csv, animate, diff, grid, palette, regex, shot, atrim, collage, meme, sticker, bg, blur, camtest, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, screen, signature, speak, vcompress, vframe, vgif, vmp3, voice, vtrim, watermark, words };
+export const guides: Partial<Record<ToolSlug, Guide>> = { age, interest, loan, timer, typing, cron, csv, animate, diff, grid, palette, regex, shot, atrim, collage, meme, sticker, bg, blur, camtest, card, certificate, compress, cv, dev, image, letterhead, md, minify, obfuscate, password, pdf, pdf2img, pdfcompress, photo, qr, qrscan, receipt, resize, screen, signature, speak, vcompress, vframe, vgif, vmp3, voice, vtrim, watermark, words };

@@ -51,6 +51,11 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Regex Tester | [/regex-tester/](https://devsamtools.com/regex-tester/) | `apps/regex` |
 | Cron Expression Builder | [/cron-expression-builder/](https://devsamtools.com/cron-expression-builder/) | `apps/cron` |
 | CSV Converter | [/csv-converter/](https://devsamtools.com/csv-converter/) | `apps/csv` |
+| Loan Calculator | [/loan-calculator/](https://devsamtools.com/loan-calculator/) | `apps/loan` |
+| Compound Interest Calculator | [/compound-interest-calculator/](https://devsamtools.com/compound-interest-calculator/) | `apps/interest` |
+| Age Calculator | [/age-calculator/](https://devsamtools.com/age-calculator/) | `apps/age` |
+| Typing Speed Test | [/typing-speed-test/](https://devsamtools.com/typing-speed-test/) | `apps/typing` |
+| Study Timer | [/study-timer/](https://devsamtools.com/study-timer/) | `apps/timer` |
 
 ## Stack
 

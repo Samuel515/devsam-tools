@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import StudyTimer from "../components/StudyTimer";
+---
+
+<ToolLayout
+  slug="timer"
+  title="Study Timer: 25-Minute Focus Sessions with Breaks"
+  description="A free Pomodoro-style study timer. Work for 25 minutes, rest for 5, and hear a sound when each part ends. Change the lengths, and see your total for today."
+>
+  <ToolHero
+    title="Study timer with breaks"
+    intro="Focus for 25 minutes, then rest for 5. A sound tells you when to stop, and after four sessions you get a longer break."
+    chips={["Change any length","Works in a background tab","No sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <StudyTimer client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Which lengths to try",
+      "paragraphs": [
+        "There's no perfect number. Start with the first one, and change it if you're always interrupted or always bored."
+      ],
+      "list": [
+        {
+          "title": "25 and 5:",
+          "body": "the classic. Good for homework, reading and anything you keep putting off."
+        },
+        {
+          "title": "50 and 10:",
+          "body": "for writing, coding and maths, where it takes a while to get going."
+        },
+        {
+          "title": "15 and 3:",
+          "body": "for a tired evening, younger students or a task you dread."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="timer"
+    howToTitle="How to use the study timer"
+    steps={[
+      {
+        "title": "Press Start",
+        "body": "Work on one thing until you hear the sound."
+      },
+      {
+        "title": "Take the break",
+        "body": "Five minutes away from the desk."
+      },
+      {
+        "title": "Repeat",
+        "body": "After four sessions, take a long break of 15 minutes."
+      }
+    ]}
+    features={[
+      {
+        "title": "Your own lengths",
+        "body": "From 1 to 180 minutes for each part."
+      },
+      {
+        "title": "Stays on time",
+        "body": "Even in a background tab or after a pause."
+      },
+      {
+        "title": "Time in the tab",
+        "body": "See what's left while you work somewhere else."
+      },
+      {
+        "title": "Today's total",
+        "body": "Counts the sessions you finished."
+      },
+      {
+        "title": "Three sounds",
+        "body": "With a volume control, or none at all."
+      },
+      {
+        "title": "Remembers its place",
+        "body": "Reload the page and it carries on."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Does it work when the tab is in the background?",
+        "a": "Yes, on a computer. Keep the page open, and don't mute the tab."
+      },
+      {
+        "q": "Will it ring when my phone is locked?",
+        "a": "Often not, because phones put the browser to sleep. Turn on the option that keeps the screen on, or use the phone's own clock app."
+      },
+      {
+        "q": "Can I change the 25 minutes?",
+        "a": "Yes, to any length from 1 to 180 minutes. The breaks can be changed too."
+      },
+      {
+        "q": "What is the Pomodoro method?",
+        "a": "A way of working in short sessions with breaks, started by Francesco Cirillo in the 1980s. He named it after his kitchen timer, which looked like a tomato."
+      },
+      {
+        "q": "Are my sessions saved?",
+        "a": "The totals for the last few days are kept in this browser. They're not sent anywhere."
+      }
+    ]}
+  />
+</ToolLayout>

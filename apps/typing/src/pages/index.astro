@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import TypingTest from "../components/TypingTest";
+---
+
+<ToolLayout
+  slug="typing"
+  title="Typing Speed Test: Words per Minute and Accuracy"
+  description="Test your typing speed in 15 seconds to 5 minutes. See words per minute, accuracy and the keys you miss. Use common words, sentences or your own text."
+>
+  <ToolHero
+    title="Test your typing speed"
+    intro="Type the words you see until the time runs out. You'll get your speed, your accuracy and the keys to work on."
+    chips={["15 seconds to 5 minutes","Your own text too","No sign-up"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <TypingTest client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "How the speed is counted",
+      "paragraphs": [
+        "A minute with 250 correct characters is 50 words a minute, because a word is always counted as five characters."
+      ],
+      "list": [
+        {
+          "title": "Right words count:",
+          "body": "a word with a mistake in it adds nothing until you fix it."
+        },
+        {
+          "title": "Spaces count too:",
+          "body": "one after every right word."
+        },
+        {
+          "title": "Fixed mistakes lower the accuracy:",
+          "body": "it shows how often the first try was right."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="typing"
+    howToTitle="How to take the typing test"
+    steps={[
+      {
+        "title": "Choose the text and the time",
+        "body": "Common words, full sentences or your own text."
+      },
+      {
+        "title": "Start typing",
+        "body": "The clock starts with your first key."
+      },
+      {
+        "title": "Read your result",
+        "body": "See your speed, your accuracy and which keys you missed."
+      }
+    ]}
+    features={[
+      {
+        "title": "Fair marking",
+        "body": "A skipped letter spoils one word, not the rest of the line."
+      },
+      {
+        "title": "Keys to practise",
+        "body": "Shows what you miss most."
+      },
+      {
+        "title": "Your own text",
+        "body": "Practise a speech, code or another language."
+      },
+      {
+        "title": "Best scores",
+        "body": "Saved on your device for each kind of test."
+      },
+      {
+        "title": "Works on phones",
+        "body": "Uses your normal keyboard."
+      },
+      {
+        "title": "Private",
+        "body": "What you type is never sent."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "What is a good typing speed?",
+        "a": "Many adults who type every day reach about 40 to 60 words a minute. Around 70 is fast."
+      },
+      {
+        "q": "Do mistakes count if I fix them?",
+        "a": "They don't lower your speed, apart from the time they take. They do lower your accuracy."
+      },
+      {
+        "q": "Why is my speed different from another site?",
+        "a": "Sites use different words, and some count wrong words too. The number called Before mistakes is closer to those."
+      },
+      {
+        "q": "Can I practise in another language?",
+        "a": "Yes. Choose My text and paste something in that language."
+      },
+      {
+        "q": "Why can't I paste into the test?",
+        "a": "It would only measure your clipboard. You can paste into My text to choose what to practise."
+      }
+    ]}
+  />
+</ToolLayout>
