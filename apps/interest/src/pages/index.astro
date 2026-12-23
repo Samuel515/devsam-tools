@@ -1,0 +1,118 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import InterestCalculator from "../components/InterestCalculator";
+---
+
+<ToolLayout
+  slug="interest"
+  title="Compound Interest Calculator with Regular Deposits"
+  description="See how savings grow with compound interest and monthly or yearly deposits, or find what to save to reach a goal. Chart, yearly table and CSV download."
+>
+  <ToolHero
+    title="Compound interest calculator"
+    intro="See what your savings could grow to with regular deposits. Or enter a goal and find out how much to put away."
+    chips={["Monthly or yearly deposits","Work back from a goal","Nothing is sent"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <InterestCalculator client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Simple and compound interest",
+      "paragraphs": [
+        "Simple interest is paid only on the money you put in. Compound interest is also paid on the interest you've already earned. Take 100,000 at 10% a year:"
+      ],
+      "list": [
+        {
+          "title": "After 1 year:",
+          "body": "110,000 with both."
+        },
+        {
+          "title": "After 10 years:",
+          "body": "200,000 with simple interest, and about 259,000 with compound interest."
+        },
+        {
+          "title": "After 30 years:",
+          "body": "400,000 with simple interest, and about 1.74 million with compound interest."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="interest"
+    howToTitle="How to work out compound interest"
+    steps={[
+      {
+        "title": "Enter what you have",
+        "body": "What you've saved already, and what you'll add every month or year."
+      },
+      {
+        "title": "Set the rate and the time",
+        "body": "Use the yearly rate, and choose how often interest is added."
+      },
+      {
+        "title": "See the growth",
+        "body": "Look at the total, the chart and the table for every year."
+      }
+    ]}
+    features={[
+      {
+        "title": "Deposits included",
+        "body": "Every month or every year, at the start or the end."
+      },
+      {
+        "title": "Goal mode",
+        "body": "Enter what you want to have, and get the deposit."
+      },
+      {
+        "title": "In today's money",
+        "body": "Add inflation to see what the total would really buy."
+      },
+      {
+        "title": "Clear chart",
+        "body": "Your own money and the interest, side by side for each year."
+      },
+      {
+        "title": "Any schedule",
+        "body": "Interest daily, monthly, quarterly, half-yearly or yearly."
+      },
+      {
+        "title": "Private",
+        "body": "The numbers stay on your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "How often should interest be added?",
+        "a": "More often is better, but the difference is small. At 10% a year, adding it monthly gives 10.47% over a full year instead of 10%."
+      },
+      {
+        "q": "What is the rule of 72?",
+        "a": "A quick way to guess how long money takes to double: divide 72 by the rate. At 8% a year, that's about 9 years."
+      },
+      {
+        "q": "Does this include tax or fees?",
+        "a": "No. Take a yearly fee off the interest rate before you enter it. Tax depends on where you live."
+      },
+      {
+        "q": "Can I use it for shares or funds?",
+        "a": "Only as a rough guide. They don't grow by the same amount each year, and they can lose money."
+      },
+      {
+        "q": "What does today's money mean?",
+        "a": "Prices usually rise, so the same amount buys less later. Enter an inflation rate to see what the final amount would buy at today's prices."
+      }
+    ]}
+  />
+</ToolLayout>

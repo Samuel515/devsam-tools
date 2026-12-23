@@ -47,12 +47,17 @@ export type ToolSlug =
   | "diff"
   | "regex"
   | "cron"
-  | "csv";
+  | "csv"
+  | "loan"
+  | "interest"
+  | "age"
+  | "typing"
+  | "timer";
 
-export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money";
+export type Category = "Image" | "Video" | "Audio" | "PDF" | "Work" | "Text" | "Developer" | "Security" | "Money" | "Everyday";
 
 /** Sidebar order. */
-export const categories: Category[] = ["Image", "Video", "Audio", "PDF", "Work", "Text", "Developer", "Security", "Money"];
+export const categories: Category[] = ["Image", "Video", "Audio", "PDF", "Work", "Text", "Developer", "Security", "Money", "Everyday"];
 
 export type Tool = {
   slug: ToolSlug;
@@ -673,6 +678,71 @@ export const tools: Tool[] = [
     category: "Developer",
     accepts: ["csv", "tsv", "json", "jsonl", "ndjson", "xlsx", "xlsm"],
     keywords: ["csv to json", "json to csv", "csv to excel", "excel to csv", "xlsx to csv", "json to excel", "excel to json", "tsv", "spreadsheet"],
+  },
+  {
+    slug: "loan",
+    name: "Loan Calculator",
+    short: "Loan calculator",
+    tagline: "See the monthly payment, the total interest and every repayment.",
+    hue: 25,
+    glyph: "LN",
+    path: "loan-calculator",
+    related: ["interest", "statement", "csv"],
+    category: "Money",
+    accepts: [],
+    keywords: ["loan repayment", "mortgage calculator", "monthly payment", "amortization schedule", "flat rate loan", "reducing balance", "car loan", "emi"],
+  },
+  {
+    slug: "interest",
+    name: "Compound Interest Calculator",
+    short: "Compound interest",
+    tagline: "See how savings grow with regular deposits, or what to save for a goal.",
+    hue: 150,
+    glyph: "%",
+    path: "compound-interest-calculator",
+    related: ["loan", "statement", "csv"],
+    category: "Money",
+    accepts: [],
+    keywords: ["savings calculator", "investment calculator", "interest calculator", "savings goal", "future value", "compounding"],
+  },
+  {
+    slug: "age",
+    name: "Age Calculator",
+    short: "Age calculator",
+    tagline: "Get an exact age in years, months and days, on any date.",
+    hue: 345,
+    glyph: "AG",
+    path: "age-calculator",
+    related: ["timer", "typing", "cv"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["how old am i", "date of birth", "birthday", "days old", "age difference", "days until birthday"],
+  },
+  {
+    slug: "typing",
+    name: "Typing Speed Test",
+    short: "Typing test",
+    tagline: "Find your typing speed and accuracy, and the keys to practise.",
+    hue: 220,
+    glyph: "WPM",
+    path: "typing-speed-test",
+    related: ["timer", "words", "age"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["wpm test", "words per minute", "typing practice", "keyboard speed", "typing test"],
+  },
+  {
+    slug: "timer",
+    name: "Study Timer",
+    short: "Study timer",
+    tagline: "Study in short sessions with breaks, and a sound when each one ends.",
+    hue: 60,
+    glyph: "25",
+    path: "study-timer",
+    related: ["typing", "speak", "words"],
+    category: "Everyday",
+    accepts: [],
+    keywords: ["pomodoro", "pomodoro timer", "focus timer", "25 minute timer", "break timer", "countdown"],
   },
 ];
 

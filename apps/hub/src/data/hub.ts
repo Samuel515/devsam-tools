@@ -330,6 +330,41 @@ const listings: [ToolSlug, Listing][] = [
         "CSV Converter changes tables between CSV, JSON and Excel in any direction. Phone numbers keep their first zero, and files stay on your device.",
     },
   ],
+  [
+    "loan",
+    {
+      description:
+        "Loan Calculator works out the monthly payment, total interest and full repayment schedule, and shows what a flat rate really costs next to a normal loan.",
+    },
+  ],
+  [
+    "interest",
+    {
+      description:
+        "Compound Interest Calculator shows how savings grow year by year with regular deposits. It also works out how much to save for a goal.",
+    },
+  ],
+  [
+    "age",
+    {
+      description:
+        "Age Calculator gives an exact age in years, months and days on any date, the day of the week someone was born, and the days to the next birthday.",
+    },
+  ],
+  [
+    "typing",
+    {
+      description:
+        "Typing Speed Test measures words per minute and accuracy with common words, sentences or your own text, and shows which keys you miss.",
+    },
+  ],
+  [
+    "timer",
+    {
+      description:
+        "Study Timer runs 25-minute study sessions with short and long breaks. The lengths and the sound are up to you, and it counts what you finish each day.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;

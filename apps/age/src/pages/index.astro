@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import AgeCalculator from "../components/AgeCalculator";
+---
+
+<ToolLayout
+  slug="age"
+  title="Age Calculator: Exact Years, Months and Days"
+  description="Find an exact age in years, months and days, today or on any date. Also shows the total days, the day of the week of birth and the next birthday."
+>
+  <ToolHero
+    title="Work out an exact age"
+    intro="Enter a date of birth to get the age in years, months and days, today or on any other date."
+    chips={["Any date","Handles 29 February","Nothing is saved"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <AgeCalculator client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "When you need more than the year",
+      "paragraphs": [
+        "Taking the birth year away from this year is wrong for anyone whose birthday hasn't come yet. An exact age matters for:"
+      ],
+      "list": [
+        {
+          "title": "School entry:",
+          "body": "many schools set a date by which a child must have turned a certain age."
+        },
+        {
+          "title": "Jobs and competitions:",
+          "body": "an age limit often counts on the closing date, not on the day you apply."
+        },
+        {
+          "title": "Babies and clinics:",
+          "body": "ages are given in weeks or months."
+        },
+        {
+          "title": "Exams and sports:",
+          "body": "age groups usually use one fixed date for everyone."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="age"
+    howToTitle="How to calculate an age"
+    steps={[
+      {
+        "title": "Enter the date of birth",
+        "body": "Type it or pick it from the calendar."
+      },
+      {
+        "title": "Choose the date to count to",
+        "body": "It starts with today. Change it for a form or an age limit."
+      },
+      {
+        "title": "Read or copy the age",
+        "body": "In years, months and days, and as totals."
+      }
+    ]}
+    features={[
+      {
+        "title": "Exact to the day",
+        "body": "Short months and leap years are counted correctly."
+      },
+      {
+        "title": "Any date",
+        "body": "Past or future, for forms and age limits."
+      },
+      {
+        "title": "Next birthday",
+        "body": "The date, the day of the week and how long to wait."
+      },
+      {
+        "title": "Totals",
+        "body": "The same age in months, weeks and days."
+      },
+      {
+        "title": "Born on 29 February",
+        "body": "Choose which day counts as the birthday in other years."
+      },
+      {
+        "title": "Private",
+        "body": "Dates aren't saved or sent anywhere."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "How do I work out how old someone will be on a certain date?",
+        "a": "Enter their date of birth, then put that date in the second box."
+      },
+      {
+        "q": "When do people born on 29 February get a year older?",
+        "a": "In years without that day, some countries use 28 February and others 1 March. You can choose which one to use."
+      },
+      {
+        "q": "How many days old am I?",
+        "a": "Enter your date of birth, and look at the total in days. The day you were born is day 0."
+      },
+      {
+        "q": "Can I find the age gap between two people?",
+        "a": "Yes. Put the older person's birthday in the first box and the younger person's in the second."
+      },
+      {
+        "q": "Why does another site show a day more or less?",
+        "a": "There's no single rule for births at the end of a month. The total in days should be the same everywhere, unless the site counts the first day too."
+      }
+    ]}
+  />
+</ToolLayout>
