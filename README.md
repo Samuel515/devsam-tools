@@ -60,6 +60,11 @@ Browser-only utilities. Files are processed locally and never uploaded.
 | Spin the Wheel | [/spin-the-wheel/](https://devsamtools.com/spin-the-wheel/) | `apps/wheel` |
 | Event Countdown | [/event-countdown/](https://devsamtools.com/event-countdown/) | `apps/countdown` |
 | Time Zone Planner | [/time-zone-planner/](https://devsamtools.com/time-zone-planner/) | `apps/zones` |
+| GPA Calculator | [/gpa-calculator/](https://devsamtools.com/gpa-calculator/) | `apps/gpa` |
+| Citation Generator | [/citation-generator/](https://devsamtools.com/citation-generator/) | `apps/cite` |
+| Text to Handwriting | [/text-to-handwriting/](https://devsamtools.com/text-to-handwriting/) | `apps/handwriting` |
+| Invitation Maker | [/invitation-maker/](https://devsamtools.com/invitation-maker/) | `apps/invite` |
+| Keyboard Tester | [/keyboard-tester/](https://devsamtools.com/keyboard-tester/) | `apps/keyboard` |
 
 ## Stack
 

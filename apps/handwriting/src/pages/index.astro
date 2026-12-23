@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import HandwritingApp from "../components/HandwritingApp";
+---
+
+<ToolLayout
+  slug="handwriting"
+  title="Text to Handwriting: Lined Pages as PDF or Image"
+  description="Turn typed text into handwritten pages. Choose the handwriting, the ink and lined, squared or plain paper, then save a PDF or pictures. Free."
+>
+  <ToolHero
+    title="Turn your text into handwriting"
+    intro="Type or paste your text, and it's written out on paper. No two letters are exactly alike."
+    chips={["8 kinds of handwriting","PDF and pictures","Text stays with you"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <HandwritingApp client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "Good uses for written pages",
+      "paragraphs": [
+        "Typed text looks the same everywhere. A handwritten page feels more personal:"
+      ],
+      "list": [
+        {
+          "title": "Letters and cards",
+          "body": "for someone who keeps them."
+        },
+        {
+          "title": "Study notes",
+          "body": "that look different from the textbook."
+        },
+        {
+          "title": "Lesson sheets",
+          "body": "where children copy or read handwriting."
+        },
+        {
+          "title": "Pictures for posts,",
+          "body": "such as a quote or a recipe."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="handwriting"
+    howToTitle="How to turn text into handwriting"
+    steps={[
+      {
+        "title": "Add your text",
+        "body": "Type it or paste it. Your line breaks are kept."
+      },
+      {
+        "title": "Choose the look",
+        "body": "Pick the handwriting, ink and paper."
+      },
+      {
+        "title": "Save it",
+        "body": "As one PDF, or as a picture of each page."
+      }
+    ]}
+    features={[
+      {
+        "title": "Not too perfect",
+        "body": "Letters lean and move a little, as much as you like."
+      },
+      {
+        "title": "Real page sizes",
+        "body": "A4 and Letter, ready for the printer."
+      },
+      {
+        "title": "Three papers",
+        "body": "Lined, squared or plain, with or without a margin."
+      },
+      {
+        "title": "Many pages",
+        "body": "Long texts continue on new pages, up to 30."
+      },
+      {
+        "title": "Nigerian letters",
+        "body": "Words with ẹ, ọ, ṣ or ị switch to a handwriting that has them."
+      },
+      {
+        "title": "Private",
+        "body": "The pages are drawn on your own device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Can it copy my own handwriting?",
+        "a": "No. It uses eight ready-made handwriting fonts."
+      },
+      {
+        "q": "Can I print the pages?",
+        "a": "Yes. Save the PDF and print it at 100%. The lines are 8 mm apart, like ordinary writing paper."
+      },
+      {
+        "q": "Why did one word change its handwriting?",
+        "a": "It has a letter the chosen handwriting doesn't include, so the whole word is written in the Round one."
+      },
+      {
+        "q": "Can I select the text in the PDF?",
+        "a": "No. Every page is a picture, because each letter is drawn separately."
+      },
+      {
+        "q": "Can I hand this in as handwritten work?",
+        "a": "If your teacher asked you to write by hand, that means your own hand. Use this for letters, notes and designs."
+      }
+    ]}
+  />
+</ToolLayout>

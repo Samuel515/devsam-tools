@@ -1,0 +1,122 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import KeyTester from "../components/KeyTester";
+---
+
+<ToolLayout
+  slug="keyboard"
+  title="Keyboard Tester: Check Every Key Online"
+  description="Press each key and see it light up. Find dead or stuck keys, and check how many register at once. Works for laptop and full-size keyboards."
+>
+  <ToolHero
+    title="Test every key on your keyboard"
+    intro="Press Start, then each key in turn. The ones that work stay coloured, so the broken ones are easy to see."
+    chips={["Laptop and full size","Finds stuck keys","Nothing to install"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <KeyTester client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "When this test is useful",
+      "paragraphs": [
+        "It takes about a minute, and it can save you from a bad buy:"
+      ],
+      "list": [
+        {
+          "title": "Buying a used laptop.",
+          "body": "Test every key before you pay."
+        },
+        {
+          "title": "After a spill.",
+          "body": "Test again a day later, because damage can show up slowly."
+        },
+        {
+          "title": "A key that sometimes fails.",
+          "body": "Press it twenty times and compare the count."
+        },
+        {
+          "title": "A new keyboard.",
+          "body": "See how many keys it can handle together before you play."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="keyboard"
+    howToTitle="How to test a keyboard"
+    steps={[
+      {
+        "title": "Choose the keyboard",
+        "body": "Laptop, no number pad or full size."
+      },
+      {
+        "title": "Press Start",
+        "body": "From then on, keys only light up and do nothing else."
+      },
+      {
+        "title": "Press every key",
+        "body": "The ones you haven't pressed are listed at the end."
+      }
+    ]}
+    features={[
+      {
+        "title": "By position",
+        "body": "It knows left Shift from right Shift, whatever the language."
+      },
+      {
+        "title": "Stuck keys",
+        "body": "A key that stays dark is still reported as pressed."
+      },
+      {
+        "title": "Many at once",
+        "body": "Shows the most keys that worked together."
+      },
+      {
+        "title": "Counts presses",
+        "body": "Find keys that miss or type twice."
+      },
+      {
+        "title": "Shows what's left",
+        "body": "A list of the keys you haven't tried."
+      },
+      {
+        "title": "Private",
+        "body": "Your key presses are never sent or saved."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Why doesn't my Fn key light up?",
+        "a": "On most laptops, Fn works inside the keyboard and never tells the computer. That's normal, and it isn't part of the count."
+      },
+      {
+        "q": "Some keys open something else. Are they broken?",
+        "a": "No. The system keeps a few keys for itself, such as the Windows key. If it does what it normally does, it works."
+      },
+      {
+        "q": "How do I stop the test?",
+        "a": "Press Stop with the mouse, or press Esc three times in a row."
+      },
+      {
+        "q": "Can I test my phone's keyboard?",
+        "a": "Not the one on the screen, because phones don't say which key was pressed. A Bluetooth or USB keyboard connected to the phone works."
+      },
+      {
+        "q": "Does it record what I type?",
+        "a": "No. It counts presses while the page is open, and forgets them when you close it."
+      }
+    ]}
+  />
+</ToolLayout>

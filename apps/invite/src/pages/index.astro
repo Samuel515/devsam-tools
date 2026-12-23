@@ -1,0 +1,126 @@
+---
+import ToolLayout from "@devsam/ui/layouts/ToolLayout.astro";
+import ToolHero from "@devsam/ui/components/ToolHero.astro";
+import AdSlot from "@devsam/ui/components/AdSlot.astro";
+import Explainer from "@devsam/ui/components/Explainer.astro";
+import TopicSection from "@devsam/ui/components/TopicSection.astro";
+import InviteMaker from "../components/InviteMaker";
+---
+
+<ToolLayout
+  slug="invite"
+  title="Invitation Maker: Weddings, Birthdays and Events"
+  description="Make an invitation for a wedding, birthday, naming ceremony or party. Choose a design and colours, then save a picture for WhatsApp or a PDF to print."
+>
+  <ToolHero
+    title="Make an invitation"
+    intro="Choose the occasion, type the details, and pick a design. Send it on WhatsApp or print it."
+    chips={["8 designs","WhatsApp and print sizes","No watermark"]}
+  />
+
+  <section id="tool" class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="panel p-3 sm:p-5">
+      <InviteMaker client:load />
+    </div>
+  </section>
+
+  <AdSlot name="belowTool" class="mt-10" />
+
+  <TopicSection
+    topic={{
+      "heading": "What every invitation needs",
+      "paragraphs": [
+        "Guests look for the same few facts. Check that yours has all of them:"
+      ],
+      "list": [
+        {
+          "title": "Who and what.",
+          "body": "Names people will recognise, and what you're celebrating."
+        },
+        {
+          "title": "The day and the date.",
+          "body": "Writing both helps people notice a mistake."
+        },
+        {
+          "title": "The time.",
+          "body": "For a long event, say when it ends."
+        },
+        {
+          "title": "The full address.",
+          "body": "Add a landmark if the place is hard to find."
+        },
+        {
+          "title": "How to reply,",
+          "body": "and by when."
+        }
+      ]
+    }}
+  />
+
+  <Explainer
+    slug="invite"
+    howToTitle="How to make an invitation"
+    steps={[
+      {
+        "title": "Choose the occasion",
+        "body": "The sample shows you what to write."
+      },
+      {
+        "title": "Type the details",
+        "body": "The words are sized and placed for you."
+      },
+      {
+        "title": "Pick a look and save",
+        "body": "Choose a design, colours and a size."
+      }
+    ]}
+    features={[
+      {
+        "title": "Eight designs",
+        "body": "From a gold frame to balloons and bold patterns."
+      },
+      {
+        "title": "Eight sets of colours",
+        "body": "All chosen so the words are easy to read."
+      },
+      {
+        "title": "The right sizes",
+        "body": "For a chat, a status, a 5 × 7 card or A5."
+      },
+      {
+        "title": "Sharp in print",
+        "body": "300 dots per inch in the print sizes."
+      },
+      {
+        "title": "Fits long names",
+        "body": "Letters get smaller, and nothing is cut off."
+      },
+      {
+        "title": "Private",
+        "body": "Names and addresses stay on your device."
+      }
+    ]}
+    faqs={[
+      {
+        "q": "Which size is best for WhatsApp?",
+        "a": "WhatsApp picture for chats and groups, and Status or story for your status. If the picture looks soft after sending, send it as a document."
+      },
+      {
+        "q": "Can I add a photo?",
+        "a": "Not in this version. The designs use drawings and colour only."
+      },
+      {
+        "q": "Is there a watermark?",
+        "a": "No. The picture and the PDF contain only your invitation."
+      },
+      {
+        "q": "Can a print shop use the PDF?",
+        "a": "Yes. The print sizes have 300 dots per inch. There's no extra border for cutting, so tell the shop if the colour must reach the edge."
+      },
+      {
+        "q": "Can I write in Yoruba, Igbo or Hausa?",
+        "a": "Yes. Letters such as ẹ, ọ, ṣ, ị and ɓ are included. If a design's own font lacks one, that line uses another font."
+      }
+    ]}
+  />
+</ToolLayout>

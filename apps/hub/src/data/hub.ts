@@ -393,6 +393,41 @@ const listings: [ToolSlug, Listing][] = [
         "Time Zone Planner lines up the hours in several cities, suggests the best meeting times and saves the one you pick to a calendar file.",
     },
   ],
+  [
+    "gpa",
+    {
+      description:
+        "GPA Calculator works out your GPA for each semester and your CGPA, on the Nigerian 5.0 scale or the US 4.0 scale. It also shows what you need to reach a target.",
+    },
+  ],
+  [
+    "cite",
+    {
+      description:
+        "Citation Generator turns the details of a book, article or website into an APA, MLA or Harvard reference, with the in-text citation. It keeps your list in order.",
+    },
+  ],
+  [
+    "handwriting",
+    {
+      description:
+        "Text to Handwriting writes your text on lined, squared or plain paper, with small differences in every letter. Choose the hand and the ink, and save images or a PDF.",
+    },
+  ],
+  [
+    "invite",
+    {
+      description:
+        "Invitation Maker has designs for weddings, birthdays, naming ceremonies and other events. Save a picture for WhatsApp, or a PDF that's sharp enough to print.",
+    },
+  ],
+  [
+    "keyboard",
+    {
+      description:
+        "Keyboard Tester lights up each key as you press it, so you can find the ones that don't work. It also shows how many keys register at the same time.",
+    },
+  ],
 ];
 
 export type HubTool = Tool & Listing;
