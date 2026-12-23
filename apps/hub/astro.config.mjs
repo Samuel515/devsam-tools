@@ -27,7 +27,7 @@ export default defineConfig({
     sitemap({ lastmod: new Date(), customSitemaps: toolSitemaps, filter: (page) => !page.endsWith("/offline/") }),
     sitemapAlias(),
     offlineList("/", {
-      extra: ["/manifest.webmanifest", "/favicon.svg", "/favicon.ico", "/app-192.png", "/app-512.png"],
+      extra: ["/manifest.webmanifest", "/tools.json", "/favicon.svg", "/favicon.ico", "/app-192.png", "/app-512.png"],
       tools: tools.map((t) => `/${t.path}/`),
     }),
   ],
